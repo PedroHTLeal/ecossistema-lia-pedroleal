@@ -17,7 +17,7 @@ Quando uma decisão mudar, atualize aqui. Não apague a antiga: marque como ~~su
 | G8 | O repositório se chama `ecossistema-lia-pedroleal`. | Escolha do Pedro. | 2026-12-30 |
 | G9 | A marca da LIA é a lupa com rosto sorridente + a palavra "LIA" em letras grossas e arredondadas, em azul (#0192FF, medido no arquivo do logo) ou preto. Arquivo: `docs/marca/lia-logo.png`. | Logo enviado pelo Pedro. | 2026-12-30 |
 | G7 | Toda entrega passa pelo agente revisor antes de ser mostrada ao Pedro. | Pedido do Pedro, para que nada fuja do combinado. | 2026-12-30 |
-| G10 | Nas plataformas dos cursos (Orango, EV.G e as que vierem), o Claude age sozinho no Chrome do Pedro: navega, lê o progresso e baixa certificados sem pedir ajuda. Ele pergunta só quando tiver uma dúvida de verdade. | O Pedro: "você não precisa da minha ajuda, resolva sozinho [...] Quando você tiver realmente alguma dúvida, pergunte a mim." | 2026-12-30 |
+| G10 | Nas plataformas dos cursos (Orango, EV.G e as que vierem), o Claude age sozinho no Chrome do Pedro: navega, lê o progresso e baixa certificados sem pedir ajuda. Ele pergunta só quando tiver uma dúvida de verdade (exceto a matrícula, ver C23). | O Pedro: "você não precisa da minha ajuda, resolva sozinho [...] Quando você tiver realmente alguma dúvida, pergunte a mim." | 2026-12-30 |
 
 ## App Cursos
 
@@ -45,6 +45,7 @@ Quando uma decisão mudar, atualize aqui. Não apague a antiga: marque como ~~su
 | C20 | Sugestões de cursos: o Claude sugere cursos com base nos que o Pedro já fez e está fazendo. Sugestão aprovada entra na lista de cursos; recusada some. | Pedido do Pedro ("me traga sugestões. Se eu aprovar, ok"). | 2026-12-30 |
 | C21 | Telas minimalistas: um foco por tela e uma ordem clara de leitura. O Painel mostra a Luz da LIA, os cursos para continuar e as sugestões. A sequência completa fica na tela Luz da LIA. | Pedido do Pedro ("não seja algo poluído"), com o Painel atualizado pela C17 e pela C20. | 2026-12-30 |
 | C22 | Na v0.2, anotar, marcar um trecho de vídeo ou guardar o progresso conta como dia de estudo para a Luz da LIA. Só guardar um material não conta. As marcações de tempo aceitam 12, 12:30 ou 1:02:30. | Proposto pelo Claude dentro da autonomia que o Pedro deu ("desenrole"). O Pedro pode vetar. | 2026-12-30 |
+| C23 | A matrícula nas plataformas é do Pedro. O Claude não se matricula, não passa por carrinho e não aceita termos em nome dele. Quando o curso aparecer nos cursos do Pedro, o Claude passa a ler o progresso. | Perguntado se o Claude devia matricular nos 9 cursos da lista (carrinho de R$ 0 na Orango, inscrição na EV.G), o Pedro respondeu: "Eu me matriculo". | 2026-12-30 |
 
 ## Plano de versões do app Cursos
 
