@@ -10,3 +10,6 @@ dist/
 Thumbs.db
 *.log
 .claude/settings.local.json
+
+# Pasta antiga do app (movido para apps/lia/web); sobras locais que o Windows não deixou apagar
+apps/cursos/web/
