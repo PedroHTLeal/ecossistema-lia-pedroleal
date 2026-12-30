@@ -12,6 +12,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## LIA (site)
 
+### [lia-v0.2.0] - 2026-12-30
+
+#### Alterado
+- Início redesenhado (G18): logo no centro e cartões com capas em leque e animação.
+
+#### Corrigido
+- O fundo acinzentado atrás da logo, que vinha do próprio arquivo da imagem.
+
+#### Removido
+- O rosto da LIA no canto inferior direito.
+
 ### [lia-v0.1.0] - 2026-12-30
 
 Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
