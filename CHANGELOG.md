@@ -4,6 +4,20 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.5.0-prototipo] - 2026-12-30
+
+Currículo dentro da LIA.
+
+#### Adicionado
+- Tela Currículo, com a prévia da seção CERTIFICADOS no formato do currículo, do mais recente ao mais antigo (C7, C30).
+- O certificado que ainda não está no currículo aparece como NOVO, já na posição certa. O botão "Pedir ao Claude para atualizar" põe esses certificados na fila (C30).
+- Aviso de "tudo em dia" quando todos os certificados já estão no currículo (hoje, os 11).
+- Botão "Abrir o currículo". Na cópia do repositório, o endereço fica como URL_DO_CURRICULO.
+
+#### Alterado
+- O selo dos certificados novos na galeria agora diz "Novo · fora do currículo" ou "Na fila do currículo".
+- O texto dos Certificados não diz mais "O currículo chega na v0.5".
+
 ### [cursos-v0.4.2-prototipo] - 2026-12-30
 
 Fase 1 de "Produtividade no trabalho" na LIA e fim das marcações de tempo.

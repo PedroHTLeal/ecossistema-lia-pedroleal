@@ -10,16 +10,16 @@ O primeiro app da LIA serve para acompanhar cursos com certificado, do cadastro 
 | v0.2 | Materiais (arquivos e links), anotações por módulo, resumo | Protótipo pronto |
 | v0.3 | Certificados: upload do PDF, leitura automática dos dados, galeria | Protótipo pronto |
 | v0.4 | Estudar pela LIA: atalho para começar ou continuar o curso, materiais salvos pelo Claude | Protótipo pronto |
-| v0.5 | Currículo atualizado a partir dos certificados | Planejada |
+| v0.5 | Currículo atualizado a partir dos certificados | Protótipo pronto |
 | v0.6 | LinkedIn: link "Adicionar ao perfil" preenchido e rascunho de post | Planejada |
 
 As decisões que guiam o app estão em [docs/decisoes.md](../../docs/decisoes.md).
 
 ## Protótipo
 
-A pasta [`prototipo/`](prototipo/) guarda o protótipo navegável da v0.4, feito como um canvas de design do Claude.
+A pasta [`prototipo/`](prototipo/) guarda o protótipo navegável da v0.5, feito como um canvas de design do Claude.
 O arquivo `Main.dc.html` só funciona dentro desse editor. Ele fica aqui como registro do que foi aprovado.
 
-O protótipo já tem: o nome e o logo da LIA, o visual (C10), as etiquetas (C1), as capas oficiais e as informações essenciais de cada curso (C15), as telas minimalistas (C21), os certificados que abrem ao clicar (C14), a Luz da LIA no lugar da gamificação (C17), o cadastro pelo link (C18), o progresso lido nas plataformas (C19), as sugestões de cursos (C20), os materiais (C27), as anotações e o resumo, escritos pelo Claude à medida que você avança (C29), a leitura das fases e dos PDFs baixados (C28) e o que conta como dia de estudo (C27). Na v0.3 entraram o envio de certificados com leitura automática, a galeria e a aba Certificado (C24). Na v0.4, o atalho para estudar e os materiais salvos pelo Claude (C25). O envio de arquivos para o Drive é simulado: o arquivo só sobe de verdade no app real.
+O protótipo já tem: o nome e o logo da LIA, o visual (C10), as etiquetas (C1), as capas oficiais e as informações essenciais de cada curso (C15), as telas minimalistas (C21), os certificados que abrem ao clicar (C14), a Luz da LIA no lugar da gamificação (C17), o cadastro pelo link (C18), o progresso lido nas plataformas (C19), as sugestões de cursos (C20), os materiais (C27), as anotações e o resumo, escritos pelo Claude à medida que você avança (C29), a leitura das fases e dos PDFs baixados (C28) e o que conta como dia de estudo (C27). Na v0.3 entraram o envio de certificados com leitura automática, a galeria e a aba Certificado (C24). Na v0.4, o atalho para estudar e os materiais salvos pelo Claude (C25). Na v0.5, a tela Currículo, que mostra os certificados como ficam no currículo e põe os novos na fila do Claude (C30). O envio de arquivos para o Drive é simulado: o arquivo só sobe de verdade no app real.
 
 Pendentes com o Pedro: a fonte dele (a Fredoka é provisória, C10).

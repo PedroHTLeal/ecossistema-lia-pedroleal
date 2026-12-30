@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       Adicionar curso
     </button>
-    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.4. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
+    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.5. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
   </aside>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 4vw, 48px) 64px">
@@ -438,7 +438,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SUA COLEÇÃO</span>
           <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Certificados</h1>
-          <p style="margin: 0; color: #4A5160">{{certLine}} Clique em um para abrir. O currículo chega na v0.5 e o LinkedIn na v0.6.</p>
+          <p style="margin: 0; color: #4A5160">{{certLine}} Clique em um para abrir. O LinkedIn chega na v0.6.</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
           <sc-for list="{{certFilters}}" as="f" hint-placeholder-count="6"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button></sc-for>
@@ -512,6 +512,34 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
               </span>
             </button>
           </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isCv}}" hint-placeholder-val="{{ false }}">
+        <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SEU CURRÍCULO</span>
+          <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Currículo</h1>
+          <p style="margin: 0; color: #4A5160; max-width: 680px">Os certificados da LIA entram na seção CERTIFICADOS do seu currículo, do mais recente ao mais antigo, no mesmo formato de hoje. O Claude atualiza a página e o PDF do Drive.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+          <section class="rise" aria-label="Prévia da seção Certificados do currículo" style="flex: 1 1 340px; max-width: 460px; min-width: 0; background: #535353; color: #F2F2F2; border-radius: 6px; padding: 26px 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18)">
+            <h3 style="font-size: 16px; font-weight: 600; letter-spacing: 3.5px; color: #FFFFFF; padding-bottom: 6px; border-bottom: 1.5px solid #E8E8E8; margin: 0 0 14px; width: 86%">CERTIFICADOS</h3>
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+              <sc-for list="{{cvLines}}" as="l" hint-placeholder-count="8">
+                <li style="position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.4"><span aria-hidden="true" style="position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: #FFFFFF"></span><b style="color: #FFFFFF">{{l.t}}</b> <span style="color: #D4D4D4">({{l.inst}} - {{l.date}})</span><sc-if value="{{l.isNew}}" hint-placeholder-val="{{ false }}"> <span style="font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #071A3D; background: {{l.tagBg}}; padding: 1px 7px; border-radius: 99px; white-space: nowrap">{{l.tag}}</span></sc-if></li>
+              </sc-for>
+            </ul>
+          </section>
+          <section class="rise" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+            <span style="align-self: flex-start; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; color: {{cv.ink}}; background: {{cv.bg}}; padding: 4px 10px; border-radius: 99px">{{cv.badge}}</span>
+            <h2 style="font-size: 21px; font-weight: 800">{{cv.title}}</h2>
+            <p style="margin: 0; color: #3A4150">{{cv.text}}</p>
+            <sc-if value="{{cv.canSend}}" hint-placeholder-val="{{ false }}">
+              <button class="lift" onClick="{{sendCv}}" style="align-self: flex-start; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14.5px">Pedir ao Claude para atualizar</button>
+            </sc-if>
+            <a class="lift" href="URL_DO_CURRICULO" target="_blank" rel="noopener" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #071A3D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Abrir o currículo ↗</a>
+            <p style="margin: 0; font-size: 12.5px; color: #5A6170">O currículo é uma página pública. Antes de publicar a mudança, o Claude mostra a linha nova e espera o seu OK no chat. Depois ele reexporta o PDF do Drive, para o botão "Baixar / Imprimir PDF" ficar igual.</p>
+          </section>
         </div>
       </sc-if>
 
@@ -734,7 +762,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: { ...AUTO_NOTES }, sum: { ...AUTO_SUM }, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: { ...AUTO_NOTES }, sum: { ...AUTO_SUM }, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -785,7 +813,7 @@ class Component extends DCLogic {
     const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: true }))).map((k) => { const th = theme(k.theme);
       return { ...k, img: k.img || '', pdf: k.pdf || '', file: k.file || '', hasImg: !!k.img, isPdf: !k.img && !!k.pdf, noImg: !k.img, noFile: !k.img && !k.pdf, key: monthKey(k.date),
         placeholder: k.pdf ? 'PDF guardado · clique para abrir' : 'Arquivo ainda na plataforma',
-        cvLabel: k.inCv ? '✓ No currículo' : 'Novo · currículo na v0.5', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
+        cvLabel: k.inCv ? '✓ No currículo' : s.cvQueue.includes(k.id) ? 'Na fila do currículo' : 'Novo · fora do currículo', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
         color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: k.id }) }; }).sort((a, b) => b.key - a.key);
     const vc = s.cert === null ? null : certs.find((k) => k.id === s.cert) || null;
 
@@ -801,8 +829,9 @@ class Component extends DCLogic {
     const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && s.studiedToday ? '#0192FF' : 'rgba(255,255,255,.06)', border: i === wd ? '#4DB2FF' : 'rgba(255,255,255,.18)', shadow: i === wd && s.studiedToday ? '0 0 14px rgba(1,146,255,.8)' : 'none' }));
     const tiers = TIERS.map(([min, name, range], i) => ({ name, range, orb: ORB[i].orb, shadow: ORB[i].sm, border: i === ti ? '#0192FF' : '#E3E8F0' }));
 
+    const cvPend = certs.filter((k) => !k.inCv && !s.cvQueue.includes(k.id)), cvPendN = cvPend.length, cvQN = s.cvQueue.length;
     const navOn = s.screen === 'curso' ? 'cursos' : s.screen;
-    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['luz', 'Luz da LIA', '#4DB2FF', days + (days === 1 ? ' dia' : ' dias')], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)]].map(([id, label, dot, badge]) => ({
+    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['luz', 'Luz da LIA', '#4DB2FF', days + (days === 1 ? ' dia' : ' dias')], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)], ['curriculo', 'Currículo', '#8A93A3', cvPendN ? cvPendN + ' novo' + (cvPendN === 1 ? '' : 's') : '✓']].map(([id, label, dot, badge]) => ({
       label, dot, badge, current: navOn === id ? 'page' : 'false', go: () => set({ screen: id }),
       style: 'min-height: 44px; display: flex; align-items: center; gap: 10px; text-align: left; padding: 0 12px; border: 0; border-radius: 10px; font-size: 14.5px; font-weight: ' + (navOn === id ? '800; background: #E6F2FF; color: #0062B8' : '600; background: transparent; color: #14181F')
     }));
@@ -875,6 +904,12 @@ class Component extends DCLogic {
     const totalH = certs.reduce((a, k) => a + (k.h || 0), 0), newN = s.newCerts.length;
     const resumeC = active.find((c) => c.enrolled && c.pct < 100);
     const resume = resumeC ? { url: resumeC.startUrl, label: resumeC.pct > 0 ? 'Voltar aos estudos' : 'Começar agora', sub: resumeC.t + (resumeC.pct > 0 ? ' · ' + resumeC.pct + '%' : '') } : { url: '', label: '', sub: '' };
+    // Linhas no formato do currículo (C7): **Nome** (Instituição - mês ano), do mais recente ao mais antigo.
+    const cvLines = certs.map((k) => ({ t: k.t, inst: k.inst === 'Participação' ? 'participação' : k.inst, date: k.date, isNew: !k.inCv, tag: s.cvQueue.includes(k.id) ? 'NA FILA' : 'NOVO', tagBg: s.cvQueue.includes(k.id) ? '#FFE58A' : '#9CC9FF' }));
+    const cv = cvPendN ? { badge: cvPendN + (cvPendN === 1 ? ' CERTIFICADO NOVO' : ' CERTIFICADOS NOVOS'), ink: '#0062B8', bg: '#E6F2FF', title: cvPendN === 1 ? 'Um certificado ainda não está no currículo' : cvPendN + ' certificados ainda não estão no currículo', text: 'Eles aparecem na prévia com a marca NOVO, já na posição certa.', canSend: true }
+      : cvQN ? { badge: 'NA FILA', ink: '#7A5A00', bg: '#FFF4CC', title: 'O Claude vai atualizar o currículo', text: 'Na próxima vez que trabalhar no LIA, ele mostra as linhas novas no chat, espera o seu OK, atualiza a página e o PDF do Drive.', canSend: false }
+      : { badge: 'TUDO EM DIA', ink: '#006B54', bg: '#DDF7EF', title: 'O currículo está em dia', text: 'Os ' + certs.length + ' certificados da LIA já estão no currículo. Quando um certificado novo entrar, ele aparece aqui.', canSend: false };
+    const sendCv = () => this.toast('Pedido anotado', 'O Claude atualiza o currículo e te pede o OK antes.', { cvQueue: s.cvQueue.concat(cvPend.map((k) => k.id)) });
     const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
       const th = theme(g.theme);
       return { ...g, instShort: g.inst === OR ? 'SENAC' : 'EV.G', color: th.color, ink: th.ink, tint: th.tint,
@@ -897,7 +932,7 @@ class Component extends DCLogic {
       style: 'text-align: left; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; color: #14181F; background: #FFFFFF; border: 2px solid ' + (s.add === id ? color : '#E3E8F0') }));
     return {
       navs, goNovo: () => set({ screen: 'novo' }), goLuz: () => set({ screen: 'luz' }), goBack: () => set({ screen: 'cursos' }),
-      isPainel: s.screen === 'painel', isCursos: s.screen === 'cursos', isCurso: s.screen === 'curso', isLuz: s.screen === 'luz', isCerts: s.screen === 'certificados', isNovo: s.screen === 'novo',
+      isPainel: s.screen === 'painel', isCursos: s.screen === 'cursos', isCurso: s.screen === 'curso', isLuz: s.screen === 'luz', isCerts: s.screen === 'certificados', isCv: s.screen === 'curriculo', cvLines, cv, sendCv, isNovo: s.screen === 'novo',
       luz, week, tiers, summary, syncDate: SYNC,
       todayLabel: today.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase(),
       orbitChips, sugs, resume, hasResume: !!resumeC, hasSugs: sugs.length > 0,
@@ -905,7 +940,7 @@ class Component extends DCLogic {
       active, continueList: active.slice(0, 3), continueTitle: active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter(inTheme),
       sel, tabs, tabGeral: s.tab === 'geral', tabMat: s.tab === 'materiais', tabNotas: s.tab === 'notas', tabCert: s.tab === 'cert', selCert,
       certFilters, galleryCerts, noCerts: galleryCerts.length === 0, newCert: () => startCert({ cid: null }),
-      certLine: certs.length + ' certificados' + (newN ? ', ' + newN + (newN === 1 ? ' novo' : ' novos') + ' esperando o currículo.' : ', todos já no seu currículo.'),
+      certLine: certs.length + ' certificados' + (cvPendN ? ', ' + cvPendN + (cvPendN === 1 ? ' novo fora do currículo.' : ' novos fora do currículo.') : cvQN ? ', com ' + cvQN + ' na fila do currículo.' : ', todos já no seu currículo.'),
       hasCertForm: !!cf, closeCertForm: () => set({ cf: null }), resetCertFile: () => set({ cf: { ...cf, file: '', img: '', pdf: '' } }), saveCert,
       setCertFile: (e) => onCertFile(e), setCertFileNovo: (e) => onCertFile(e, { screen: 'certificados' }),
       themeOpts: THEMES,
