@@ -335,6 +335,68 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <sc-if value="{{m.ready}}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; flex-direction: column; gap: 14px">
                     <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #5A6170">OBJETIVO</span><p style="margin: 0; color: #1A1F2B">{{m.objetivo}}</p></div>
+                    <sc-if value="{{m.hasMapa}}" hint-placeholder-val="{{ true }}">
+                      <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #5A6170">MAPA MENTAL</span>
+                        <div class="mapa" style="display: flex; flex-direction: column; align-items: center; padding: 18px 12px 14px; border-radius: 16px; background: radial-gradient(circle at 50% 0%, {{sel.tint}}, #FFFFFF 70%); border: 1px solid #E3E8F0">
+                          <div style="padding: 12px 22px; border-radius: 99px; background: {{sel.color}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; text-align: center; box-shadow: 0 8px 22px rgba(7,26,61,.18)">{{m.mapaCentro}}</div>
+                          <div aria-hidden="true" style="width: 2px; height: 18px; background: {{sel.color}}"></div>
+                          <div aria-hidden="true" style="width: {{m.mapaLinha}}; max-width: 100%; height: 2px; background: {{sel.color}}; opacity: .5"></div>
+                          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 100%">
+                            <sc-for list="{{m.mapa}}" as="r" hint-placeholder-count="3">
+                              <div style="flex: 1 1 180px; max-width: 260px; display: flex; flex-direction: column; align-items: center">
+                                <div aria-hidden="true" style="width: 2px; height: 16px; background: {{r.cor}}"></div>
+                                <div style="width: 100%; box-sizing: border-box; border-radius: 14px; border: 2px solid {{r.cor}}; background: #FFFFFF; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+                                  <span style="align-self: center; font-weight: 800; font-size: 14px; color: {{r.cor}}; text-align: center">{{r.ramo}}</span>
+                                  <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center">
+                                    <sc-for list="{{r.itens}}" as="it" hint-placeholder-count="2"><span title="{{it.sig}}" style="font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: {{r.bg}}; color: #1A1F2B; cursor: {{it.cur}}">{{it.t}}</span></sc-for>
+                                  </div>
+                                </div>
+                              </div>
+                            </sc-for>
+                          </div>
+                          <span style="margin-top: 10px; font-size: 11.5px; color: #5A6170">Passe o mouse num termo para ver o significado (os que estão nos conceitos).</span>
+                        </div>
+                      </div>
+                    </sc-if>
+                    <sc-for list="{{m.visuais}}" as="v" hint-placeholder-count="1">
+                      <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #5A6170">{{v.kicker}}</span>
+                        <span style="font-weight: 800; font-size: 15.5px; color: #1A1F2B">{{v.titulo}}</span>
+                        <sc-if value="{{v.isFluxo}}" hint-placeholder-val="{{ true }}">
+                          <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px">
+                            <sc-for list="{{v.passos}}" as="ps" hint-placeholder-count="4">
+                              <div style="flex: 1 1 130px; min-width: 120px; display: flex; align-items: center; gap: 6px">
+                                <div style="flex: 1; height: 100%; box-sizing: border-box; border-radius: 14px; background: {{ps.bg}}; border: 1px solid {{ps.cor}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+                                  <span style="width: 26px; height: 26px; border-radius: 50%; background: {{ps.cor}}; color: #FFFFFF; font: 700 13px/26px Fredoka, sans-serif; text-align: center">{{ps.n}}</span>
+                                  <span style="font-weight: 800; font-size: 14px; color: #1A1F2B">{{ps.t}}</span>
+                                  <span style="font-size: 12.5px; color: #3A4150; line-height: 1.4">{{ps.d}}</span>
+                                </div>
+                                <sc-if value="{{ps.arrow}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-size: 20px; font-weight: 800; color: {{sel.color}}">→</span></sc-if>
+                              </div>
+                            </sc-for>
+                          </div>
+                          <sc-if value="{{v.loop}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; font-size: 13px; font-weight: 800; color: {{sel.ink}}; background: {{sel.tint}}; padding: 5px 12px; border-radius: 99px">↺ {{v.loopTxt}}</span></sc-if>
+                        </sc-if>
+                        <sc-if value="{{v.isMatriz}}" hint-placeholder-val="{{ false }}">
+                          <div style="display: grid; grid-template-columns: 26px 1fr 1fr; grid-template-rows: auto auto auto; gap: 8px; max-width: 620px">
+                            <span></span><span style="text-align: center; font-size: 12px; font-weight: 800; color: #5A6170">{{v.colA}}</span><span style="text-align: center; font-size: 12px; font-weight: 800; color: #5A6170">{{v.colB}}</span>
+                            <span style="writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 12px; font-weight: 800; color: #5A6170">{{v.rowA}}</span>
+                            <sc-for list="{{v.top}}" as="q" hint-placeholder-count="2"><div style="border-radius: 14px; padding: 12px; background: {{q.bg}}; border: 2px solid {{q.cor}}; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; font-weight: 800; color: {{q.cor}}">{{q.k}}</span><span style="font-weight: 800; font-size: 15px">{{q.t}}</span><span style="font-size: 12.5px; color: #3A4150">{{q.d}}</span></div></sc-for>
+                            <span style="writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 12px; font-weight: 800; color: #5A6170">{{v.rowB}}</span>
+                            <sc-for list="{{v.bottom}}" as="q" hint-placeholder-count="2"><div style="border-radius: 14px; padding: 12px; background: {{q.bg}}; border: 2px solid {{q.cor}}; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; font-weight: 800; color: {{q.cor}}">{{q.k}}</span><span style="font-weight: 800; font-size: 15px">{{q.t}}</span><span style="font-size: 12.5px; color: #3A4150">{{q.d}}</span></div></sc-for>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{v.isNiveis}}" hint-placeholder-val="{{ false }}">
+                          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
+                            <sc-for list="{{v.niveis}}" as="nv" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: {{nv.bg}}; width: {{nv.w}}; box-sizing: border-box; min-width: 240px; max-width: 100%"><span style="width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: {{nv.cor}}; color: #FFFFFF; font: 700 17px/34px Fredoka, sans-serif; text-align: center">{{nv.k}}</span><span style="display: flex; flex-direction: column"><b style="font-size: 14.5px">{{nv.t}}</b><span style="font-size: 12.5px; color: #3A4150">{{nv.d}}</span></span></div></sc-for>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{v.isGrade}}" hint-placeholder-val="{{ false }}">
+                          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px">
+                            <sc-for list="{{v.itens}}" as="g" hint-placeholder-count="4"><div style="border-radius: 14px; padding: 12px; background: {{g.bg}}; border-top: 4px solid {{g.cor}}; display: flex; flex-direction: column; gap: 4px"><span style="font: 700 22px/1 Fredoka, sans-serif; color: {{g.cor}}">{{g.n}}</span><b style="font-size: 14.5px">{{g.t}}</b><span style="font-size: 12.5px; color: #3A4150">{{g.d}}</span></div></sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
                     <sc-if value="{{m.hasPontos}}" hint-placeholder-val="{{ true }}">
                       <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #5A6170">PRINCIPAIS PONTOS</span>
                         <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; color: #1A1F2B">
@@ -755,6 +817,28 @@ const RESUMOS = {
         ['Micro-hábitos', 'Pequenas pausas e ajustes frequentes na rotina que preservam a energia e evitam o esgotamento.']] }
   }
 };
+// Mapa mental e diagramas de cada módulo (C36). Ramos do mapa citam termos dos conceitos; o significado aparece ao passar o mouse.
+const VISUAIS = {
+  prod: {
+    0: { centro: 'A jornada do curso', mapa: [['Fases', ['Organizar tarefas', 'Otimizar o tempo', 'Foco', 'Bem-estar']], ['Como funciona', ['História da Luana', 'Enigmas', 'Medalhas', 'PDF por fase']], ['Meta', ['Produtividade sustentável']]],
+      visuais: [{ tipo: 'fluxo', kicker: 'FLUXOGRAMA', titulo: 'As 4 fases da expedição', passos: [['Organizar', 'Organização e planejamento de tarefas'], ['Otimizar', 'Uso inteligente do tempo'], ['Focar', 'Foco e redução de distrações'], ['Equilibrar', 'Produtividade com bem-estar']] }] },
+    1: { centro: 'Sair do caos e ter método', mapa: [['Organizar', ['GTD (Getting Things Done)', 'To-do list']], ['Visualizar', ['Kanban', 'Gargalo']], ['Priorizar', ['Método ABC']]],
+      visuais: [{ tipo: 'fluxo', kicker: 'FLUXOGRAMA', titulo: 'GTD: os 5 passos', passos: [['Capturar', 'Anote tudo num lugar só'], ['Clarificar', 'O que isso pede?'], ['Organizar', 'Lista, agenda ou projeto'], ['Refletir', 'Revise com frequência'], ['Engajar', 'Faça a próxima ação']] },
+        { tipo: 'niveis', kicker: 'PRIORIDADE', titulo: 'Método ABC: comece pelo A', niveis: [['A', 'Crítico', 'Grande impacto se não for feito a tempo.', '#E5484D'], ['B', 'Importante', 'Relevante, mas com margem de prazo ou sem impacto imediato.', '#F5A524'], ['C', 'Desejável', 'Rotina ou menor impacto.', '#30A46C']] },
+        { tipo: 'fluxo', kicker: 'QUADRO KANBAN', titulo: 'O trabalho anda da esquerda para a direita', passos: [['A fazer', 'O que ainda vai começar'], ['Fazendo', 'O que está sendo feito agora'], ['Feito', 'O que já foi entregue']] }] },
+    2: { centro: 'Você no controle do tempo', mapa: [['Priorizar', ['Matriz de Eisenhower', 'Modo reativo ("apagar incêndios")']], ['Focar com pausas', ['Técnica Pomodoro']], ['Automatizar', ['Automação de tarefas', 'Calendly', 'RescueTime']]],
+      visuais: [{ tipo: 'matriz', kicker: 'MATRIZ DE EISENHOWER', titulo: '"O que é importante raramente é urgente, e o que é urgente nem sempre é importante"', colA: '− urgente', colB: '+ urgente', rowA: '+ importante', rowB: '− importante',
+          q: [['2º QUADRANTE', 'Planejar', 'Importante, não urgente. Reserve horário fixo.', '#7C4DFF'], ['1º QUADRANTE', 'Fazer agora', 'Importante e urgente.', '#E5484D'], ['4º QUADRANTE', 'Eliminar', 'Nem importante nem urgente.', '#8A93A3'], ['3º QUADRANTE', 'Delegar', 'Urgente, mas pouco importante para você.', '#F5A524']] },
+        { tipo: 'fluxo', kicker: 'CICLO', titulo: 'Técnica Pomodoro', loop: 'Repita: depois de 4 ciclos, pausa longa', passos: [['Foco', '25 minutos numa tarefa só'], ['Micropausa', '5 a 10 minutos'], ['4 ciclos', 'Foco + micropausa, quatro vezes'], ['Pausa longa', '15 a 30 minutos']] },
+        { tipo: 'fluxo', kicker: 'FLUXOGRAMA', titulo: 'Chegou um pedido novo? Pergunte:', passos: [['Precisa ser eu?', 'Se não, delegue'], ['É importante ou só urgente?', 'Use a matriz'], ['Planejar, delegar ou eliminar?', 'Decida antes de virar incêndio']] }] },
+    3: { centro: 'Proteger o foco', mapa: [['Por que perdemos o foco', ['Dopamina', 'Curva de atenção', 'Context switching', 'Resíduo de atenção']], ['Hacks de neurociência', ['Ritual de foco', 'Picos de energia', 'Pausas inteligentes', 'Micro-hábitos']], ['Ferramentas', ['Forest', 'Freedom']], ['Hábitos', ['Os 7 hábitos das pessoas altamente eficazes']]],
+      visuais: [{ tipo: 'grade', kicker: 'STEPHEN COVEY', titulo: 'Os 7 hábitos das pessoas altamente eficazes', itens: [['Tenha proatividade', 'Antecipe entregas, proponha soluções e mostre autonomia.'], ['Comece com o objetivo em mente', 'Defina metas claras e alinhe suas ações a elas.'], ['Priorize o mais importante', 'Use a Matriz de Eisenhower para focar no estratégico.'], ['Pense em ganhos mútuos', 'Busque soluções boas para todos.'], ['Pratique escuta ativa', 'Ouça com atenção para comunicar melhor e evitar conflitos.'], ['Crie sinergia', 'Colabore com pessoas diversas para ter ideias mais criativas.'], ['Afine o instrumento', 'Cuide do seu bem-estar para manter a performance.']] },
+        { tipo: 'fluxo', kicker: 'FLUXOGRAMA', titulo: 'Rotina de foco', passos: [['Ritual', 'Mesa limpa, abas fechadas, fones'], ['Bloqueie', 'Notificações e sites de distração'], ['Foque 25 a 30 min', 'De preferência no seu pico de energia'], ['Pausa curta', 'A cada 25 a 30 minutos, para não esgotar']] },
+        { tipo: 'fluxo', kicker: 'CUSTO DA INTERRUPÇÃO', titulo: 'Por que cada interrupção pesa', passos: [['Notificação', 'Dose de dopamina: dá vontade de olhar'], ['Troca de tarefa', 'Context switching quebra o raciocínio'], ['20 a 25 min', 'É o tempo para o cérebro voltar ao foco total']] }] }
+  }
+};
+const RAMO_CORES = ['#0192FF', '#00A884', '#7C4DFF', '#FF6B3D', '#FF4F8B'];
+const tintOf = (hex) => hex + '1F';
 const SUGS = [
   { id: 's-decisao', t: 'Tomada de decisão inteligente', inst: OR, who: 'Senac', theme: 'lider', h: 3, cover: '/_blob/dace567d7a5cf1afe505ed5c742e4f78', tags: ['decisão', 'comportamento'], url: 'https://orango.senac.br/inicio/cursos/tomada-de-decisao-inteligente/', desc: 'Tomar decisões mais eficazes diante de contextos complexos.', ex: { cat: 'Comportamento' }, why: 'Continua o que você fez em "Processo de Julgamento e Tomada de Decisões Responsáveis".' },
   { id: 's-mktia', t: 'Marketing com IA e automação', inst: OR, who: 'Senac', theme: 'ia', h: 4, cover: '/_blob/200f0d220f2e4ce987ebeb98da0f7108', tags: ['IA', 'automação'], url: 'https://orango.senac.br/inicio/cursos/marketing-com-ia-e-automacao/', desc: 'Usar IA e automação para otimizar campanhas de marketing digital, reduzir custos e ganhar eficiência.', ex: { cat: 'Marketing' }, why: 'Você já tem 4 certificados de IA. Este leva a IA para automação de campanhas, perto do que você faz no Bitrix24.' },
@@ -762,17 +846,18 @@ const SUGS = [
   { id: 's-equipes', t: 'Gestão de Equipes Híbridas e Desafios para a Cultura Organizacional', inst: EV, who: 'Enap', theme: 'lider', h: 25, cover: '/_blob/b7cbbe0573ddafbe413d953f348f8b4d', tags: ['cultura', 'equipes'], url: 'https://www.escolavirtual.gov.br/cursos/gestao-de-equipes-hibridas-e-desafios-para-a-cultura-organizacional', desc: 'Gerir equipes híbridas e cuidar da cultura organizacional.', ex: { rating: '4,8', votes: 32, launch: '04/08/2023', pub: 'Gestores e quem trabalha com equipes' }, why: 'Combina com Desenvolvendo Times de Alta Performance e com o seu trabalho de treinar equipes.' }
 ];
 const CERTS = [
-  { t: 'Produtividade turbinada: como potencializar suas atividades com IA', img: '/_blob/f23837d26c38b64479a169beb7179c63', inst: OR, date: 'dez. 2026', theme: 'ia' },
-  { t: 'Desvendando a inteligência artificial', img: '/_blob/d212fe514b2081eb77c46fc3f70b0d6d', inst: OR, date: 'dez. 2026', theme: 'ia' },
-  { t: 'Sistemas com IA: do protótipo ao agente', img: '/_blob/1611e7b0f5c5796da9dd027d628f4077', inst: 'CESAR School', date: 'ago. 2026', theme: 'ia' },
-  { t: 'Gestão Ágil de Projetos com Scrum e Kanban', img: '/_blob/be9329c0162edd6a3453da52c899726f', inst: OR, date: 'dez. 2025', theme: 'gestao' },
-  { t: "Rec'n'Play 2025", img: '/_blob/97f0c71f5b4e154a553a6436d297e424', inst: 'Participação', date: 'nov. 2025', theme: 'eventos' },
-  { t: 'FluêncIA: IA Generativa', img: '/_blob/92df01acd5ffaf8d520611bc67f8f60d', inst: 'Fundação Bradesco', date: 'jul. 2025', theme: 'ia' },
-  { t: 'Imersão Acelera Time Comunicação', img: '/_blob/1806afee7a8a8cabc82f641d09d40440', inst: 'Grupo Acelerador', date: 'jul. 2025', theme: 'eventos' },
-  { t: 'Introdução à Gestão de Projetos', img: '/_blob/df60a1e0b76a21e336dc4d7fe49e66ff', inst: 'Fundação Bradesco', date: 'jun. 2025', theme: 'gestao' },
-  { t: 'Processo de Julgamento e Tomada de Decisões Responsáveis', img: '/_blob/4bda2f0cb408c3789c3f84afbc0fd2d5', inst: 'Fundação Bradesco', date: 'mai. 2025', theme: 'lider' },
+  { t: 'Produtividade turbinada: como potencializar suas atividades com IA', img: '/_blob/f23837d26c38b64479a169beb7179c63', inst: OR, date: 'dez. 2026', theme: 'ia', li: true },
+  { t: 'Desvendando a inteligência artificial', img: '/_blob/d212fe514b2081eb77c46fc3f70b0d6d', inst: OR, date: 'dez. 2026', theme: 'ia', li: true },
+  { t: 'Sistemas com IA: do protótipo ao agente', img: '/_blob/1611e7b0f5c5796da9dd027d628f4077', inst: 'CESAR School', date: 'ago. 2026', theme: 'ia', li: true },
+  { t: 'Gestão Ágil de Projetos com Scrum e Kanban', img: '/_blob/be9329c0162edd6a3453da52c899726f', inst: OR, date: 'dez. 2025', theme: 'gestao', li: true },
+  { t: "Rec'n'Play 2025", img: '/_blob/97f0c71f5b4e154a553a6436d297e424', inst: 'Participação', date: 'nov. 2025', theme: 'eventos', li: true },
+  { t: 'FluêncIA: IA Generativa', img: '/_blob/92df01acd5ffaf8d520611bc67f8f60d', inst: 'Fundação Bradesco', date: 'jul. 2025', theme: 'ia', li: true },
+  { t: 'Imersão Acelera Time Comunicação', img: '/_blob/1806afee7a8a8cabc82f641d09d40440', inst: 'Grupo Acelerador', date: 'jul. 2025', theme: 'eventos', li: true },
+  { t: 'Introdução à Gestão de Projetos', img: '/_blob/df60a1e0b76a21e336dc4d7fe49e66ff', inst: 'Fundação Bradesco', date: 'jun. 2025', theme: 'gestao', li: true },
+  { t: 'Processo de Julgamento e Tomada de Decisões Responsáveis', img: '/_blob/4bda2f0cb408c3789c3f84afbc0fd2d5', inst: 'Fundação Bradesco', date: 'mai. 2025', theme: 'lider', li: true },
   { t: 'Lei Geral de Proteção de Dados (LGPD)', img: '/_blob/32b867a95b89765636c7e509d7e1d2ab', inst: 'Fundação Bradesco', date: 'abr. 2025', theme: 'tec' },
-  { t: 'Oratória e Comunicação', img: '/_blob/c11e7ebd7fce87e81c41fe73441f737e', inst: 'MPE Select', date: 'abr. 2024', theme: 'lider' }
+  { t: 'Oratória e Comunicação', img: '/_blob/c11e7ebd7fce87e81c41fe73441f737e', inst: 'MPE Select', date: 'abr. 2024', theme: 'lider', li: true },
+  { t: 'Regulação da Preocupação e da Ansiedade', pdf: '/_blob/1563a5f24e2eebc0fc854d2b3114b057', file: 'Certificado - Regulação da Preocupação e da Ansiedade.pdf', inst: 'Fundação Bradesco', date: 'jul. 2024', h: 4, theme: 'lider', cvFora: true }
 ];
 // Luz da LIA: em 30/12/2026 o Pedro concluiu a Fase 1 na Orango (lido no player), então hoje já conta como dia de estudo.
 const STREAK_BEFORE = 0;
@@ -818,7 +903,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, matDraft: EMPTY_MAT, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: CERTS.map((k, i) => k.li ? 'k' + i : null).filter(Boolean), cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, matDraft: EMPTY_MAT, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -863,10 +948,10 @@ class Component extends DCLogic {
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT }) };
     };
     const active = all.map(deco).sort((a, b) => b.rank - a.rank);
-    const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: true }))).map((k) => { const th = theme(k.theme);
+    const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: !k.cvFora }))).map((k) => { const th = theme(k.theme);
       return { ...k, img: k.img || '', pdf: k.pdf || '', file: k.file || '', hasImg: !!k.img, isPdf: !k.img && !!k.pdf, noImg: !k.img, noFile: !k.img && !k.pdf, key: monthKey(k.date),
         placeholder: k.pdf ? 'PDF guardado · clique para abrir' : 'Arquivo ainda na plataforma',
-        cvLabel: k.inCv ? '✓ No currículo' : s.cvQueue.includes(k.id) ? 'Na fila do currículo' : 'Novo · fora do currículo', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
+        cvLabel: k.cvFora ? 'Fora do currículo' : k.inCv ? '✓ No currículo' : s.cvQueue.includes(k.id) ? 'Na fila do currículo' : 'Novo · fora do currículo', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
         color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: k.id }) }; }).sort((a, b) => b.key - a.key);
     const vc0 = s.cert === null ? null : certs.find((k) => k.id === s.cert) || null;
     // LinkedIn (C8, C32): link "Adicionar ao perfil" já preenchido e rascunho de post editável.
@@ -893,7 +978,7 @@ class Component extends DCLogic {
     const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && s.studiedToday ? '#0192FF' : 'rgba(255,255,255,.06)', border: i === wd ? '#4DB2FF' : 'rgba(255,255,255,.18)', shadow: i === wd && s.studiedToday ? '0 0 14px rgba(1,146,255,.8)' : 'none' }));
     const tiers = TIERS.map(([min, name, range], i) => ({ name, range, orb: ORB[i].orb, shadow: ORB[i].sm, border: i === ti ? '#0192FF' : '#E3E8F0' }));
 
-    const cvPend = certs.filter((k) => !k.inCv && !s.cvQueue.includes(k.id)), cvPendN = cvPend.length, cvQN = s.cvQueue.length;
+    const cvPend = certs.filter((k) => !k.inCv && !k.cvFora && !s.cvQueue.includes(k.id)), cvPendN = cvPend.length, cvQN = s.cvQueue.length;
     const navOn = s.screen === 'curso' ? 'cursos' : s.screen;
     const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['luz', 'Luz da LIA', '#4DB2FF', days + (days === 1 ? ' dia' : ' dias')], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)], ['curriculo', 'Currículo', '#8A93A3', cvPendN ? cvPendN + ' novo' + (cvPendN === 1 ? '' : 's') : '✓']].map(([id, label, dot, badge]) => ({
       label, dot, badge, current: navOn === id ? 'page' : 'false', go: () => set({ screen: id }),
@@ -931,10 +1016,23 @@ class Component extends DCLogic {
     const addMat = () => { const url = fixUrl(md.url);
       if (!md.t.trim() || (!url && !file)) return this.toast('Falta informação', canFile ? 'Preencha o título e o link, ou envie o arquivo.' : 'Preencha o título e o link do material.', {});
       this.toast('Material guardado', file ? file + ' vai para o seu Drive' : MT[md.type][0] + ' em ' + sel.t, putMats([{ id: 'm' + s.seq, type: md.type, t: md.t.trim(), url, file }].concat(matsArr), { matDraft: { ...EMPTY_MAT, type: md.type }, seq: s.seq + 1 })); };
-    const rsData = RESUMOS[sel.id] || {};
+    const visOf = (vz, r) => {
+      if (!vz) return { hasMapa: false, mapa: [], mapaCentro: '', mapaLinha: '0', visuais: [] };
+      const sigOf = (t) => { const c = (r.conceitos || []).find(([k]) => k === t || k.startsWith(t)); return c ? c[1] : ''; };
+      const mapa = vz.mapa.map(([ramo, itens], k) => { const cor = RAMO_CORES[k % RAMO_CORES.length]; return { ramo, cor, bg: tintOf(cor), itens: itens.map((t) => { const sig = sigOf(t); return { t, sig, cur: sig ? 'help' : 'default' }; }) }; });
+      const visuais = (vz.visuais || []).map((v) => {
+        const base = { kicker: v.kicker, titulo: v.titulo, isFluxo: v.tipo === 'fluxo', isMatriz: v.tipo === 'matriz', isNiveis: v.tipo === 'niveis', isGrade: v.tipo === 'grade', loop: !!v.loop, loopTxt: v.loop || '', passos: [], top: [], bottom: [], niveis: [], itens: [], colA: '', colB: '', rowA: '', rowB: '' };
+        if (v.tipo === 'fluxo') base.passos = v.passos.map(([t, d], k) => { const cor = RAMO_CORES[k % RAMO_CORES.length]; return { n: k + 1, t, d, cor, bg: tintOf(cor), arrow: k < v.passos.length - 1 }; });
+        if (v.tipo === 'matriz') { const q = v.q.map(([k, t, d, cor]) => ({ k, t, d, cor, bg: tintOf(cor) })); Object.assign(base, { top: q.slice(0, 2), bottom: q.slice(2), colA: v.colA, colB: v.colB, rowA: v.rowA, rowB: v.rowB }); }
+        if (v.tipo === 'niveis') base.niveis = v.niveis.map(([k, t, d, cor], j) => ({ k, t, d, cor, bg: tintOf(cor), w: (100 - j * 12) + '%' }));
+        if (v.tipo === 'grade') base.itens = v.itens.map(([t, d], k) => { const cor = RAMO_CORES[k % RAMO_CORES.length]; return { n: k + 1, t, d, cor, bg: tintOf(cor) }; });
+        return base; });
+      return { hasMapa: true, mapa, mapaCentro: vz.centro, mapaLinha: Math.min(90, mapa.length * 24) + '%', visuais };
+    };
+    const rsData = RESUMOS[sel.id] || {}, vsData = VISUAIS[sel.id] || {};
     const rs = { objetivo: rsData.objetivo || sel.desc, mods: sel.mods.map((name, i) => { const isDone = !!doneArr[i], isCur = sel.current === i && !!rsData[i], r = !isDone && !isCur ? null : i === 0 && !rsData[0] ? { fonte: 'abertura do curso', objetivo: 'Apresentar o curso e as fases. O conteúdo começa na Fase 1.', pontos: [], conceitos: [] } : rsData[i]; const ready = !!r;
       return { label: 'Módulo ' + (i + 1) + ' · ' + name, ready, waiting: !ready, badge: ready ? (isDone ? 'Resumo pronto' : 'Em andamento · resumo do que já tem') : 'Ainda não concluído', ink: ready ? (isDone ? '#006B54' : '#7A5A00') : '#5A6170', bg: ready ? (isDone ? '#DDF7EF' : '#FFF4CC') : '#EEF1F6',
-        objetivo: r ? r.objetivo : '', fonte: r ? r.fonte : '', pontos: r ? r.pontos.map((txt) => ({ txt })) : [], hasPontos: !!(r && r.pontos.length), conceitos: r ? r.conceitos.map(([termo, sig]) => ({ termo, sig })) : [], hasConceitos: !!(r && r.conceitos.length) }; }) };
+        objetivo: r ? r.objetivo : '', fonte: r ? r.fonte : '', pontos: r ? r.pontos.map((txt) => ({ txt })) : [], hasPontos: !!(r && r.pontos.length), conceitos: r ? r.conceitos.map(([termo, sig]) => ({ termo, sig })) : [], hasConceitos: !!(r && r.conceitos.length), ...visOf(r ? vsData[i] : null, r) }; }) };
     const myCert = certs.find((k) => k.cid === sel.id);
     const startCert = (prefill) => set({ screen: 'certificados', cf: { file: '', img: '', pdf: '', reading: false, t: '', inst: '', month: '', h: '', theme: 'tec', fromName: false, ...prefill } });
     const selCert = myCert ? { has: true, none: false, hasImg: myCert.hasImg, isPdf: myCert.isPdf, img: myCert.img, open: myCert.open, line: myCert.inst + ' · ' + myCert.date + (myCert.h ? ' · ' + myCert.h + ' h' : '') }
@@ -961,10 +1059,11 @@ class Component extends DCLogic {
     const resumeC = active.find((c) => c.enrolled && c.pct < 100);
     const resume = resumeC ? { url: resumeC.startUrl, label: resumeC.pct > 0 ? 'Voltar aos estudos' : 'Começar agora', sub: resumeC.t + (resumeC.pct > 0 ? ' · ' + resumeC.pct + '%' : '') } : { url: '', label: '', sub: '' };
     // Linhas no formato do currículo (C7): **Nome** (Instituição - mês ano), do mais recente ao mais antigo.
-    const cvLines = certs.map((k) => ({ t: k.t, inst: k.inst === 'Participação' ? 'participação' : k.inst, date: k.date, isNew: !k.inCv, tag: s.cvQueue.includes(k.id) ? 'NA FILA' : 'NOVO', tagBg: s.cvQueue.includes(k.id) ? '#FFE58A' : '#9CC9FF' }));
+    const foraN = certs.filter((k) => k.cvFora).length;
+    const cvLines = certs.filter((k) => !k.cvFora).map((k) => ({ t: k.t, inst: k.inst === 'Participação' ? 'participação' : k.inst, date: k.date, isNew: !k.inCv, tag: s.cvQueue.includes(k.id) ? 'NA FILA' : 'NOVO', tagBg: s.cvQueue.includes(k.id) ? '#FFE58A' : '#9CC9FF' }));
     const cv = cvPendN ? { badge: cvPendN + (cvPendN === 1 ? ' CERTIFICADO NOVO' : ' CERTIFICADOS NOVOS'), ink: '#0062B8', bg: '#E6F2FF', title: cvPendN === 1 ? 'Um certificado ainda não está no currículo' : cvPendN + ' certificados ainda não estão no currículo', text: 'Eles aparecem na prévia com a marca NOVO, já na posição certa.', canSend: true }
       : cvQN ? { badge: 'NA FILA', ink: '#7A5A00', bg: '#FFF4CC', title: 'O Claude vai atualizar o currículo', text: 'Na próxima vez que trabalhar no LIA, ele mostra as linhas novas no chat, espera o seu OK, atualiza a página e o PDF do Drive.', canSend: false }
-      : { badge: 'TUDO EM DIA', ink: '#006B54', bg: '#DDF7EF', title: 'O currículo está em dia', text: 'Os ' + certs.length + ' certificados da LIA já estão no currículo. Quando um certificado novo entrar, ele aparece aqui.', canSend: false };
+      : { badge: 'TUDO EM DIA', ink: '#006B54', bg: '#DDF7EF', title: 'O currículo está em dia', text: 'Os ' + cvLines.length + ' certificados escolhidos para o currículo já estão lá' + (foraN ? ' (' + foraN + ' fica fora por escolha sua).' : '.') + ' Quando um certificado novo entrar, ele aparece aqui.', canSend: false };
     const sendCv = () => this.toast('Pedido anotado', 'O Claude atualiza o currículo e te pede o OK antes.', { cvQueue: s.cvQueue.concat(cvPend.map((k) => k.id)) });
     const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
       const th = theme(g.theme);
@@ -996,7 +1095,7 @@ class Component extends DCLogic {
       active, continueList: active.slice(0, 3), continueTitle: active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter(inTheme),
       sel, tabs, tabGeral: s.tab === 'geral', tabMat: s.tab === 'materiais', tabNotas: s.tab === 'notas', tabCert: s.tab === 'cert', selCert,
       certFilters, galleryCerts, noCerts: galleryCerts.length === 0, newCert: () => startCert({ cid: null }),
-      certLine: certs.length + ' certificados' + (cvPendN ? ', ' + cvPendN + (cvPendN === 1 ? ' novo fora do currículo.' : ' novos fora do currículo.') : cvQN ? ', com ' + cvQN + ' na fila do currículo.' : ', todos já no seu currículo.'),
+      certLine: certs.length + ' certificados' + (cvPendN ? ', ' + cvPendN + (cvPendN === 1 ? ' novo fora do currículo.' : ' novos fora do currículo.') : cvQN ? ', com ' + cvQN + ' na fila do currículo.' : foraN ? ', ' + (certs.length - foraN) + ' no currículo e ' + foraN + ' fora por escolha sua.' : ', todos já no seu currículo.'),
       hasCertForm: !!cf, closeCertForm: () => set({ cf: null }), resetCertFile: () => set({ cf: { ...cf, file: '', img: '', pdf: '' } }), saveCert,
       setCertFile: (e) => onCertFile(e), setCertFileNovo: (e) => onCertFile(e, { screen: 'certificados' }),
       themeOpts: THEMES,

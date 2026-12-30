@@ -4,6 +4,19 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.3-prototipo] - 2026-12-30
+
+Resumos visuais e certificados conferidos com o LinkedIn.
+
+#### Adicionado
+- Mapa mental em cada módulo do resumo: o tema fica no centro e os ramos são coloridos; o significado do termo aparece ao passar o mouse (C36).
+- Diagramas no resumo: fluxogramas (as 4 fases, os passos do GTD, o quadro Kanban, o ciclo Pomodoro, as perguntas para um pedido novo, a rotina de foco e o custo da interrupção), a Matriz de Eisenhower em quadrantes, o método ABC em níveis e os 7 hábitos em cartões (C36).
+- O certificado "Regulação da Preocupação e da Ansiedade" na galeria, marcado como "Fora do currículo" (C37).
+
+#### Alterado
+- Na seção LinkedIn, os certificados que já estão no perfil aparecem como adicionados (C37).
+- As leituras agendadas também montam o resumo visual das fases novas (C36).
+
 ### [cursos-v0.6.2-prototipo] - 2026-12-30
 
 Progresso só automático.
