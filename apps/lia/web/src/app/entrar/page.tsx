@@ -7,6 +7,8 @@ const EM_ORBITA = ['Aprender', 'Colecionar', 'Organizar', 'Acompanhar'];
 // Login da LIA no formato do Oráculo: conteúdo à esquerda e vitrine com órbita à direita (G12).
 export default async function Entrar({ searchParams }: PageProps<'/entrar'>) {
   const { erro } = await searchParams;
+  // O botão do Google só aparece depois que o provedor for ligado no Supabase (G14).
+  const googleAtivo = process.env.LIA_GOOGLE_ATIVO === '1';
   return (
     <div className="entrada">
       <div className="entrada-painel">
@@ -16,18 +18,22 @@ export default async function Entrar({ searchParams }: PageProps<'/entrar'>) {
             <p className="rotulo">SUA CONTA</p>
             <h1>Entrar</h1>
             <p className="suave entrada-sub">
-              Entre com a sua conta Google ou com um link no seu e-mail para abrir a LIA e escolher entre os seus Cursos e as suas HQs.
+              Receba um link no seu e-mail para abrir a LIA e escolher entre os seus Cursos e as suas HQs.
             </p>
           </div>
           {erro ? (
             <p role="alert" className="entrada-alerta">
-              Esta conta não tem acesso à LIA. Entre com a conta Google do dono.
+              Esta conta não tem acesso à LIA, ou o link foi aberto em outro navegador. Entre com a conta do dono.
             </p>
           ) : null}
           <div className="entrada-cartao">
-            <BotaoGoogle />
-            <div className="entrada-ou"><span>ou</span></div>
             <FormEmail />
+            {googleAtivo ? (
+              <>
+                <div className="entrada-ou"><span>ou</span></div>
+                <BotaoGoogle />
+              </>
+            ) : null}
             <p className="entrada-apoio">Acesso pessoal: só a conta do dono entra.</p>
           </div>
         </main>

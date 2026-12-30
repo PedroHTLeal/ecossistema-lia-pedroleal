@@ -8,7 +8,7 @@ export function FormEmail() {
   if (estado.enviado) {
     return (
       <p role="status" className="entrada-ok">
-        Pronto. Se este for o e-mail da LIA, o link para entrar já está na sua caixa de entrada. Ele vale por uma hora.
+        Pronto. Se este for o e-mail da LIA, o link para entrar já está na sua caixa de entrada. Abra-o neste mesmo navegador.
       </p>
     );
   }
