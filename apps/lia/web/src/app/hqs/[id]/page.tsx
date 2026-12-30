@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { buscaEstante, carregarHqs, icone, ofertas, reais } from '@/lib/hqs';
+import { buscaEstante, carregarHqs, data, DESTINOS, icone, ofertas, reais } from '@/lib/hqs';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,9 +25,16 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
             </p>
           ) : null}
           <p className="info">
-            {h.situacao === 'tenho' ? 'Já está na sua estante.' : 'Na sua lista de desejos.'}
+            {h.situacao === 'tenho' ? 'Já está na sua estante.' : h.situacao === 'sugestao' ? 'Sugestão do Claude.' : 'Na sua lista de desejos.'}
+            {h.categoria ? ` Categoria: ${h.categoria}.` : ''}
             {h.isbn ? ` ISBN ${h.isbn}.` : ''}
           </p>
+          {h.sinopse ? (
+            <>
+              <h2>Sinopse</h2>
+              <p>{h.sinopse}</p>
+            </>
+          ) : null}
 
           <h2>Onde está mais em conta</h2>
           {lista.length ? (
@@ -49,9 +56,31 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
             </p>
           )}
           <p className="info">
-            Preços vistos em {h.precos_em ? new Date(`${h.precos_em}T12:00:00`).toLocaleDateString('pt-BR') : 'data não registrada'}, sem frete.
+            Preços vistos em {h.precos_em ? data(h.precos_em) : 'data não registrada'}, sem frete.
             Na Estante Virtual o exemplar pode ser usado, e o link abre uma busca: o preço visto pode já ter sido vendido.
           </p>
+
+          {h.situacao !== 'tenho' && h.frete_trabalho != null && h.preco_livraria != null ? (
+            <>
+              <h2>Com frete, na Martins Fontes</h2>
+              <ul className="hq-ofertas">
+                {DESTINOS.map((d) => (
+                  <li key={d.nome}>
+                    <span>
+                      {d.nome}
+                      <small>
+                        {reais(Number(h.preco_livraria))} + {reais(Number(h[d.frete]))} de frete · até {h[d.prazo]} dias úteis
+                      </small>
+                    </span>
+                    <b>{reais(Number(h.preco_livraria) + Number(h[d.frete]))}</b>
+                  </li>
+                ))}
+              </ul>
+              <p className="info">
+                Frete mais barato simulado na loja em {h.frete_em ? data(h.frete_em) : 'data não registrada'}. Na Estante Virtual o frete depende do vendedor e não foi calculado.
+              </p>
+            </>
+          ) : null}
         </div>
       </section>
       {h.imagens.length ? (

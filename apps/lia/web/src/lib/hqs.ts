@@ -7,7 +7,10 @@ export type Hq = {
   editora: string | null;
   editora_site: string | null;
   isbn: string | null;
-  situacao: 'quero' | 'tenho';
+  situacao: 'quero' | 'tenho' | 'sugestao';
+  categoria: string | null;
+  sinopse: string | null;
+  motivo: string | null;
   loja_marcada: string | null;
   preco_estante: number | null;
   preco_livraria: number | null;
@@ -16,12 +19,46 @@ export type Hq = {
   capa: string | null;
   imagens: string[];
   precos_em: string | null;
+  frete_trabalho: number | null;
+  prazo_trabalho: number | null;
+  frete_casa: number | null;
+  prazo_casa: number | null;
+  frete_em: string | null;
 };
+
+// Frete de um pedido único com várias HQs, na Martins Fontes.
+export type Pedido = {
+  hqs: string[];
+  frete_trabalho: number;
+  prazo_trabalho: number;
+  frete_casa: number;
+  prazo_casa: number;
+  em: string;
+};
+
+export const DESTINOS = [
+  { nome: 'Trabalho', frete: 'frete_trabalho', prazo: 'prazo_trabalho' },
+  { nome: 'Casa', frete: 'frete_casa', prazo: 'prazo_casa' },
+] as const;
+
+export const data = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR');
 
 export const LOJAS = {
   estante: { nome: 'Estante Virtual', site: 'estantevirtual.com.br' },
   livraria: { nome: 'Martins Fontes', site: 'martinsfontespaulista.com.br' },
 } as const;
+
+// Ordem das prateleiras na estante.
+export const CATEGORIAS = [
+  'Vida e sentimentos',
+  'História, reportagem e clássicos',
+  'Humor e tirinhas',
+  'Aventura e fantasia',
+  'Super-heróis',
+  'Turma da Mônica (Graphic MSP)',
+  'Outras',
+];
+export const categoria = (h: Hq) => (h.categoria && CATEGORIAS.includes(h.categoria) ? h.categoria : 'Outras');
 
 export const icone = (site: string) => `https://www.google.com/s2/favicons?domain=${site}&sz=64`;
 export const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -41,4 +78,10 @@ export async function carregarHqs() {
   const { data, error } = await sb.from('lia_hqs').select('*').order('ordem');
   if (error) throw new Error(error.message);
   return (data ?? []) as Hq[];
+}
+
+export async function carregarPedido() {
+  const { data, error } = await banco().from('lia_hqs_pedido').select('*').maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as Pedido | null;
 }

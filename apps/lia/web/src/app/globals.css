@@ -248,3 +248,22 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
   .espaco-nome { font-size: 26px; }
   .espaco-abrir { margin-top: 4px; padding: 7px 22px; }
 }
+/* Cores por área (G19): Cursos em verde, HQs em azul claro. */
+.casca { --azul: #00a884; --azul-texto: #006b54; }
+.casca .menu a[aria-current='page'] { background: #ddf7ef; }
+.hq-pagina { --azul: #0b7fc4; --azul-texto: #0a5f94; }
+.espaco-cursos { background: linear-gradient(150deg, #0c9a6c, #04503a); }
+.espaco-hqs { background: linear-gradient(150deg, #d6f0ff, #7fcbff); color: var(--marinho); }
+.espaco-hqs .espaco-texto, .espaco-hqs .espaco-info { color: var(--marinho); }
+.espaco-hqs .espaco-abrir { background: var(--marinho); color: #fff; }
+.hq-resumo { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.hq-resumo li { display: flex; flex-direction: column; padding: 14px 20px; min-width: 140px; border-radius: 16px; background: linear-gradient(150deg, #e3f5ff, #c3e7ff); color: var(--marinho); font-size: 13px; }
+.hq-resumo b { font-size: 26px; }
+.hq-como summary { cursor: pointer; font-weight: 800; color: var(--azul-texto); }
+.hq-como ol { margin-top: 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.hq-atalho { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: #e3f5ff; color: var(--azul-texto); text-decoration: none; }
+.hq-prateleira { scroll-margin-top: 16px; display: flex; flex-direction: column; gap: 12px; padding-top: 12px; border-top: 3px solid #c3e7ff; }
+.hq-capa { position: relative; transition: box-shadow 0.2s ease; }
+.hq-cartao:hover .hq-capa { box-shadow: 0 12px 26px rgba(7, 26, 61, 0.22); }
+.hq-selo { position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: 99px; background: #006b54; color: #fff; font-size: 12px; font-style: normal; font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) { .hq-capa { transition: translate 0.2s ease, box-shadow 0.2s ease; } .hq-cartao:hover .hq-capa { translate: 0 -6px; } }

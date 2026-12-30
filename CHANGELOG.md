@@ -12,6 +12,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## LIA (site)
 
+### [hqs-v0.2.0] - 2026-12-30
+
+#### Adicionado
+- Prateleiras por categoria, selo "Já tenho", sinopses, sugestões e explicação de como incluir uma HQ (G19).
+- Frete na Martins Fontes para o trabalho e para casa, por HQ e num pedido único (G20).
+
+#### Alterado
+- HQs em azul claro e Cursos em verde.
+
 ### [lia-v0.2.0] - 2026-12-30
 
 #### Alterado
