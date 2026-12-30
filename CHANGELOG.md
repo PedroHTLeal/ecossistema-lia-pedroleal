@@ -4,6 +4,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.1.2-prototipo] - 2026-12-30
+
+Capas oficiais e certificados de verdade no protótipo.
+
+#### Alterado
+- Capas: os cursos usam a capa oficial da Orango e da EV.G no lugar das capas desenhadas (decisão C15).
+
+#### Adicionado
+- Certificados: cada card mostra o certificado e abre em tela grande ao clicar (decisão C14). 7 dos 11 já têm o arquivo; os outros 4 aparecem como "Arquivo ainda na plataforma".
+- Na tela Cursos, os itens de "Concluídos" também abrem o certificado.
+
 ### [cursos-v0.1.1-prototipo] - 2026-12-30
 
 Redesenho do protótipo com a marca da LIA e gamificação.
