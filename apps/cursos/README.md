@@ -19,7 +19,6 @@ As decisões que guiam o app estão em [docs/decisoes.md](../../docs/decisoes.md
 A pasta [`prototipo/`](prototipo/) guarda o protótipo navegável da v0.1, feito como um canvas de design do Claude.
 O arquivo `Main.dc.html` só funciona dentro desse editor. Ele fica aqui como registro do que foi aprovado.
 
-Pendências do protótipo, para o redesenho:
-- aplicar o nome LIA (o protótipo ainda diz "Meus cursos");
-- aplicar o visual combinado na decisão C9;
-- mostrar as etiquetas (decisão C1). Hoje o protótipo tem só o tema principal.
+O redesenho já aplicou o nome e o logo da LIA, o visual (C10), as etiquetas (C1), a gamificação (C11), as capas e as informações essenciais de cada curso (C12) e as telas minimalistas (C13).
+
+Pendentes com o Pedro: a fonte dele (a Fredoka é provisória, C10) e a aprovação das capas desenhadas (C12).

@@ -15,7 +15,7 @@ Quando uma decisão mudar, atualize aqui. Não apague a antiga: marque como ~~su
 | G6 | Versões por app, com tags `<app>-vX.Y.Z` e um CHANGELOG. | Organização por versões, pedida pelo Pedro. | 2026-12-30 |
 | G5a | Exceções à G5, aprovadas pelo Pedro: o nome dele e a lista real de certificados (que já estão no currículo público) podem ficar no repositório, e os commits continuam assinados com o e-mail dele. | Decisão do Pedro. | 2026-12-30 |
 | G8 | O repositório se chama `ecossistema-lia-pedroleal`. | Escolha do Pedro. | 2026-12-30 |
-| G9 | A marca da LIA é a lupa com rosto sorridente + a palavra "LIA" em letras grossas e arredondadas, em azul (#1A8CFF) ou preto. Arquivo: `docs/marca/lia-logo.png`. | Logo enviado pelo Pedro. | 2026-12-30 |
+| G9 | A marca da LIA é a lupa com rosto sorridente + a palavra "LIA" em letras grossas e arredondadas, em azul (#0192FF, medido no arquivo do logo) ou preto. Arquivo: `docs/marca/lia-logo.png`. | Logo enviado pelo Pedro. | 2026-12-30 |
 | G7 | Toda entrega passa pelo agente revisor antes de ser mostrada ao Pedro. | Pedido do Pedro, para que nada fuja do combinado. | 2026-12-30 |
 
 ## App Cursos
@@ -30,7 +30,11 @@ Quando uma decisão mudar, atualize aqui. Não apague a antiga: marque como ~~su
 | C6 | O resumo é opcional, e um botão pode gerar um rascunho com IA a partir das anotações. | C2. | 2026-12-30 |
 | C7 | O currículo é a página HTML que o Pedro já tem. Os certificados entram na seção CERTIFICADOS, do mais recente ao mais antigo, no formato **Nome** (Instituição - mês ano). O PDF no Drive também precisa ser atualizado. | É o currículo atual do Pedro. | 2026-12-30 |
 | C8 | No LinkedIn, o app gera o link "Adicionar ao perfil" já preenchido e um rascunho de post. O último clique é do Pedro. | O LinkedIn não deixa apps pessoais editarem o perfil. | 2026-12-30 |
-| C9 | Visual: estrutura do projeto Oráculo (fontes, containers, organização), cores atuais por enquanto, e a fonte enviada pelo Pedro em alguns lugares. | Pedido do Pedro, para deixar o app mais apresentável. | 2026-12-30 |
+| ~~C9~~ | ~~Visual: estrutura do Oráculo, cores atuais por enquanto.~~ Substituída pela C10. | | 2026-12-30 |
+| C10 | Visual: estrutura do Oráculo (fonte Plus Jakarta Sans, eyebrows em maiúsculas, cards brancos com borda leve e cantos de 14 a 24 px, painel escuro com órbitas). Agora com mais cores: o azul da LIA (#0192FF), o azul-marinho #071A3D e uma cor viva por tema. A fonte arredondada Fredoka aparece nos números e destaques, perto do estilo do logo. **Provisória:** fica até o Pedro mandar o nome ou o arquivo da fonte dele. Tem animações (barras, cards, órbitas, avisos), e todas respeitam a opção "reduzir movimento" do sistema. | O Pedro pediu algo "bem bonito e bem legal de se mexer". | 2026-12-30 |
+| C11 | Gamificação: 50 XP por módulo, +250 XP por curso concluído, 300 XP por certificado. Oito níveis (Curioso → Lenda), sequência de dias estudando, conquistas e avisos de XP. Missões do dia com bônus de verdade: +50 XP por concluir 1 módulo e +100 XP por avançar em 2 cursos. | Pedido do Pedro ("eu quero uma gamificação também"). | 2026-12-30 |
+| C12 | **Capas provisórias, aguardando o Pedro:** eu tinha proposto usar a imagem oficial de cada curso, mas entreguei capas desenhadas. Cada curso tem uma capa desenhada pela LIA, na cor do tema, com um ícone próprio e a sigla da plataforma. A página do curso mostra as informações essenciais: instituição, conteudista, carga horária, módulos, modalidade, certificado e público-alvo. Nos cursos da EV.G também aparecem a nota dos alunos e a data de lançamento; nos da Orango, a categoria. O público dos cursos da Orango vem do FAQ da plataforma ("não é preciso experiência prévia"). | O Pedro pediu capa e informações essenciais. Não usamos as imagens oficiais porque o protótipo não carrega imagens de fora e o repositório é público. | 2026-12-30 |
+| C13 | Telas minimalistas: um foco por tela e uma ordem clara de leitura. O Painel mostra só nível, cursos para continuar e missões do dia. Sequência e conquistas ficam na tela Conquistas. | Pedido do Pedro ("não seja algo poluído"). | 2026-12-30 |
 
 ## Plano de versões do app Cursos
 
