@@ -146,52 +146,6 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .semana span.hoje { border-color: #4db2ff; }
 
 /* Entrada da LIA (G12): o mesmo formato do login do Oráculo, com as cores da LIA. */
-.entrada { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; background: #fff; }
-.entrada-painel { display: flex; flex-direction: column; gap: 2.5rem; width: 100%; max-width: 36rem; margin: 0 auto; padding: 2.2rem 1.25rem; }
-.entrada-corpo { display: flex; flex-direction: column; gap: 1.5rem; }
-.entrada-corpo h1 { font-size: clamp(30px, 4.5vw, 36px); margin: 6px 0 10px; }
-.entrada-sub { font-size: 16px; }
-.entrada-cartao { display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid var(--borda); border-radius: 16px; box-shadow: 0 10px 30px rgba(7, 26, 61, 0.06); }
-.entrada-apoio { font-size: 13px; color: var(--suave); text-align: center; }
-.entrada-alerta { color: #b8124e; font-weight: 600; font-size: 14px; }
-.botao-google {
-  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 14px 18px;
-  border-radius: 12px; border: 0; background: var(--marinho); color: #fff; font-weight: 700; font-size: 15px;
-}
-.botao-google svg { background: #fff; border-radius: 50%; padding: 3px; width: 26px; height: 26px; }
-.botao-google:hover:not(:disabled) { background: #0c2a5e; }
-.botao-google:disabled { opacity: 0.7; cursor: progress; }
-
-.vitrine { display: none; }
-@media (min-width: 1024px) {
-  .entrada { grid-template-columns: minmax(32rem, 46%) 1fr; }
-  .entrada-painel { max-width: 34rem; padding: 3.5rem 3rem; }
-  .vitrine { position: sticky; top: 0; display: block; height: 100vh; overflow: hidden; background: var(--marinho); color: #fff; }
-}
-.orbita { position: absolute; inset: 0 0 8rem; display: grid; place-items: center; }
-.anel, .anel-rotativo { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.09); }
-.anel-1 { width: 15rem; height: 15rem; }
-.anel-2 { width: 25rem; height: 25rem; }
-.anel-3 { width: 36rem; height: 36rem; }
-.anel-rotativo { width: 25rem; height: 25rem; border: none; animation: girar 60s linear infinite; }
-.orbita-rotulo {
-  position: absolute; padding: 0.3rem 0.8rem; border-radius: 999px; background: #fff; color: var(--texto);
-  font-size: 0.72rem; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 8px rgba(28, 28, 28, 0.1);
-  animation: girar 60s linear infinite reverse;
-}
-.posicao-0 { top: 0; left: 50%; translate: -50% -50%; }
-.posicao-1 { top: 50%; left: 100%; translate: -50% -50%; }
-.posicao-2 { top: 100%; left: 50%; translate: -50% -50%; }
-.posicao-3 { top: 50%; left: 0; translate: -50% -50%; }
-.orbita-nucleo {
-  display: grid; place-items: center; width: 9rem; height: 9rem; border-radius: 50%;
-  background: var(--azul); box-shadow: 0 0 80px rgba(1, 146, 255, 0.35);
-}
-.vitrine-citacao { position: absolute; right: 3.5rem; bottom: 3rem; left: 3.5rem; }
-.vitrine-citacao p { max-width: 34rem; color: rgba(255, 255, 255, 0.85); }
-.vitrine-citacao .citacao { margin-bottom: 0.5rem; font-size: 1.6rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: #fff; }
-@keyframes girar { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .anel-rotativo, .orbita-rotulo { animation: none; } }
 
 /* Início da LIA: escolha entre Cursos e HQs. */
 .inicio { min-height: 100vh; position: relative; overflow: hidden; }
@@ -217,12 +171,6 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .espaco-abrir { font-weight: 800; }
 .hq-vazio { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 36px; }
 .voltar-lia { font-size: 13px; font-weight: 700; color: var(--azul-texto); text-decoration: none; padding: 0 6px; }
-.entrada-ou { display: flex; align-items: center; gap: 12px; color: var(--suave); font-size: 13px; }
-.entrada-ou::before, .entrada-ou::after { content: ''; flex: 1; height: 1px; background: var(--borda); }
-.entrada-form { display: flex; flex-direction: column; gap: 8px; }
-.entrada-rotulo { font-weight: 600; font-size: 14px; }
-.entrada-campo { padding: 12px 14px; border: 1px solid #d5dce7; border-radius: 12px; font: inherit; }
-.entrada-campo:focus { outline: 3px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
 .hq-corpo { max-width: 1100px; width: 100%; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .hq-corpo > section, .hq-grade { width: 100%; }
 .hq-abas { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -242,8 +190,6 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .hq-paginas { display: flex; gap: 12px; overflow-x: auto; padding-top: 12px; }
 .hq-paginas img { height: 360px; width: auto; border-radius: 8px; border: 1px solid var(--borda); }
 @media (max-width: 700px) { .hq-detalhe { grid-template-columns: 1fr; } }
-.entrada-primeiro summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--azul-texto); text-align: center; }
-.entrada-primeiro form, .entrada-primeiro p { margin-top: 12px; }
 .boas-vindas { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #071a3d; color: #fff; font-size: 22px; font-weight: 700; animation: bv-sai 0.5s ease 2s forwards; }
 .bv-lia { position: relative; width: 190px; height: 190px; animation: bv-pula 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .bv-lia img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }

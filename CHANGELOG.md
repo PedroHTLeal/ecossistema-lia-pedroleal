@@ -12,19 +12,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## LIA (site)
 
-**Sem login desde 30/12/2026 (G17):** os itens de login abaixo foram retirados antes do lançamento.
-
 ### [lia-v0.1.0] - não lançado
 
 Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 
 #### Adicionado
-- Login novo no formato do Oráculo: conteúdo à esquerda e vitrine azul-marinho com a lupa da LIA em órbita à direita. Ele não fala de cursos.
-- Início da LIA, onde se escolhe entre Cursos e HQs.
+- Início da LIA, sem login (G17), onde se escolhe entre Cursos e HQs.
 - Animação da LIA ficando feliz ao abrir o Início (G16).
 - Espaço próprio das HQs em `/hqs` (G13); a estante está em `hqs-v0.1.0`.
-- Entrada por e-mail e senha, só para o dono. O botão do Google aparece quando o provedor for ligado (G14).
-- Primeiro acesso e senha esquecida por link no e-mail, com a senha criada pelo próprio dono (G14).
 
 #### Alterado
 - O código saiu de `apps/cursos/web` e foi para `apps/lia/web`. As páginas de Cursos agora ficam em `/cursos` (Painel), `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
@@ -33,11 +28,10 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 
 ### [cursos-v1.0.0] - não lançado
 
-Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados. Já foi publicada na Vercel, mas só será lançada (com a tag) quando o login funcionar no ar.
+Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados. Já foi publicada na Vercel, mas só será lançada (com a tag) depois de conferida no ar.
 
 #### Adicionado
 - App em Next.js com dados no Supabase (G3, G11). Hoje o código fica em `apps/lia/web`, nas rotas `/cursos` (G12).
-- Login só para o Pedro (hoje por e-mail e senha, G14): o e-mail é conferido no servidor e o banco só libera os dados para o dono, pelo RLS (G11).
 - Telas Painel, Cursos (abas Na sua lista e Concluídos, com filtro por tema), detalhe do curso e Foco da LIA (C17, C40, C42).
 - Sugestões gratuitas e com certificado, com Aprovar e Agora não (C20, C41).
 - Os dados do protótipo vieram para o banco: cursos, sugestões, módulos, certificados e dias de estudo.

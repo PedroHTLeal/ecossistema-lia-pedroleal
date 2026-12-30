@@ -1,6 +1,6 @@
 -- LIA · Cursos v1.0: tabelas da base (C43).
--- Só o dono entra (G11): as políticas liberam leitura e escrita apenas para quem está em lia_donos.
--- A linha em lia_donos é criada pelo próprio app no primeiro login, depois de conferir o e-mail com a variável LIA_EMAIL_DONO.
+-- O RLS fecha o banco para a chave pública. Desde a G17 não há login: o site lê com a chave de serviço, no servidor.
+-- lia_donos ficou sem uso.
 
 create table if not exists lia_donos (
   user_id uuid primary key references auth.users (id) on delete cascade,
