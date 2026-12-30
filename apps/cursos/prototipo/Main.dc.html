@@ -868,6 +868,7 @@ const SUGS = [
   { id: 's-equipes', t: 'Gestão de Equipes Híbridas e Desafios para a Cultura Organizacional', inst: EV, who: 'Enap', theme: 'lider', h: 25, cover: '/_blob/b7cbbe0573ddafbe413d953f348f8b4d', tags: ['cultura', 'equipes'], url: 'https://www.escolavirtual.gov.br/cursos/gestao-de-equipes-hibridas-e-desafios-para-a-cultura-organizacional', desc: 'Gerir equipes híbridas e cuidar da cultura organizacional.', ex: { rating: '4,8', votes: 32, launch: '04/08/2023', pub: 'Gestores e quem trabalha com equipes' }, why: 'Combina com Desenvolvendo Times de Alta Performance e com o seu trabalho de treinar equipes.' }
 ];
 const CERTS = [
+  { t: 'Produtividade no trabalho com eficiência e organização', cid: 'prod', img: '/_blob/a5dda1fee9f727c84eec3bf09ae6f2a0', pdf: '/_blob/25ca1d47c4aa2b123612342ac8c7aaaf', file: 'Certificado - Produtividade no trabalho (Orango).pdf', inst: OR, date: 'dez. 2026', h: 10, theme: 'gestao', novo: true },
   { t: 'Produtividade turbinada: como potencializar suas atividades com IA', img: '/_blob/f23837d26c38b64479a169beb7179c63', inst: OR, date: 'dez. 2026', theme: 'ia', li: true },
   { t: 'Desvendando a inteligência artificial', img: '/_blob/d212fe514b2081eb77c46fc3f70b0d6d', inst: OR, date: 'dez. 2026', theme: 'ia', li: true },
   { t: 'Sistemas com IA: do protótipo ao agente', img: '/_blob/1611e7b0f5c5796da9dd027d628f4077', inst: 'CESAR School', date: 'ago. 2026', theme: 'ia', li: true },
@@ -963,14 +964,14 @@ class Component extends DCLogic {
         color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, themeUpper: th.name.toUpperCase(), tagList: c.tags,
         ringSub: n ? nDone + ' de ' + n + ' módulos' : 'sem módulos ainda',
         statusShort, statusColor: pct > 0 || enrolled ? '#0070D1' : '#5A6170',
-        status: pct === 100 ? 'Concluído! O Claude baixa o certificado' : statusShort,
+        status: pct === 100 ? (CERTS.some((k) => k.cid === c.id) ? 'Concluído · certificado na LIA' : 'Concluído! O Claude baixa o certificado') : statusShort,
         source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos' + (c.platform ? ' (' + c.platform + ').' : '.') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
         sourceDot: enrolled ? '#00A884' : '#C2CBD8',
         rank: pct * 10 + (enrolled ? 5 : 0),
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT }) };
     };
     const active = all.map(deco).sort((a, b) => b.rank - a.rank);
-    const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: !k.cvFora }))).map((k) => { const th = theme(k.theme);
+    const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: !k.cvFora && !k.novo }))).map((k) => { const th = theme(k.theme);
       return { ...k, img: k.img || '', pdf: k.pdf || '', file: k.file || '', hasImg: !!k.img, isPdf: !k.img && !!k.pdf, noImg: !k.img, noFile: !k.img && !k.pdf, key: monthKey(k.date),
         placeholder: k.pdf ? 'PDF guardado · clique para abrir' : 'Arquivo ainda na plataforma',
         cvLabel: k.cvFora ? 'Fora do currículo' : k.inCv ? '✓ No currículo' : s.cvQueue.includes(k.id) ? 'Na fila do currículo' : 'Novo · fora do currículo', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
