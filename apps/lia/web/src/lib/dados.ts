@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import { exigirDono } from '@/lib/acesso';
+import { banco } from '@/lib/acesso';
 import { capaNeutra, estagioDe, mesAno, plataforma, tema } from '@/lib/lia';
 
 type CursoLinha = {
@@ -18,9 +18,9 @@ const diaAnterior = (iso: string) => {
   return d.toISOString().slice(0, 10);
 };
 
-// Lê tudo uma vez por requisição. O acesso do dono é conferido em exigirDono().
+// Lê tudo uma vez por requisição.
 export const carregar = cache(async () => {
-  const { sb } = await exigirDono();
+  const sb = banco();
   const [cursos, modulos, certs, dias, leitura] = await Promise.all([
     sb.from('cursos').select('*').neq('situacao', 'dispensada').order('ordem'),
     sb.from('modulos').select('curso_id, posicao, titulo, concluido').order('posicao'),

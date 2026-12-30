@@ -12,6 +12,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## LIA (site)
 
+**Sem login desde 30/12/2026 (G17):** os itens de login abaixo foram retirados antes do lançamento.
+
 ### [lia-v0.1.0] - não lançado
 
 Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).

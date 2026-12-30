@@ -1,8 +1,7 @@
 # LIA (site)
 
-Next.js 16 com Supabase (G3, G11). Só o Pedro entra: com e-mail e senha (criada em "Primeiro acesso", por link no e-mail) ou, quando `LIA_GOOGLE_ATIVO=1`, pela conta Google (G14).
+Next.js 16 com Supabase (G3, G11). Não há login (G17): quem tiver o endereço abre o site.
 
-- `/entrar`: login da LIA.
 - `/`: Início, onde se escolhe Cursos ou HQs (G12).
 - `/cursos`: Painel; `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
 - `/hqs` e `/hqs/[id]`: estante de HQs e preços (G15). A tabela é criada por `supabase/migrations/0002_hqs.sql`.
@@ -10,9 +9,8 @@ Next.js 16 com Supabase (G3, G11). Só o Pedro entra: com e-mail e senha (criada
 ## Rodar no computador
 
 1. Copie `.env.example` para `.env` e preencha:
-   - `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase → Project Settings → API Keys.
+   - `NEXT_PUBLIC_SUPABASE_URL`: Supabase → Project Settings → API Keys.
    - `SUPABASE_SERVICE_ROLE_KEY`: a chave de serviço. Ela fica só no servidor e no script.
-   - `LIA_EMAIL_DONO`: o e-mail do dono, o único que pode entrar.
 2. `npm install`
 3. `npm run dev` e abra http://localhost:3000
 

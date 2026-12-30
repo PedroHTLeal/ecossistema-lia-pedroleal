@@ -1,9 +1,7 @@
 import Link from 'next/link';
-import { exigirDono } from '@/lib/acesso';
 import { carregar } from '@/lib/dados';
 import { carregarHqs } from '@/lib/hqs';
 import { lupa } from '@/lib/lia';
-import { sair } from '@/app/acoes';
 import { BoasVindas } from '@/components/boas-vindas';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +13,6 @@ const saudacao = () => {
 
 // Início da LIA: escolhe qual espaço abrir. Cursos e HQs não se misturam (G12).
 export default async function Inicio() {
-  const { nome } = await exigirDono();
   const d = await carregar();
   const hqs = await carregarHqs();
   const resumoHqs = `${hqs.filter((h) => h.situacao === 'quero').length} para comprar · ${hqs.filter((h) => h.situacao === 'tenho').length} na estante`;
@@ -29,15 +26,12 @@ export default async function Inicio() {
       <BoasVindas />
       <header className="inicio-topo">
         <img src="/lia-logo.png" alt="LIA" width={110} style={{ height: 'auto' }} />
-        <form action={sair}>
-          <button type="submit" className="botao secundario">Sair</button>
-        </form>
       </header>
 
       <main className="inicio-corpo">
         <div className="inicio-ola">
           <span className="rotulo">SUA LIA</span>
-          <h1>{saudacao()}{nome ? `, ${nome}` : ''}.</h1>
+          <h1>{saudacao()}, Pedro.</h1>
           <p className="suave">O que você quer abrir agora?</p>
         </div>
 

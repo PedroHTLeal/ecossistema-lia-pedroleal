@@ -1,17 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
-import { redirect } from 'next/navigation';
-import { supabaseServidor } from '@/lib/supabase/server';
+import { supabaseAdmin } from '@/lib/supabase/server';
 
-// Toda área da LIA passa por aqui: sem sessão volta para /entrar; quem não é dono não entra (G11).
-export const exigirDono = cache(async () => {
-  const sb = await supabaseServidor();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
-  if (!user) redirect('/entrar');
-  const { data: ehDono } = await sb.rpc('lia_eh_dono');
-  if (!ehDono) redirect('/entrar?erro=acesso');
-  const nome = String(user.user_metadata?.full_name || user.user_metadata?.name || '').split(' ')[0];
-  return { sb, nome };
-});
+// G17: a LIA não tem login. O banco é lido pelo servidor com a chave de serviço, que nunca vai ao
+// navegador; o acesso direto ao banco com a chave pública continua fechado (RLS).
+export const banco = cache(() => supabaseAdmin());

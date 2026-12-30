@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { carregar } from '@/lib/dados';
 import { ESTAGIOS, dataBR, lupa } from '@/lib/lia';
 import { CartaoFoco, Menu } from '@/components/menu';
-import { sair } from '@/app/acoes';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,9 +38,6 @@ export default async function LayoutApp({ children }: LayoutProps<'/cursos'>) {
         <div className="nota-lateral">
           O progresso é lido nas plataformas pelo Claude{d.ultimaLeitura ? ` (última leitura em ${dataBR(d.ultimaLeitura)})` : ''}. Nada aqui é marcado à mão.
         </div>
-        <form action={sair}>
-          <button type="submit" className="botao-sair">Sair</button>
-        </form>
       </aside>
       <main className="conteudo">{children}</main>
     </div>

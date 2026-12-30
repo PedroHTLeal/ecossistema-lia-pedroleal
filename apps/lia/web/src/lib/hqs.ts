@@ -1,4 +1,4 @@
-import { exigirDono } from '@/lib/acesso';
+import { banco } from '@/lib/acesso';
 
 export type Hq = {
   id: string;
@@ -37,7 +37,7 @@ export function ofertas(h: Hq) {
 }
 
 export async function carregarHqs() {
-  const { sb } = await exigirDono();
+  const sb = banco();
   const { data, error } = await sb.from('lia_hqs').select('*').order('ordem');
   if (error) throw new Error(error.message);
   return (data ?? []) as Hq[];
