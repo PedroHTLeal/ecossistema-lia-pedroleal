@@ -4,6 +4,19 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v1.0.0] - 2026-12-30
+
+Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados.
+
+#### Adicionado
+- App em Next.js em `apps/cursos/web`, com dados no Supabase (G3, G11).
+- Login com Google, só para o Pedro: o e-mail é conferido no servidor e o banco só libera os dados para o dono, pelo RLS (G11).
+- Telas Painel, Cursos (abas Na sua lista e Concluídos, com filtro por tema), detalhe do curso e Foco da LIA (C17, C40, C42).
+- Sugestões gratuitas e com certificado, com Aprovar e Agora não (C20, C41).
+- Os dados do protótipo vieram para o banco: cursos, sugestões, módulos, certificados e dias de estudo.
+- Script `scripts/registrar.mjs`, que as leituras das 16:30 e das 00:00 usam para gravar progresso, dia de estudo, certificado e a própria leitura (C34, C35).
+- Instalável como app no computador e no celular (manifesto).
+
 ### [cursos-v0.6.7-prototipo] - 2026-12-30
 
 Aba Concluídos.
