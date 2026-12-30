@@ -217,3 +217,13 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .espaco-abrir { font-weight: 800; }
 .hq-vazio { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 36px; }
 .voltar-lia { font-size: 13px; font-weight: 700; color: var(--azul-texto); text-decoration: none; padding: 0 6px; }
+.entrada-ou { display: flex; align-items: center; gap: 12px; color: var(--suave); font-size: 13px; }
+.entrada-ou::before, .entrada-ou::after { content: ''; flex: 1; height: 1px; background: var(--borda); }
+.entrada-form { display: flex; flex-direction: column; gap: 8px; }
+.entrada-rotulo { font-weight: 600; font-size: 14px; }
+.entrada-campo { padding: 12px 14px; border: 1px solid #d5dce7; border-radius: 12px; font: inherit; }
+.entrada-campo:focus { outline: 3px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
+.botao-email { padding: 12px 18px; border-radius: 12px; border: 1px solid #d5dce7; background: #fff; color: var(--texto); font-weight: 700; }
+.botao-email:hover:not(:disabled) { background: var(--fundo); }
+.botao-email:disabled { opacity: 0.7; cursor: progress; }
+.entrada-ok { color: #006b54; font-weight: 600; font-size: 14px; background: #ddf7ef; padding: 12px 14px; border-radius: 12px; }
