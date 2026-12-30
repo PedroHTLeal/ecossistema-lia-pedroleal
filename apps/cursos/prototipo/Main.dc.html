@@ -20,16 +20,17 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
 .fill{transform-origin:left;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:grow .9s cubic-bezier(.2,.8,.2,1)}
 .rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 .spin{animation:spin 70s linear infinite}.unspin{animation:spin 70s linear infinite reverse}
-.pulse{animation:pulse 2.4s ease-in-out infinite}
+.glow{transition:box-shadow .8s ease,background .8s ease}
+.breathe{animation:breathe 3.2s ease-in-out infinite}
 .toastA{animation:toastA .45s cubic-bezier(.2,.9,.3,1.3)}.toastB{animation:toastB .45s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes breathe{50%{transform:scale(1.06);filter:brightness(1.12)}}
 @keyframes toastA{from{opacity:0;transform:translateY(20px) scale(.9)}}
 @keyframes toastB{from{opacity:0;transform:translateY(20px) scale(.9)}}
 @media (max-width:760px){.navlist{flex-direction:row!important;flex-wrap:wrap}.navlist button{flex:1 1 140px}.sidenote{display:none}}
-@media (prefers-reduced-motion:reduce){.lift,.fill{transition:none}.lift:hover{transform:none}.fill,.rise,.spin,.unspin,.pulse,.toastA,.toastB{animation:none}}
+@media (prefers-reduced-motion:reduce){.lift,.fill,.glow{transition:none}.lift:hover{transform:none}.fill,.rise,.spin,.unspin,.breathe,.toastA,.toastB{animation:none}}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #F4F7FB; color: #14181F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
@@ -40,19 +41,16 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <span style="width: 1.5px; height: 30px; background: #14181F"></span>
       <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; line-height: 1.2">CURSOS</span>
     </div>
-    <div style="background: #071A3D; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-      <div style="display: flex; align-items: center; gap: 12px">
-        <span class="pulse" style="width: 44px; height: 44px; border-radius: 50%; background: #0192FF; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 700; flex-shrink: 0">{{lvl.num}}</span>
-        <span style="display: flex; flex-direction: column">
-          <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #9CC9FF">NÍVEL {{lvl.num}}</span>
-          <span style="font-family: Fredoka, sans-serif; font-size: 19px; font-weight: 600">{{lvl.name}}</span>
-        </span>
-      </div>
-      <div style="height: 8px; background: rgba(255,255,255,.14); border-radius: 99px; overflow: hidden"><div class="fill" style="height: 100%; border-radius: 99px; background: #FFC53D; width: {{lvl.pct}}%"></div></div>
-      <span style="font-size: 12.5px; color: #C9DDF5">{{xpFmt}} XP · faltam {{lvl.toNext}} para {{lvl.nextName}}</span>
-    </div>
+    <button class="lift" onClick="{{goLuz}}" aria-label="Luz da LIA: {{luz.label}}" style="text-align: left; border: 0; background: #071A3D; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 14px">
+      <span class="glow {{luz.anim}}" style="width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; background: {{luz.orb}}; box-shadow: {{luz.shadowSm}}; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 700; color: {{luz.numColor}}">{{luz.days}}</span>
+      <span style="display: flex; flex-direction: column">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #9CC9FF">LUZ DA LIA</span>
+        <span style="font-family: Fredoka, sans-serif; font-size: 19px; font-weight: 600">{{luz.tier}}</span>
+        <span style="font-size: 12px; color: #C9DDF5">{{luz.label}}</span>
+      </span>
+    </button>
     <nav class="navlist" aria-label="Seções" style="display: flex; flex-direction: column; gap: 4px">
-      <sc-for list="{{navs}}" as="n" hint-placeholder-count="5">
+      <sc-for list="{{navs}}" as="n" hint-placeholder-count="4">
         <button onClick="{{n.go}}" aria-current="{{n.current}}" style="{{n.style}}"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{n.dot}}"></span>{{n.label}}<span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #5A6170">{{n.badge}}</span></button>
       </sc-for>
     </nav>
@@ -60,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       Adicionar curso
     </button>
-    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.1. O que você marca aqui não fica salvo ao recarregar.</p>
+    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.1. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
   </aside>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 4vw, 48px) 64px">
@@ -70,11 +68,12 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <section class="rise" style="display: flex; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 24px; overflow: hidden; box-shadow: 0 6px 20px rgba(7,26,61,.06)">
           <div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 18px">
             <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">{{todayLabel}}</span>
-            <h1 style="font-size: 38px; line-height: 1.1; font-weight: 800">Bora subir de nível, Pedro?</h1>
-            <p style="margin: 0; color: #4A5160; max-width: 440px">Faltam <b style="color: #0070D1">{{lvl.toNext}} XP</b> para você virar <b>{{lvl.nextName}}</b>. Cada módulo concluído vale 50 XP.</p>
-            <div style="display: flex; flex-direction: column; gap: 8px; max-width: 440px">
-              <div style="height: 12px; background: #E8EEF6; border-radius: 99px; overflow: hidden"><div class="fill" style="height: 100%; border-radius: 99px; background: #0192FF; width: {{lvl.pct}}%"></div></div>
-              <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: #5A6170"><span>Nível {{lvl.num}} · {{lvl.name}}</span><span>{{xpFmt}} XP</span></div>
+            <h1 style="font-size: 38px; line-height: 1.1; font-weight: 800">{{luz.headline}}</h1>
+            <p style="margin: 0; color: #4A5160; max-width: 440px">{{luz.text}}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{summary}}" as="m" hint-placeholder-count="3">
+                <span style="font-size: 12.5px; font-weight: 700; color: {{m.ink}}; background: {{m.bg}}; padding: 5px 11px; border-radius: 99px">{{m.label}}</span>
+              </sc-for>
             </div>
           </div>
           <div aria-hidden="true" style="flex: 1 1 340px; min-height: 340px; background: #071A3D; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center">
@@ -86,9 +85,9 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <span class="unspin" style="position: absolute; left: {{o.x}}; top: {{o.y}}; transform-origin: center; margin: -14px 0 0 -50px; width: 100px; display: flex; justify-content: center"><span style="background: #FFFFFF; color: #14181F; font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 99px; box-shadow: 0 4px 10px rgba(0,0,0,.25); white-space: nowrap; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{o.color}}"></span>{{o.name}}</span></span>
               </sc-for>
             </div>
-            <div class="pulse" style="width: 132px; height: 132px; border-radius: 50%; background: #0192FF; box-shadow: 0 0 0 14px rgba(1,146,255,.18), 0 0 60px rgba(1,146,255,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; position: relative">
-              <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em">NÍVEL</span>
-              <span style="font-family: Fredoka, sans-serif; font-size: 54px; font-weight: 700; line-height: 1">{{lvl.num}}</span>
+            <div class="glow {{luz.anim}}" style="width: 132px; height: 132px; border-radius: 50%; background: {{luz.orb}}; box-shadow: {{luz.shadow}}; display: flex; flex-direction: column; align-items: center; justify-content: center; color: {{luz.numColor}}; position: relative">
+              <span style="font-family: Fredoka, sans-serif; font-size: 54px; font-weight: 700; line-height: 1">{{luz.days}}</span>
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em">{{luz.unit}}</span>
             </div>
           </div>
         </section>
@@ -113,39 +112,47 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                     <span style="flex: 1; height: 8px; background: #E8EEF6; border-radius: 99px; overflow: hidden; display: block"><span class="fill" style="display: block; height: 100%; border-radius: 99px; background: {{c.color}}; width: {{c.pct}}%"></span></span>
                     <span style="font-size: 13px; font-weight: 800">{{c.pct}}%</span>
                   </span>
-                  <span style="font-size: 12px; font-weight: 700; color: #0070D1">{{c.xpLabel}}</span>
+                  <span style="font-size: 12px; font-weight: 700; color: {{c.statusColor}}">{{c.statusShort}}</span>
                 </span>
               </button>
             </sc-for>
           </div>
         </section>
 
-        <section class="rise" style="display: flex; flex-direction: column; gap: 14px; animation-delay: .2s">
-          <div style="display: flex; align-items: baseline; gap: 10px">
-            <h2 style="font-size: 21px; font-weight: 800">Missões de hoje</h2>
-            <span style="font-size: 13px; font-weight: 700; color: #5A6170">{{missionsDone}} de 3</span>
-          </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
-            <sc-for list="{{missions}}" as="m" hint-placeholder-count="3">
-              <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid {{m.border}}">
-                <span style="width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: {{m.dot}}; color: #FFFFFF">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>
-                </span>
-                <span style="flex: 1; display: flex; flex-direction: column">
-                  <span style="font-weight: 700; font-size: 14px">{{m.title}}</span>
-                  <span style="font-size: 12.5px; color: #5A6170">{{m.sub}}</span>
-                </span>
-                <span style="font-size: 12px; font-weight: 800; color: #0070D1; text-align: right">{{m.reward}}</span>
-              </div>
-            </sc-for>
-          </div>
-        </section>
+        <sc-if value="{{hasSugs}}" hint-placeholder-val="{{ true }}">
+          <section class="rise" style="display: flex; flex-direction: column; gap: 14px; animation-delay: .2s">
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <h2 style="font-size: 21px; font-weight: 800">Sugestões para você</h2>
+              <span style="font-size: 13.5px; color: #5A6170">Escolhidas a partir dos cursos que você já fez e está fazendo. Aprove para entrar na sua lista.</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+              <sc-for list="{{sugs}}" as="g" hint-placeholder-count="4">
+                <div class="rise" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+                  <span aria-hidden="true" style="aspect-ratio: 1.6; background: {{g.color}}; display: block; position: relative; overflow: hidden">
+                    <img src="{{g.cover}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+                    <span style="position: absolute; right: 12px; top: 12px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #FFFFFF; background: rgba(7,26,61,.6); padding: 3px 9px; border-radius: 99px">{{g.instShort}}</span>
+                  </span>
+                  <span style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+                    <span style="font-weight: 800; font-size: 15px; line-height: 1.3">{{g.t}}</span>
+                    <span style="font-size: 12.5px; color: #5A6170">{{g.inst}} · {{g.h}} h · gratuito</span>
+                    <span style="font-size: 13px; color: #3A4150; background: {{g.tint}}; border-radius: 10px; padding: 8px 10px"><b style="color: {{g.ink}}">Por quê:</b> {{g.why}}</span>
+                    <span style="margin-top: auto; padding-top: 4px; display: flex; gap: 8px">
+                      <button onClick="{{g.approve}}" style="flex: 1; min-height: 42px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px">Aprovar</button>
+                      <button onClick="{{g.dismiss}}" style="flex: 1; min-height: 42px; border: 1px solid #D5DCE7; border-radius: 12px; background: #FFFFFF; color: #14181F; font-weight: 700; font-size: 14px">Agora não</button>
+                    </span>
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
       </sc-if>
 
       <sc-if value="{{isCursos}}" hint-placeholder-val="{{ false }}">
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SEUS CURSOS</span>
           <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Escolha um tema</h1>
+          <p style="margin: 0; color: #4A5160">O progresso vem da Orango e da EV.G: o Claude lê as páginas dos cursos. Última leitura em {{syncDate}}.</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px">
           <sc-for list="{{themeCards}}" as="t" hint-placeholder-count="6">
@@ -156,9 +163,9 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             </button>
           </sc-for>
         </div>
-        <h2 style="font-size: 21px; font-weight: 800">Em andamento</h2>
+        <h2 style="font-size: 21px; font-weight: 800">Na sua lista</h2>
         <sc-if value="{{noActive}}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; color: #5A6170">Nenhum curso em andamento neste tema. Que tal adicionar um?</p>
+          <p style="margin: 0; color: #5A6170">Nenhum curso na lista neste tema. Que tal adicionar um?</p>
         </sc-if>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
           <sc-for list="{{filtered}}" as="c" hint-placeholder-count="6">
@@ -170,7 +177,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
               <span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
                 <span style="align-self: flex-start; font-size: 11.5px; font-weight: 700; color: {{c.ink}}; background: {{c.tint}}; padding: 3px 9px; border-radius: 99px">{{c.themeName}}</span>
                 <span style="font-weight: 800; font-size: 16px; line-height: 1.3; letter-spacing: -.01em">{{c.t}}</span>
-                <span style="font-size: 12.5px; color: #5A6170">{{c.inst}} · {{c.h}} h · {{c.modCount}} módulos</span>
+                <span style="font-size: 12.5px; color: #5A6170">{{c.inst}} · {{c.h}} h · {{c.modsLabel}}</span>
                 <span style="display: flex; flex-wrap: wrap; gap: 6px">
                   <sc-for list="{{c.tagList}}" as="g" hint-placeholder-count="2"><span style="font-size: 11.5px; font-weight: 600; color: #3A4150; background: #F0F3F8; padding: 2px 8px; border-radius: 6px">#{{g}}</span></sc-for>
                 </span>
@@ -178,6 +185,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                   <span style="flex: 1; height: 8px; background: #E8EEF6; border-radius: 99px; overflow: hidden; display: block"><span class="fill" style="display: block; height: 100%; border-radius: 99px; background: {{c.color}}; width: {{c.pct}}%"></span></span>
                   <span style="font-size: 13px; font-weight: 800">{{c.pct}}%</span>
                 </span>
+                <span style="font-size: 12px; font-weight: 700; color: {{c.statusColor}}">{{c.statusShort}}</span>
               </span>
             </button>
           </sc-for>
@@ -212,7 +220,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           <div style="width: 150px; height: 150px; border-radius: 50%; background: conic-gradient({{sel.color}} {{sel.deg}}deg, rgba(255,255,255,.7) 0); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
             <div style="width: 116px; height: 116px; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">
               <span style="font-family: Fredoka, sans-serif; font-size: 34px; font-weight: 700; line-height: 1">{{sel.pct}}%</span>
-              <span style="font-size: 11.5px; font-weight: 700; color: #5A6170">{{sel.xpEarned}} / {{sel.xpMax}} XP</span>
+              <span style="font-size: 11.5px; font-weight: 700; color: #5A6170">{{sel.ringSub}}</span>
             </div>
           </div>
         </section>
@@ -230,36 +238,42 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <h2 style="font-size: 19px; font-weight: 800">Progresso</h2>
                 <span style="font-size: 13px; font-weight: 700; color: {{sel.ink}}; background: {{sel.tint}}; padding: 4px 10px; border-radius: 99px">{{sel.status}}</span>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-                <span style="font-size: 13px; font-weight: 700; color: #3A4150; margin-right: 4px">Medir por</span>
-                <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
-                  <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
-                </sc-for>
-              </div>
-              <sc-if value="{{modeMods}}" hint-placeholder-val="{{ true }}">
-                <div style="display: flex; flex-direction: column; gap: 8px">
-                  <sc-for list="{{mods}}" as="m" hint-placeholder-count="5">
-                    <label style="{{m.style}}">
-                      <input type="checkbox" checked="{{m.done}}" onChange="{{m.toggle}}" style="width: 20px; height: 20px; accent-color: {{sel.color}}; flex-shrink: 0">
-                      <span style="flex: 1; display: flex; flex-direction: column">
-                        <span style="font-size: 11.5px; font-weight: 700; color: #5A6170; letter-spacing: .06em">MÓDULO {{m.num}}</span>
-                        <span style="font-size: 14.5px; font-weight: 600">{{m.name}}</span>
-                      </span>
-                      <span style="font-size: 12px; font-weight: 800; color: {{m.xpColor}}">{{m.xp}}</span>
-                    </label>
+              <p style="margin: 0; font-size: 13px; color: #5A6170; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{sel.sourceDot}}; flex-shrink: 0"></span>{{sel.source}}</p>
+              <sc-if value="{{sel.hasMods}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+                  <span style="font-size: 13px; font-weight: 700; color: #3A4150; margin-right: 4px">Medir por</span>
+                  <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+                    <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
                   </sc-for>
                 </div>
+                <sc-if value="{{modeMods}}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <sc-for list="{{mods}}" as="m" hint-placeholder-count="5">
+                      <label style="{{m.style}}">
+                        <input type="checkbox" checked="{{m.done}}" onChange="{{m.toggle}}" style="width: 20px; height: 20px; accent-color: {{sel.color}}; flex-shrink: 0">
+                        <span style="flex: 1; display: flex; flex-direction: column">
+                          <span style="font-size: 11.5px; font-weight: 700; color: #5A6170; letter-spacing: .06em">MÓDULO {{m.num}}</span>
+                          <span style="font-size: 14.5px; font-weight: 600">{{m.name}}</span>
+                        </span>
+                        <span style="font-size: 12px; font-weight: 800; color: {{sel.ink}}">{{m.mark}}</span>
+                      </label>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{modePct}}" hint-placeholder-val="{{ false }}">
+                  <label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 600">Quanto do curso você já fez? <b style="font-family: Fredoka, sans-serif; font-size: 26px">{{selPct}}%</b>
+                    <input type="range" min="0" max="100" step="5" value="{{selPct}}" onChange="{{setPct}}" style="accent-color: {{sel.color}}; width: 100%">
+                  </label>
+                </sc-if>
+                <sc-if value="{{modeHrs}}" hint-placeholder-val="{{ false }}">
+                  <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 600">Horas estudadas
+                    <input type="number" min="0" max="{{sel.h}}" value="{{selHrs}}" onChange="{{setHrs}}" style="width: 90px; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #C9D2DF; border-radius: 10px; font: inherit">
+                    <span style="color: #5A6170">de {{sel.h}} h</span>
+                  </label>
+                </sc-if>
               </sc-if>
-              <sc-if value="{{modePct}}" hint-placeholder-val="{{ false }}">
-                <label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 600">Quanto do curso você já fez? <b style="font-family: Fredoka, sans-serif; font-size: 26px">{{selPct}}%</b>
-                  <input type="range" min="0" max="100" step="5" value="{{selPct}}" onChange="{{setPct}}" style="accent-color: {{sel.color}}; width: 100%">
-                </label>
-              </sc-if>
-              <sc-if value="{{modeHrs}}" hint-placeholder-val="{{ false }}">
-                <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 600">Horas estudadas
-                  <input type="number" min="0" max="{{sel.h}}" value="{{selHrs}}" onChange="{{setHrs}}" style="width: 90px; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #C9D2DF; border-radius: 10px; font: inherit">
-                  <span style="color: #5A6170">de {{sel.h}} h</span>
-                </label>
+              <sc-if value="{{sel.noMods}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 16px; border-radius: 12px; background: #F6F8FB; color: #3A4150; font-size: 14px">Os módulos aparecem quando você se matricular: o Claude lê a página do curso e preenche a lista.</p>
               </sc-if>
             </section>
             <section style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
@@ -284,50 +298,40 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         </sc-if>
       </sc-if>
 
-      <sc-if value="{{isAch}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{isLuz}}" hint-placeholder-val="{{ false }}">
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">GAMIFICAÇÃO</span>
-          <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Conquistas</h1>
-          <p style="margin: 0; color: #4A5160">{{achCount}} de {{achTotal}} desbloqueadas. Algumas já vieram dos seus certificados.</p>
+          <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SUA SEQUÊNCIA</span>
+          <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Luz da LIA</h1>
+          <p style="margin: 0; color: #4A5160; max-width: 620px">Cada dia em que você avança em um curso, a luz acende um pouco mais. Se passar um dia sem estudar, ela apaga e a contagem recomeça.</p>
         </div>
-        <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center">
-          <div style="flex: 1 1 260px">
-            <div style="display: flex; align-items: center; gap: 12px">
-                <span class="{{flameClass}}" style="width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: {{streak.bg}}">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{streak.color}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.2-2.2-5.4-3.6-7.4-.4 2-1.4 3.2-2.7 3.6.4-3.4-1.2-6.6-4.2-8.6.2 3.3-1.6 5.3-3 7.3C4.5 12 5 13.6 5 15.4 5 19.3 8 22 12 22z"></path></svg>
-                </span>
-                <span style="display: flex; flex-direction: column">
-                  <span style="font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1">{{streak.label}}</span>
-                  <span style="font-size: 12.5px; color: #5A6170">{{streak.sub}}</span>
-                </span>
-              </div>
-              <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
-                <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
-                  <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
-                    <span style="font-size: 11.5px; font-weight: 700; color: #5A6170">{{d.l}}</span>
-                    <span style="width: 30px; height: 30px; border-radius: 50%; background: {{d.bg}}; border: 2px solid {{d.border}}"></span>
-                  </div>
-                </sc-for>
-              </div>
+        <section class="rise" style="background: #071A3D; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center">
+          <div class="glow {{luz.anim}}" style="width: 150px; height: 150px; border-radius: 50%; flex-shrink: 0; background: {{luz.orb}}; box-shadow: {{luz.shadow}}; display: flex; flex-direction: column; align-items: center; justify-content: center; color: {{luz.numColor}}">
+            <span style="font-family: Fredoka, sans-serif; font-size: 60px; font-weight: 700; line-height: 1">{{luz.days}}</span>
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em">{{luz.unit}}</span>
+          </div>
+          <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+            <span style="display: flex; flex-direction: column">
+              <span style="font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600">{{luz.tier}}</span>
+              <span style="font-size: 14px; color: #C9DDF5">{{luz.next}}</span>
+            </span>
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 360px">
+              <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+                  <span style="font-size: 11.5px; font-weight: 700; color: #9CC9FF">{{d.l}}</span>
+                  <span class="glow" style="width: 30px; height: 30px; border-radius: 50%; background: {{d.bg}}; border: 2px solid {{d.border}}; box-shadow: {{d.shadow}}"></span>
+                </div>
+              </sc-for>
+            </div>
           </div>
         </section>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
-          <sc-for list="{{achs}}" as="a" hint-placeholder-count="8">
-            <div class="lift rise" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; opacity: {{a.opacity}}">
-              <span style="width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: {{a.bg}}; color: {{a.ink}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg></span>
-              <span style="font-family: Fredoka, sans-serif; font-size: 19px; font-weight: 600">{{a.title}}</span>
-              <span style="font-size: 13px; color: #4A5160">{{a.text}}</span>
-              <span style="font-size: 12px; font-weight: 800; color: {{a.stateColor}}">{{a.state}}</span>
-            </div>
-          </sc-for>
-        </div>
-        <section style="background: #071A3D; color: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-          <h2 style="font-size: 19px; font-weight: 800">Níveis</h2>
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px">
-            <sc-for list="{{levels}}" as="l" hint-placeholder-count="8">
-              <div style="border-radius: 12px; padding: 12px; background: {{l.bg}}; display: flex; flex-direction: column; gap: 2px">
-                <span style="font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 700">{{l.num}} · {{l.name}}</span>
-                <span style="font-size: 12px; color: #C9DDF5">{{l.min}} XP</span>
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <h2 style="font-size: 19px; font-weight: 800">Como a luz cresce</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px">
+            <sc-for list="{{tiers}}" as="t" hint-placeholder-count="5">
+              <div style="background: #FFFFFF; border: 2px solid {{t.border}}; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+                <span style="width: 34px; height: 34px; border-radius: 50%; background: {{t.orb}}; box-shadow: {{t.shadow}}"></span>
+                <span style="font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">{{t.name}}</span>
+                <span style="font-size: 12.5px; color: #5A6170">{{t.range}}</span>
               </div>
             </sc-for>
           </div>
@@ -371,7 +375,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">NOVO CURSO</span>
           <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Como o curso vai entrar?</h1>
-          <p style="margin: 0; color: #4A5160">Em todos os casos você confere os dados antes de salvar.</p>
+          <p style="margin: 0; color: #4A5160">O jeito mais rápido: mande o link para o Claude no chat. Ele lê a página e faz o cadastro sozinho.</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
           <sc-for list="{{adds}}" as="a" hint-placeholder-count="3">
@@ -387,24 +391,26 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Link do curso
               <input type="url" placeholder="https://orango.senac.br/inicio/cursos/…" style="min-height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif">
             </label>
+            <p style="margin: 0; font-size: 13px; color: #5A6170">Pelo link, nome, instituição, carga horária, módulos e capa entram sozinhos.</p>
           </sc-if>
           <sc-if value="{{addPdf}}" hint-placeholder-val="{{ false }}">
             <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">PDF do certificado
               <input type="file" accept="application/pdf" style="font: 400 14px 'Plus Jakarta Sans', sans-serif">
             </label>
           </sc-if>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Nome do curso<input type="text" style="min-height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif"></label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Instituição<input type="text" list="insts" style="min-height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif"></label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Tema
-              <select style="min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF">
-                <sc-for list="{{themes}}" as="t" hint-placeholder-count="5"><option>{{t.name}}</option></sc-for>
-              </select>
-            </label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Etiquetas<input type="text" placeholder="liderança, scrum…" style="min-height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif"></label>
-          </div>
-          <datalist id="insts"><option value="Fundação Bradesco"></option><option value="Orango | Senac"></option><option value="Escola Virtual de Governo (Enap)"></option></datalist>
-          <p style="margin: 0; font-size: 13px; color: #5A6170">Protótipo: no app de verdade, ao colar o link ou enviar o PDF, os campos já vêm preenchidos para você conferir e salvar.</p>
+          <sc-if value="{{addManual}}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Nome do curso<input type="text" style="min-height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif"></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Instituição<input type="text" list="insts" style="min-height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif"></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Tema
+                <select style="min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF">
+                  <sc-for list="{{themes}}" as="t" hint-placeholder-count="5"><option>{{t.name}}</option></sc-for>
+                </select>
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Etiquetas<input type="text" placeholder="liderança, scrum…" style="min-height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 15px 'Plus Jakarta Sans', sans-serif"></label>
+            </div>
+            <datalist id="insts"><option value="Fundação Bradesco"></option><option value="Orango | Senac"></option><option value="Escola Virtual de Governo (Enap)"></option></datalist>
+          </sc-if>
         </section>
       </sc-if>
 
@@ -425,7 +431,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <sc-if value="{{viewer.noImg}}" hint-placeholder-val="{{ false }}">
           <div style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: {{viewer.tint}}; color: {{viewer.ink}}">
             <span style="font-weight: 800; font-size: 17px">O arquivo deste certificado ainda não está no LIA</span>
-            <span style="font-size: 14px; max-width: 460px; color: #4A5160">Ele ficou só na plataforma do curso. Baixe o PDF lá e anexe aqui: a partir daí ele abre direto neste clique.</span>
+            <span style="font-size: 14px; max-width: 460px; color: #4A5160">Ele não está na Orango nem na EV.G, então o Claude não consegue baixar sozinho. Quando o PDF aparecer nas suas pastas ou no Drive, ele entra aqui.</span>
           </div>
         </sc-if>
       </div>
@@ -433,7 +439,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
   </sc-if>
   <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
     <div role="status" aria-live="polite" class="{{toastClass}}" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; background: #071A3D; color: #FFFFFF; border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 18px 40px rgba(7,26,61,.35); max-width: 340px">
-      <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFC53D; color: #071A3D; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; flex-shrink: 0">XP</span>
+      <span style="width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #BFE3FF, #0192FF 60%); box-shadow: 0 0 18px rgba(1,146,255,.8); flex-shrink: 0"></span>
       <span style="display: flex; flex-direction: column"><span style="font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">{{toast.title}}</span><span style="font-size: 12.5px; color: #C9DDF5">{{toast.sub}}</span></span>
     </div>
   </sc-if>
@@ -448,6 +454,7 @@ const THEMES = [
   { id: 'eventos', name: 'Eventos e Imersões', color: '#FF4F8B', ink: '#B8124E', tint: '#FFE3EE' }
 ];
 const OR = 'Orango | Senac', EV = 'Escola Virtual de Governo (Enap)';
+const SYNC = '30/12/2026';
 const COVER = {
   prod: '/_blob/0436c00d9f4a3571b7c355a96222335b',
   agil: '/_blob/5eadc2b1f97cdf94a6a62db08f120ad2',
@@ -460,18 +467,6 @@ const COVER = {
   times: '/_blob/eed520b3649c0977c71b0f868e9ec342',
   lidger: '/_blob/ec4e4208b2a76de9169dc849171248a5'
 };
-const CI = {
-  prod: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
-  agil: 'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5',
-  gproj: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v6h-4z',
-  ianeg: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
-  logica: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
-  dt: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
-  conf: 'M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',
-  elid: 'M4 5h16v11H4zM2 19h20M12 9v3',
-  times: 'M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5zM15 9h.01',
-  lidger: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M16 3.5a4 4 0 0 1 0 7.5M18 14c2.4.8 4 3.3 4 7'
-};
 const EXTRA = {
   prod: { cat: 'Projetos' }, agil: { cat: 'Projetos' }, gproj: { cat: 'Projetos' }, ianeg: { cat: 'Inteligência artificial' }, logica: { cat: 'Tecnologia' }, dt: { cat: 'Criatividade, Design, Inovação' },
   conf: { rating: '4,9', votes: 355, launch: '06/05/2025', pub: 'Profissionais que querem melhorar a resolução de conflitos' },
@@ -480,8 +475,9 @@ const EXTRA = {
   lidger: { rating: '4,9', votes: 755, launch: '15/12/2020', pub: 'Quem exerce ou pretende exercer liderança' }
 };
 const META = { [OR]: { modal: 'Online, autoinstrucional', cert: 'Sim, certificado Senac (gratuito)' }, [EV]: { modal: 'Online, inscrição a qualquer momento', cert: 'Sim, certificado EV.G (gratuito)' } };
+// enrolled: lido na plataforma em SYNC. done: módulos concluídos lidos na plataforma.
 const COURSES = [
-  { id: 'prod', t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
+  { id: 'prod', enrolled: true, done: 0, t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
   { id: 'agil', t: 'Gestão ágil de projetos para resultados rápidos', inst: OR, who: 'Igor Costa Gomes', theme: 'gestao', h: 6, tags: ['scrum', 'kanban', 'ágil'], url: 'https://orango.senac.br/inicio/cursos/gestao-agil-de-projetos-para-resultados-rapidos/', desc: 'Práticas ágeis para se adaptar a mudanças, colaborar melhor e entregar valor mais rápido.', mods: ['Métodos tradicionais x ágeis', 'Explorando conceitos da agilidade', 'Técnicas e práticas para times ágeis', 'Gestão de produtos', 'Gestão de processos', 'Gerenciando expectativas', 'Cultura ágil', 'Principais certificações', 'Conteúdo extra'] },
   { id: 'gproj', t: 'Gestão de projetos na prática: eficiência e resultados', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['planejamento', 'prazos'], url: 'https://orango.senac.br/inicio/cursos/gestao-de-projetos-na-pratica-eficiencia-e-resultados/', desc: 'Planejar, organizar, executar e acompanhar projetos, controlando prazos e resultados.', mods: ['Fundamentos da gestão de projetos', 'Planejamento e execução', 'Monitoramento e acompanhamento de progresso', 'Produtividade, gestão do tempo e soluções criativas', 'Encerramento e melhoria contínua'] },
   { id: 'ianeg', t: 'IA para negócios: estratégias de automatização inteligente', inst: OR, who: 'Kaptiva', theme: 'ia', h: 6, tags: ['IA generativa', 'prompts'], url: 'https://orango.senac.br/inicio/cursos/ia-para-negocios-estrategias-de-automatizacao-inteligente/', desc: 'IA generativa para automatizar tarefas, ganhar produtividade e escrever prompts eficazes.', mods: ['Introdução à IA generativa', 'Como a IA funciona', 'Criando prompts eficazes', 'Onde aplicar no dia a dia', 'Comparativo entre ferramentas de IA'] },
@@ -492,11 +488,17 @@ const COURSES = [
   { id: 'times', t: 'Desenvolvendo Times de Alta Performance', inst: EV, who: 'Receita Federal do Brasil', theme: 'lider', h: 30, tags: ['coaching', 'alta performance'], url: 'https://www.escolavirtual.gov.br/cursos/desenvolvendo-times-de-alta-performance', desc: 'Competências gerenciais, técnicas de coaching e ferramentas de times de alta performance.', mods: ['Competências gerenciais', 'Técnicas de coaching', 'Ferramentas de um time de alta performance'] },
   { id: 'lidger', t: 'Liderança e Gestão de Equipes', inst: EV, who: 'Receita Federal do Brasil', theme: 'lider', h: 30, tags: ['liderança', 'clima organizacional'], url: 'https://www.escolavirtual.gov.br/cursos/lideranca-e-gestao-de-equipes', desc: 'A essência da liderança, técnicas de trabalho em equipe e o clima organizacional.', mods: ['Essência da liderança', 'Técnicas e abordagens para trabalho em equipe', 'Clima organizacional como propulsor de equipes'] }
 ];
+const SUGS = [
+  { id: 's-decisao', t: 'Tomada de decisão inteligente', inst: OR, who: 'Senac', theme: 'lider', h: 3, cover: '/_blob/dace567d7a5cf1afe505ed5c742e4f78', tags: ['decisão', 'comportamento'], url: 'https://orango.senac.br/inicio/cursos/tomada-de-decisao-inteligente/', desc: 'Tomar decisões mais eficazes diante de contextos complexos.', ex: { cat: 'Comportamento' }, why: 'Continua o que você fez em "Processo de Julgamento e Tomada de Decisões Responsáveis".' },
+  { id: 's-mktia', t: 'Marketing com IA e automação', inst: OR, who: 'Senac', theme: 'ia', h: 4, cover: '/_blob/200f0d220f2e4ce987ebeb98da0f7108', tags: ['IA', 'automação'], url: 'https://orango.senac.br/inicio/cursos/marketing-com-ia-e-automacao/', desc: 'Usar IA e automação para otimizar campanhas de marketing digital, reduzir custos e ganhar eficiência.', ex: { cat: 'Marketing' }, why: 'Você já tem 4 certificados de IA. Este leva a IA para automação de campanhas, perto do que você faz no Bitrix24.' },
+  { id: 's-hibrido', t: 'Liderança e Gestão no Trabalho Híbrido', inst: EV, who: 'Enap', theme: 'lider', h: 20, cover: '/_blob/31e958649fd44ff04f3ca5ef9b6ed84f', tags: ['híbrido', 'liderança'], url: 'https://www.escolavirtual.gov.br/cursos/lideranca-e-gestao-no-trabalho-hibrido', desc: 'Liderar e gerir equipes no modelo híbrido.', ex: { rating: '4,9', votes: 44, launch: '08/05/2025', pub: 'Quem lidera ou quer liderar equipes híbridas' }, why: 'Fecha a trilha de liderança com E-liderança e Liderança e Gestão de Equipes, que já estão na sua lista.' },
+  { id: 's-equipes', t: 'Gestão de Equipes Híbridas e Desafios para a Cultura Organizacional', inst: EV, who: 'Enap', theme: 'lider', h: 25, cover: '/_blob/b7cbbe0573ddafbe413d953f348f8b4d', tags: ['cultura', 'equipes'], url: 'https://www.escolavirtual.gov.br/cursos/gestao-de-equipes-hibridas-e-desafios-para-a-cultura-organizacional', desc: 'Gerir equipes híbridas e cuidar da cultura organizacional.', ex: { rating: '4,8', votes: 32, launch: '04/08/2023', pub: 'Gestores e quem trabalha com equipes' }, why: 'Combina com Desenvolvendo Times de Alta Performance e com o seu trabalho de treinar equipes.' }
+];
 const CERTS = [
-  { t: 'Produtividade turbinada: como potencializar suas atividades com IA', inst: OR, date: 'dez. 2026', theme: 'ia' },
-  { t: 'Desvendando a inteligência artificial', inst: OR, date: 'dez. 2026', theme: 'ia' },
+  { t: 'Produtividade turbinada: como potencializar suas atividades com IA', img: '/_blob/f23837d26c38b64479a169beb7179c63', inst: OR, date: 'dez. 2026', theme: 'ia' },
+  { t: 'Desvendando a inteligência artificial', img: '/_blob/d212fe514b2081eb77c46fc3f70b0d6d', inst: OR, date: 'dez. 2026', theme: 'ia' },
   { t: 'Sistemas com IA: do protótipo ao agente', inst: 'CESAR School', date: 'ago. 2026', theme: 'ia' },
-  { t: 'Gestão Ágil de Projetos com Scrum e Kanban', inst: OR, date: 'dez. 2025', theme: 'gestao' },
+  { t: 'Gestão Ágil de Projetos com Scrum e Kanban', img: '/_blob/be9329c0162edd6a3453da52c899726f', inst: OR, date: 'dez. 2025', theme: 'gestao' },
   { t: "Rec'n'Play 2025", img: '/_blob/97f0c71f5b4e154a553a6436d297e424', inst: 'Participação', date: 'nov. 2025', theme: 'eventos' },
   { t: 'FluêncIA: IA Generativa', img: '/_blob/92df01acd5ffaf8d520611bc67f8f60d', inst: 'Fundação Bradesco', date: 'jul. 2025', theme: 'ia' },
   { t: 'Imersão Acelera Time Comunicação', img: '/_blob/1806afee7a8a8cabc82f641d09d40440', inst: 'Grupo Acelerador', date: 'jul. 2025', theme: 'eventos' },
@@ -508,166 +510,158 @@ const CERTS = [
 const SOON = {
   materiais: { ver: 'V0.2', title: 'Materiais do curso', text: 'PDFs, slides e links do curso. Vídeos de plataforma entram como link com marcações de tempo; seus próprios vídeos e arquivos vão para o Google Drive.' },
   notas: { ver: 'V0.2', title: 'Anotações e resumo', text: 'Anotações por módulo (ou por trecho de vídeo) e um resumo opcional, com um botão que gera um rascunho com IA a partir das suas anotações.' },
-  cert: { ver: 'V0.3', title: 'Certificado', text: 'Ao concluir, você envia o PDF. O app lê nome, carga horária, data e código, guarda o arquivo e prepara a entrada no currículo (v0.4) e no LinkedIn (v0.5).' }
+  cert: { ver: 'V0.3', title: 'Certificado', text: 'Quando o certificado sai na plataforma, o Claude baixa o arquivo, o curso vai a 100% e o certificado entra aqui, pronto para o currículo (v0.4) e o LinkedIn (v0.5).' }
 };
-const XP_MOD = 50, XP_DONE = 250, XP_CERT = 300, XP_M1 = 50, XP_M2 = 100;
-const LEVELS = [[0, 'Curioso'], [500, 'Aprendiz'], [1200, 'Estudante'], [2200, 'Explorador'], [3500, 'Especialista'], [5000, 'Mestre'], [7000, 'Sábio'], [10000, 'Lenda']];
+// Luz da LIA: a sequência começa em 0, porque ainda não há dias de estudo lidos nas plataformas.
+const STREAK_BEFORE = 0;
+const TIERS = [[0, 'Apagada', 'Nenhum dia seguido'], [1, 'Faísca', '1 a 2 dias seguidos'], [3, 'Acesa', '3 a 6 dias seguidos'], [7, 'Brilhante', '7 a 13 dias seguidos'], [14, 'Farol', '14 dias ou mais']];
+const ORB = [
+  { orb: 'radial-gradient(circle at 35% 30%, #DDE3EC, #8A93A3 70%)', shadow: 'none', sm: 'none', num: '#FFFFFF' },
+  { orb: 'radial-gradient(circle at 35% 30%, #D6ECFF, #4DB2FF 65%)', shadow: '0 0 0 8px rgba(1,146,255,.12), 0 0 30px rgba(1,146,255,.45)', sm: '0 0 14px rgba(1,146,255,.5)', num: '#071A3D' },
+  { orb: 'radial-gradient(circle at 35% 30%, #E8F5FF, #0192FF 60%)', shadow: '0 0 0 14px rgba(1,146,255,.18), 0 0 60px rgba(1,146,255,.6)', sm: '0 0 20px rgba(1,146,255,.7)', num: '#FFFFFF' },
+  { orb: 'radial-gradient(circle at 35% 30%, #FFFFFF, #3DB0FF 45%, #0170D1 80%)', shadow: '0 0 0 18px rgba(1,146,255,.22), 0 0 90px rgba(61,176,255,.8)', sm: '0 0 26px rgba(61,176,255,.85)', num: '#FFFFFF' },
+  { orb: 'radial-gradient(circle at 35% 30%, #FFFFFF, #FFE58A 30%, #3DB0FF 60%, #0170D1 85%)', shadow: '0 0 0 22px rgba(255,229,138,.18), 0 0 120px rgba(61,176,255,.95)', sm: '0 0 32px rgba(255,229,138,.85)', num: '#071A3D' }
+];
 const IC = {
-  trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4',
-  star: 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z',
-  flame: 'M12 22c4 0 7-2.7 7-6.6 0-3.2-2.2-5.4-3.6-7.4-.4 2-1.4 3.2-2.7 3.6.4-3.4-1.2-6.6-4.2-8.6.2 3.3-1.6 5.3-3 7.3C4.5 12 5 13.6 5 15.4 5 19.3 8 22 12 22z',
-  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
-  cap: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5',
-  compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z',
-  people: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M16 3.5a4 4 0 0 1 0 7.5M18 14c2.4.8 4 3.3 4 7',
-  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
-  lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
-  check: 'M5 12.5l4.5 4.5L19 7.5',
-  dot: 'M12 8v8M8 12h8',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
   file: 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6',
   pen: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4'
 };
 const WEEKDAYS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 const pill = (on, color) => 'min-height: 40px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid ' + (on ? (color || '#0192FF') + '; background: ' + (color || '#0192FF') + '; color: #FFFFFF' : '#D5DCE7; background: #FFFFFF; color: #14181F');
+const tierOf = (d) => { let i = 0; TIERS.forEach(([min], j) => { if (d >= min) i = j; }); return i; };
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done: {}, mode: {}, pct: {}, hrs: {}, add: 'link', modsToday: 0, touched: {}, toast: null, toastN: 0, cert: null };
+    const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
   componentDidUpdate(_, prev) { if (prev.screen !== this.state.screen || prev.cid !== this.state.cid) { const el = document.scrollingElement || document.documentElement; if (el) el.scrollTop = 0; } }
+  list(s) { return COURSES.concat(SUGS.filter((g) => s.approved.includes(g.id)).map((g) => ({ ...g, mods: [], fromSug: true }))); }
   pctOf(c, s) {
     const m = s.mode[c.id] || 'modulos';
     if (m === 'pct') return s.pct[c.id] || 0;
     if (m === 'horas') return Math.min(100, Math.round(((s.hrs[c.id] || 0) / c.h) * 100));
+    if (!c.mods.length) return 0;
     return Math.round(((s.done[c.id] || []).filter(Boolean).length / c.mods.length) * 100);
   }
-  xpOf(c, pct) { return Math.round((pct / 100) * c.mods.length * XP_MOD) + (pct === 100 ? XP_DONE : 0); }
-  advanced(s) { return Object.keys(s.touched).filter((id) => this.pctOf(COURSES.find((c) => c.id === id), s) > 0).length; }
-  missionBonus(s) { return (s.modsToday > 0 ? XP_M1 : 0) + (this.advanced(s) >= 2 ? XP_M2 : 0); }
-  totalXp(s) { return CERTS.length * XP_CERT + this.missionBonus(s) + COURSES.reduce((n, c) => n + this.xpOf(c, this.pctOf(c, s)), 0); }
-  level(xp) {
-    let i = 0; LEVELS.forEach(([min], j) => { if (xp >= min) i = j; });
-    const cur = LEVELS[i], next = LEVELS[i + 1];
-    return { idx: i, num: i + 1, name: cur[1], nextName: next ? next[1] : 'o topo', toNext: next ? (next[0] - xp).toLocaleString('pt-BR') : 0,
-      pct: next ? Math.round(((xp - cur[0]) / (next[0] - cur[0])) * 100) : 100 };
-  }
-  achList(s) {
-    const pcts = COURSES.map((c) => this.pctOf(c, s));
-    const anyMod = Object.values(s.done).some((a) => a.some(Boolean)) || pcts.some((p) => p > 0);
-    const certThemes = new Set(CERTS.map((k) => k.theme)).size;
-    const lider = COURSES.filter((c) => c.theme === 'lider').every((c) => this.pctOf(c, s) === 100);
-    return [
-      { id: 'colec', title: 'Colecionador', text: 'Tenha 10 certificados.', icon: IC.trophy, on: CERTS.length >= 10, color: '#FFB020', ink: '#7A4B00', bg: '#FFF2D1' },
-      { id: 'polim', title: 'Polímata', text: 'Certificados em 5 temas diferentes.', icon: IC.compass, on: certThemes >= 5, color: '#7C4DFF', ink: '#5B2FD6', bg: '#EEE8FF' },
-      { id: 'passo', title: 'Primeiro passo', text: 'Conclua o primeiro módulo de um curso em andamento.', icon: IC.flag, on: anyMod, color: '#00A884', ink: '#006B54', bg: '#DDF7EF' },
-      { id: 'chama', title: 'Em chamas', text: 'Estude hoje e acenda a sua sequência.', icon: IC.flame, on: s.modsToday > 0, color: '#FF7A1A', ink: '#A84700', bg: '#FFEBDC' },
-      { id: 'maratona', title: 'Maratona', text: 'Conclua 5 módulos no mesmo dia.', icon: IC.bolt, on: s.modsToday >= 5, color: '#0192FF', ink: '#0062B8', bg: '#DDEEFF' },
-      { id: 'reta', title: 'Reta final', text: 'Chegue a 75% de um curso.', icon: IC.star, on: pcts.some((p) => p >= 75), color: '#00B8D9', ink: '#00707F', bg: '#DDF7FC' },
-      { id: 'formado', title: 'Formado', text: 'Conclua um curso em andamento.', icon: IC.cap, on: pcts.some((p) => p === 100), color: '#FF4F8B', ink: '#B8124E', bg: '#FFE3EE' },
-      { id: 'lider', title: 'Líder em formação', text: 'Conclua os 4 cursos de Liderança e Pessoas.', icon: IC.people, on: lider, color: '#FF7A1A', ink: '#A84700', bg: '#FFEBDC' }
-    ];
-  }
-  commit(patch, quiet) {
-    const before = this.state, xp0 = this.totalXp(before), lv0 = this.level(xp0).idx;
-    const ach0 = new Set(this.achList(before).filter((a) => a.on).map((a) => a.id));
-    const next = { ...before, ...patch }, xp1 = this.totalXp(next), lv1 = this.level(xp1).idx;
-    const newAch = this.achList(next).find((a) => a.on && !ach0.has(a.id));
-    let toast = null;
-    if (lv1 > lv0) toast = { title: 'Subiu para o nível ' + (lv1 + 1) + '!', sub: 'Agora você é ' + LEVELS[lv1][1] + '.' };
-    else if (newAch) toast = { title: 'Conquista: ' + newAch.title, sub: newAch.text };
-    else if (!quiet && xp1 > xp0) toast = { title: '+' + (xp1 - xp0) + ' XP', sub: 'Total: ' + xp1.toLocaleString('pt-BR') + ' XP' };
-    if (toast) { patch.toast = toast; patch.toastN = before.toastN + 1; clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3000); }
+  toast(title, sub, patch) {
+    patch.toast = { title, sub }; patch.toastN = this.state.toastN + 1;
+    clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3000);
     this.setState(patch);
+  }
+  studied(patch, title, sub) {
+    if (!this.state.studiedToday) { patch.studiedToday = true; this.toast('Luz da LIA acesa!', 'Você estudou hoje. Volte amanhã para ela crescer.', patch); }
+    else if (title) this.toast(title, sub, patch);
+    else this.setState(patch);
   }
   renderVals() {
     const s = this.state, set = (o) => this.setState(o);
     const theme = (id) => THEMES.find((t) => t.id === id);
-    const xp = this.totalXp(s), lvl = this.level(xp);
+    const all = this.list(s);
     const deco = (c) => {
-      const pct = this.pctOf(c, s), th = theme(c.theme), xpMax = c.mods.length * XP_MOD + XP_DONE, xpEarned = this.xpOf(c, pct);
-      const ex = EXTRA[c.id] || {};
-      return { ...c, ex, icon: CI[c.id], cover: COVER[c.id], instShort: c.inst === OR ? 'SENAC' : 'EV.G', pct, deg: Math.round(pct * 3.6), modCount: c.mods.length, color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, themeUpper: th.name.toUpperCase(), tagList: c.tags,
-        xpMax, xpEarned, xpLabel: pct === 100 ? 'Concluído · ' + xpMax + ' XP ganhos' : '+' + (xpMax - xpEarned) + ' XP para concluir',
-        status: pct === 100 ? 'Concluído! Envie o certificado' : pct === 0 ? 'Ainda não começou' : 'Em andamento',
+      const pct = this.pctOf(c, s), th = theme(c.theme), n = c.mods.length, nDone = (s.done[c.id] || []).filter(Boolean).length;
+      const ex = c.ex || EXTRA[c.id] || {};
+      const enrolled = !!c.enrolled;
+      const statusShort = pct === 100 ? 'Concluído' : pct > 0 ? 'Em andamento' : enrolled ? 'Matriculado · ainda não começou' : c.fromSug ? 'Aprovado · falta a matrícula' : 'Ainda sem matrícula';
+      return { ...c, ex, cover: c.cover || COVER[c.id], instShort: c.inst === OR ? 'SENAC' : 'EV.G', pct, deg: Math.round(pct * 3.6), modCount: n, hasMods: n > 0, noMods: n === 0,
+        modsLabel: n ? n + ' módulos' : 'módulos depois da matrícula',
+        color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, themeUpper: th.name.toUpperCase(), tagList: c.tags,
+        ringSub: n ? nDone + ' de ' + n + ' módulos' : 'sem módulos ainda',
+        statusShort, statusColor: pct > 0 || enrolled ? '#0070D1' : '#5A6170',
+        status: pct === 100 ? 'Concluído! O Claude baixa o certificado' : statusShort,
+        source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos.' + (nDone !== (c.done || 0) ? ' O que você marcou aqui vale até a próxima leitura.' : '') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
+        sourceDot: enrolled ? '#00A884' : '#C2CBD8',
+        rank: pct * 10 + (enrolled ? 5 : 0),
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral' }) };
     };
-    const active = COURSES.map(deco).sort((a, b) => b.pct - a.pct);
+    const active = all.map(deco).sort((a, b) => b.rank - a.rank);
     const certs = CERTS.map((k, i) => { const th = theme(k.theme); return { ...k, img: k.img || '', hasImg: !!k.img, noImg: !k.img, color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: i }) }; });
     const vc = s.cert === null ? null : certs[s.cert];
-    const achAll = this.achList(s);
-    const achs = achAll.map((a) => ({ ...a, bg: a.on ? a.bg : '#EEF2F7', ink: a.on ? a.ink : '#8A93A3', icon: a.on ? a.icon : IC.lock, opacity: a.on ? 1 : 0.75,
-      state: a.on ? 'Desbloqueada' : 'Bloqueada', stateColor: a.on ? a.ink : '#5A6170' }));
-    const achCount = achAll.filter((a) => a.on).length;
+
+    const days = STREAK_BEFORE + (s.studiedToday ? 1 : 0), ti = tierOf(days), o = ORB[ti];
+    const nextTier = TIERS[ti + 1];
+    const luz = { days, tier: TIERS[ti][1], orb: o.orb, shadow: o.shadow, shadowSm: o.sm, numColor: o.num, anim: days > 0 ? 'breathe' : '',
+      unit: days === 1 ? 'DIA' : 'DIAS',
+      label: days === 0 ? 'Estude hoje para acender' : days === 1 ? '1 dia seguido' : days + ' dias seguidos',
+      headline: days === 0 ? 'Bora acender a luz hoje, Pedro?' : 'Luz acesa, Pedro!',
+      text: days === 0 ? 'Avance em um módulo hoje e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
+      next: nextTier ? 'Faltam ' + (nextTier[0] - days) + (nextTier[0] - days === 1 ? ' dia' : ' dias') + ' para virar ' + nextTier[1] + '.' : 'Brilho máximo. Agora é manter.' };
+    const today = new Date(), wd = (today.getDay() + 6) % 7;
+    const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && s.studiedToday ? '#0192FF' : 'rgba(255,255,255,.06)', border: i === wd ? '#4DB2FF' : 'rgba(255,255,255,.18)', shadow: i === wd && s.studiedToday ? '0 0 14px rgba(1,146,255,.8)' : 'none' }));
+    const tiers = TIERS.map(([min, name, range], i) => ({ name, range, orb: ORB[i].orb, shadow: ORB[i].sm, border: i === ti ? '#0192FF' : '#E3E8F0' }));
+
     const navOn = s.screen === 'curso' ? 'cursos' : s.screen;
-    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(COURSES.length)], ['conquistas', 'Conquistas', '#FFB020', achCount + '/' + achAll.length], ['certificados', 'Certificados', '#FF4F8B', String(CERTS.length)]].map(([id, label, dot, badge]) => ({
+    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['luz', 'Luz da LIA', '#4DB2FF', days + (days === 1 ? ' dia' : ' dias')], ['certificados', 'Certificados', '#FF4F8B', String(CERTS.length)]].map(([id, label, dot, badge]) => ({
       label, dot, badge, current: navOn === id ? 'page' : 'false', go: () => set({ screen: id }),
       style: 'min-height: 44px; display: flex; align-items: center; gap: 10px; text-align: left; padding: 0 12px; border: 0; border-radius: 10px; font-size: 14.5px; font-weight: ' + (navOn === id ? '800; background: #E6F2FF; color: #0062B8' : '600; background: transparent; color: #14181F')
     }));
     const inTheme = (x) => s.theme === 'todos' || x.theme === s.theme;
     const filtered = active.filter(inTheme);
     const themeCards = [{ id: 'todos', name: 'Todos os temas', color: '#071A3D', tint: '#E6ECF5' }].concat(THEMES).map((t) => {
-      const nc = COURSES.filter((x) => t.id === 'todos' || x.theme === t.id).length, nk = CERTS.filter((x) => t.id === 'todos' || x.theme === t.id).length, on = s.theme === t.id;
-      return { ...t, on, count: nc + nk, sub: nc + ' em andamento · ' + nk + ' concluídos', pick: () => set({ theme: t.id }),
+      const nc = all.filter((x) => t.id === 'todos' || x.theme === t.id).length, nk = CERTS.filter((x) => t.id === 'todos' || x.theme === t.id).length, on = s.theme === t.id;
+      return { ...t, on, count: nc + nk, sub: nc + ' na lista · ' + nk + ' concluídos', pick: () => set({ theme: t.id }),
         style: 'text-align: left; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #14181F; background: ' + (on ? t.tint : '#FFFFFF') + '; border: 2px solid ' + (on ? t.color : '#E3E8F0') };
     });
-    const sel = deco(COURSES.find((c) => c.id === s.cid) || COURSES[0]);
+    const sel = deco(all.find((c) => c.id === s.cid) || all[0]);
     const mode = s.mode[sel.id] || 'modulos', doneArr = s.done[sel.id] || [];
     const tabs = [['geral', 'Visão geral'], ['materiais', 'Materiais'], ['notas', 'Anotações e resumo'], ['cert', 'Certificado']].map(([id, label]) => ({
       label, on: s.tab === id, pick: () => set({ tab: id }), style: pill(s.tab === id, '#071A3D')
     }));
     const modes = [['modulos', 'Módulos'], ['pct', 'Porcentagem'], ['horas', 'Horas']].map(([id, label]) => ({
-      label, on: mode === id, pick: () => this.commit({ mode: { ...s.mode, [sel.id]: id } }, true), style: pill(mode === id, sel.color)
+      label, on: mode === id, pick: () => set({ mode: { ...s.mode, [sel.id]: id } }), style: pill(mode === id, sel.color)
     }));
     const mods = sel.mods.map((name, i) => {
       const done = !!doneArr[i];
-      return { name, num: i + 1, done, xp: done ? '✓ +50 XP' : '+50 XP', xpColor: done ? sel.ink : '#5A6170',
+      return { name, num: i + 1, done, mark: done ? '✓ Concluído' : '',
         style: 'display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 14px; border-radius: 12px; cursor: pointer; transition: background .2s; background: ' + (done ? sel.tint : '#F6F8FB'),
         toggle: () => { const a = sel.mods.map((_, j) => !!doneArr[j]); a[i] = !a[i];
-          this.commit({ done: { ...s.done, [sel.id]: a }, modsToday: Math.max(0, s.modsToday + (a[i] ? 1 : -1)), touched: { ...s.touched, [sel.id]: true } }); } };
+          const patch = { done: { ...s.done, [sel.id]: a } }, n = a.filter(Boolean).length;
+          if (a[i]) this.studied(patch, n === a.length ? 'Curso concluído!' : 'Módulo concluído', n === a.length ? 'O Claude baixa o certificado assim que sair.' : n + ' de ' + a.length + ' módulos');
+          else this.setState(patch); } };
     });
-    const today = new Date(), wd = (today.getDay() + 6) % 7, studied = s.modsToday > 0;
-    const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && studied ? '#FF7A1A' : '#FFFFFF', border: i === wd ? '#FF7A1A' : '#E3E8F0' }));
-    const touchedN = this.advanced(s);
-    const missions = [
-      { title: 'Conclua 1 módulo', sub: studied ? 'Feito! Bônus recebido e sequência acesa.' : 'Abra um curso e marque um módulo.', reward: 'Bônus +' + XP_M1 + ' XP', ok: studied },
-      { title: 'Avance em 2 cursos diferentes', sub: Math.min(touchedN, 2) + ' de 2 cursos', reward: 'Bônus +' + XP_M2 + ' XP', ok: touchedN >= 2 },
-      { title: 'Chegue ao nível ' + Math.min(LEVELS.length, lvl.num + 1), sub: lvl.toNext ? 'Faltam ' + lvl.toNext + ' XP' : 'Você chegou ao topo', reward: LEVELS[lvl.idx + 1] ? LEVELS[lvl.idx + 1][1] : 'Lenda', ok: false }
-    ].map((m) => ({ ...m, border: m.ok ? '#00A884' : '#E3E8F0', bg: m.ok ? '#DDF7EF' : '#F6F8FB', dot: m.ok ? '#00A884' : '#C2CBD8', icon: m.ok ? IC.check : IC.dot }));
+    const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
+      const th = theme(g.theme);
+      return { ...g, instShort: g.inst === OR ? 'SENAC' : 'EV.G', color: th.color, ink: th.ink, tint: th.tint,
+        approve: () => this.toast('Sugestão aprovada', 'Entrou na sua lista. Falta só a matrícula.', { approved: s.approved.concat(g.id) }),
+        dismiss: () => set({ dismissed: s.dismissed.concat(g.id) }) };
+    });
+    const enrolledN = all.filter((c) => c.enrolled).length;
+    const summary = [
+      { label: enrolledN + (enrolledN === 1 ? ' curso matriculado' : ' cursos matriculados'), bg: '#E6F2FF', ink: '#0062B8' },
+      { label: (all.length - enrolledN) + ' para se matricular', bg: '#F0F3F8', ink: '#3A4150' },
+      { label: CERTS.length + ' certificados', bg: '#FFE3EE', ink: '#B8124E' }
+    ];
     const ring = [[50, 2], [97, 38], [80, 92], [20, 92], [3, 38]];
     const orbitChips = THEMES.map((t, i) => ({ name: t.name, color: t.color, x: ring[i][0] + '%', y: ring[i][1] + '%' }));
     const adds = [
-      ['link', 'Colar o link', 'O app abre a página do curso e preenche nome, instituição, carga horária e módulos.', '#0192FF', IC.link],
+      ['link', 'Mandar o link', 'Mande para o Claude no chat (ou cole aqui). Ele lê a página e cadastra tudo sozinho.', '#0192FF', IC.link],
       ['pdf', 'Enviar o PDF do certificado', 'Para cursos já concluídos: o app lê o certificado e preenche tudo.', '#FF4F8B', IC.file],
       ['manual', 'Preencher à mão', 'Para cursos presenciais, eventos ou o que não tiver link.', '#00A884', IC.pen]
     ].map(([id, title, text, color, icon]) => ({ title, text, color, icon, on: s.add === id, pick: () => set({ add: id }),
       style: 'text-align: left; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; color: #14181F; background: #FFFFFF; border: 2px solid ' + (s.add === id ? color : '#E3E8F0') }));
     return {
-      navs, goNovo: () => set({ screen: 'novo' }), goAch: () => set({ screen: 'conquistas' }), goBack: () => set({ screen: 'cursos' }),
-      isPainel: s.screen === 'painel', isCursos: s.screen === 'cursos', isCurso: s.screen === 'curso', isAch: s.screen === 'conquistas', isCerts: s.screen === 'certificados', isNovo: s.screen === 'novo',
-      lvl, xpFmt: xp.toLocaleString('pt-BR'),
+      navs, goNovo: () => set({ screen: 'novo' }), goLuz: () => set({ screen: 'luz' }), goBack: () => set({ screen: 'cursos' }),
+      isPainel: s.screen === 'painel', isCursos: s.screen === 'cursos', isCurso: s.screen === 'curso', isLuz: s.screen === 'luz', isCerts: s.screen === 'certificados', isNovo: s.screen === 'novo',
+      luz, week, tiers, summary, syncDate: SYNC,
       todayLabel: today.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase(),
-      orbitChips, missions, missionsDone: missions.filter((m) => m.ok).length,
-      streak: studied ? { label: '1 dia seguido', sub: 'Volte amanhã para manter a chama.', bg: '#FFEBDC', color: '#FF7A1A' } : { label: 'Sequência apagada', sub: 'Conclua um módulo hoje para acender.', bg: '#EEF2F7', color: '#8A93A3' },
-      flameClass: studied ? 'pulse' : '', week,
-      achs, achCount, achTotal: achAll.length,
-      levels: LEVELS.map(([min, name], i) => ({ num: i + 1, name, min: min.toLocaleString('pt-BR'), bg: i === lvl.idx ? '#0192FF' : i < lvl.idx ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.05)' })),
-      activeCount: COURSES.length, certCount: CERTS.length,
+      orbitChips, sugs, hasSugs: sugs.length > 0,
+      activeCount: all.length, certCount: CERTS.length,
       active, continueList: active.slice(0, 3), continueTitle: active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter(inTheme),
       sel, tabs, tabGeral: s.tab === 'geral', tabSoon: s.tab !== 'geral', soon: SOON[s.tab] || SOON.materiais,
       modes, modeMods: mode === 'modulos', modePct: mode === 'pct', modeHrs: mode === 'horas', mods,
       selPct: s.pct[sel.id] || 0, selHrs: s.hrs[sel.id] || 0,
-      setPct: (e) => this.commit({ pct: { ...s.pct, [sel.id]: Number(e.target.value) }, touched: { ...s.touched, [sel.id]: true } }, true),
-      setHrs: (e) => this.commit({ hrs: { ...s.hrs, [sel.id]: Math.max(0, Math.min(sel.h, Number(e.target.value) || 0)) }, touched: { ...s.touched, [sel.id]: true } }, true),
+      setPct: (e) => this.studied({ pct: { ...s.pct, [sel.id]: Number(e.target.value) } }),
+      setHrs: (e) => this.studied({ hrs: { ...s.hrs, [sel.id]: Math.max(0, Math.min(sel.h, Number(e.target.value) || 0)) } }),
       facts: [
         { k: 'INSTITUIÇÃO', v: sel.inst }, { k: 'INSTRUTOR / CONTEUDISTA', v: sel.who }, { k: 'CARGA HORÁRIA', v: sel.h + ' horas' },
-        { k: 'MÓDULOS', v: sel.modCount + ' módulos · ' + sel.xpMax + ' XP no total' }, { k: 'MODALIDADE', v: META[sel.inst].modal }, { k: 'CERTIFICADO', v: META[sel.inst].cert },
+        { k: 'MÓDULOS', v: sel.hasMods ? sel.modCount + ' módulos' : 'Aparecem depois da matrícula' }, { k: 'MODALIDADE', v: META[sel.inst].modal }, { k: 'CERTIFICADO', v: META[sel.inst].cert },
         { k: 'PARA QUEM É', v: sel.ex.pub || 'Qualquer pessoa, sem experiência prévia' }
       ].concat(sel.ex.rating ? [{ k: 'AVALIAÇÃO DOS ALUNOS', v: sel.ex.rating + ' de 5 · ' + sel.ex.votes + ' avaliações' }, { k: 'LANÇAMENTO', v: sel.ex.launch }] : [{ k: 'CATEGORIA NA PLATAFORMA', v: sel.ex.cat }]),
-      adds, addLink: s.add === 'link', addPdf: s.add === 'pdf',
+      adds, addLink: s.add === 'link', addPdf: s.add === 'pdf', addManual: s.add === 'manual',
       hasViewer: !!vc, viewer: vc || { t: '', inst: '', date: '', img: '', hasImg: false, noImg: false, color: '', tint: '', ink: '' }, closeViewer: () => set({ cert: null }), stop: (e) => e.stopPropagation(),
       hasToast: !!s.toast, toast: s.toast || { title: '', sub: '' }, toastClass: s.toastN % 2 ? 'toastA' : 'toastB'
     };

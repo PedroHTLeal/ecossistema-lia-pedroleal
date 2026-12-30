@@ -4,6 +4,23 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.1.3-prototipo] - 2026-12-30
+
+Sem gamificação, com a Luz da LIA, o progresso real e sugestões de cursos.
+
+#### Removido
+- XP, níveis, conquistas, missões do dia e avisos de XP (C11 substituída pela C17).
+
+#### Adicionado
+- Luz da LIA (C17): sequência de dias estudando, no estilo do fogo do Duolingo. A luz acende no dia em que você avança em um módulo e cresce em cinco estágios: Apagada, Faísca, Acesa, Brilhante e Farol. Tem uma tela própria no lugar de Conquistas.
+- Progresso real lido pelo Claude na Orango e na EV.G em 30/12/2026 (C19). Cada curso mostra de onde veio o progresso e se você já está matriculado.
+- Sugestões de cursos no Painel, com o motivo de cada uma, e os botões "Aprovar" e "Agora não" (C20).
+- Certificados da Orango baixados da plataforma: agora 10 dos 11 abrem ao clicar. Só falta o da CESAR School.
+
+#### Alterado
+- Adicionar curso: mandar o link para o Claude é o caminho principal, e o cadastro é automático (C18).
+- Curso sem módulos conhecidos (sugestão aprovada antes da matrícula) avisa que os módulos aparecem depois da matrícula.
+
 ### [cursos-v0.1.2-prototipo] - 2026-12-30
 
 Capas oficiais e certificados de verdade no protótipo.

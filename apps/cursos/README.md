@@ -19,6 +19,6 @@ As decisões que guiam o app estão em [docs/decisoes.md](../../docs/decisoes.md
 A pasta [`prototipo/`](prototipo/) guarda o protótipo navegável da v0.1, feito como um canvas de design do Claude.
 O arquivo `Main.dc.html` só funciona dentro desse editor. Ele fica aqui como registro do que foi aprovado.
 
-O redesenho já aplicou o nome e o logo da LIA, o visual (C10), as etiquetas (C1), a gamificação (C11), as capas oficiais e as informações essenciais de cada curso (C15), as telas minimalistas (C13) e os certificados que abrem ao clicar (C14).
+O protótipo já tem: o nome e o logo da LIA, o visual (C10), as etiquetas (C1), as capas oficiais e as informações essenciais de cada curso (C15), as telas minimalistas (C21), os certificados que abrem ao clicar (C14), a Luz da LIA no lugar da gamificação (C17), o cadastro pelo link (C18), o progresso lido nas plataformas (C19) e as sugestões de cursos (C20).
 
-Pendentes com o Pedro: a fonte dele (a Fredoka é provisória, C10), os 4 certificados que ainda não têm arquivo (C14), se a gamificação fica (C11) o login dele na Orango e na EV.G para a primeira leitura de progresso e a frequência dessa leitura (C16).
+Pendentes com o Pedro: a fonte dele (a Fredoka é provisória, C10) e o certificado da CESAR School, que não está em nenhuma plataforma que o Claude consiga ler.
