@@ -1,4 +1,5 @@
 import { BotaoGoogle } from './botao-google';
+import { FormEmail } from './form-email';
 import { lupa } from '@/lib/lia';
 
 const EM_ORBITA = ['Aprender', 'Colecionar', 'Organizar', 'Acompanhar'];
@@ -15,7 +16,7 @@ export default async function Entrar({ searchParams }: PageProps<'/entrar'>) {
             <p className="rotulo">SUA CONTA</p>
             <h1>Entrar</h1>
             <p className="suave entrada-sub">
-              Entre com a sua conta Google para abrir a LIA e escolher entre os seus Cursos e as suas HQs.
+              Entre com a sua conta Google ou com um link no seu e-mail para abrir a LIA e escolher entre os seus Cursos e as suas HQs.
             </p>
           </div>
           {erro ? (
@@ -25,6 +26,8 @@ export default async function Entrar({ searchParams }: PageProps<'/entrar'>) {
           ) : null}
           <div className="entrada-cartao">
             <BotaoGoogle />
+            <div className="entrada-ou"><span>ou</span></div>
+            <FormEmail />
             <p className="entrada-apoio">Acesso pessoal: só a conta do dono entra.</p>
           </div>
         </main>

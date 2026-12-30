@@ -12,6 +12,7 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 - Login novo no formato do Oráculo: conteúdo à esquerda e vitrine azul-marinho com a lupa da LIA em órbita à direita. Ele não fala de cursos.
 - Início da LIA, onde se escolhe entre Cursos e HQs.
 - Espaço das HQs em `/hqs`, ainda vazio (G13).
+- Entrada por link no e-mail do dono, ao lado do Google (G14).
 
 #### Alterado
 - O código saiu de `apps/cursos/web` e foi para `apps/lia/web`. As páginas de Cursos agora ficam em `/cursos` (Painel), `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
