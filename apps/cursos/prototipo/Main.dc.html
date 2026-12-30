@@ -166,7 +166,12 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             </button>
           </sc-for>
         </div>
-        <h2 style="font-size: 21px; font-weight: 800">Na sua lista</h2>
+        <div role="tablist" aria-label="Cursos" style="display: flex; gap: 8px; flex-wrap: wrap">
+          <sc-for list="{{cursosTabs}}" as="ct" hint-placeholder-count="2">
+            <button role="tab" aria-selected="{{ct.on}}" onClick="{{ct.pick}}" style="{{ct.style}}">{{ct.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{tabLista}}" hint-placeholder-val="{{ true }}">
         <sc-if value="{{noActive}}" hint-placeholder-val="{{ false }}">
           <p style="margin: 0; color: #5A6170">Nenhum curso na lista neste tema. Que tal adicionar um?</p>
         </sc-if>
@@ -193,15 +198,46 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             </button>
           </sc-for>
         </div>
-        <h2 style="font-size: 21px; font-weight: 800">Concluídos</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px">
+        </sc-if>
+        <sc-if value="{{tabConcluidos}}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{hasDoneCourses}}" hint-placeholder-val="{{ true }}">
+          <h2 style="font-size: 21px; font-weight: 800">Concluídos na LIA</h2>
+          <p style="margin: -8px 0 0; color: #5A6170">Tudo continua guardado: resumo de cada módulo, mapas, materiais e certificado. Toque para abrir.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+            <sc-for list="{{doneFiltered}}" as="c" hint-placeholder-count="1">
+              <button class="lift rise" onClick="{{c.open}}" style="text-align: left; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 16px; padding: 0; overflow: hidden; display: flex; flex-direction: column; color: inherit">
+                <span aria-hidden="true" style="aspect-ratio: 1.45; background: {{c.color}}; display: block; position: relative; overflow: hidden">
+                  <img src="{{c.cover}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+                  <span style="position: absolute; left: 14px; top: 14px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #FFFFFF; background: #00A884; padding: 3px 9px; border-radius: 99px">CONCLUÍDO</span>
+                  <span style="position: absolute; right: 14px; top: 14px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #FFFFFF; background: rgba(7,26,61,.6); padding: 3px 9px; border-radius: 99px">{{c.instShort}}</span>
+                </span>
+                <span style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+                  <span style="align-self: flex-start; font-size: 11.5px; font-weight: 700; color: {{c.ink}}; background: {{c.tint}}; padding: 3px 9px; border-radius: 99px">{{c.themeName}}</span>
+                  <span style="font-weight: 800; font-size: 16px; line-height: 1.3; letter-spacing: -.01em">{{c.t}}</span>
+                  <span style="font-size: 12.5px; color: #5A6170">{{c.inst}} · {{c.h}} h</span>
+                  <span style="margin-top: auto; font-size: 12.5px; font-weight: 700; color: #006B54">{{c.status}}</span>
+                  <span style="font-size: 12px; color: #5A6170">{{c.keep}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{hasOtherCerts}}" hint-placeholder-val="{{ true }}">
+        <h2 style="font-size: 21px; font-weight: 800">Outros certificados</h2>
+        <p style="margin: -8px 0 0; color: #5A6170">Cursos que você fez antes da LIA ou fora dela. A imagem é o próprio certificado.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
           <sc-for list="{{filteredCerts}}" as="k" hint-placeholder-count="4">
-            <button class="lift" onClick="{{k.open}}" style="text-align: left; color: inherit; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start">
-              <span style="width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; background: {{k.tint}}; color: {{k.ink}}; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L8 21l4-2 4 2-1-7.5"></path></svg></span>
-              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px; line-height: 1.3">{{k.t}}</span><span style="font-size: 12.5px; color: #5A6170">{{k.inst}} · {{k.date}}</span></span>
+            <button class="lift" onClick="{{k.open}}" style="text-align: left; color: inherit; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 0; overflow: hidden; display: flex; flex-direction: column">
+              <span aria-hidden="true" style="aspect-ratio: 1.45; background: {{k.tint}}; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; color: {{k.ink}}">
+                <sc-if value="{{k.hasThumb}}" hint-placeholder-val="{{ true }}"><img src="{{k.thumb}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></sc-if>
+                <sc-if value="{{k.noThumb}}" hint-placeholder-val="{{ false }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></sc-if>
+              </span>
+              <span style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px; line-height: 1.3">{{k.t}}</span><span style="font-size: 12.5px; color: #5A6170">{{k.inst}} · {{k.date}}</span></span>
             </button>
           </sc-for>
         </div>
+        </sc-if>
+        </sc-if>
       </sc-if>
 
       <sc-if value="{{isCurso}}" hint-placeholder-val="{{ false }}">
@@ -943,7 +979,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: CERTS.map((k, i) => k.li ? 'k' + i : null).filter(Boolean), cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, matDraft: EMPTY_MAT, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', cursosTab: 'lista', tab: 'geral', done, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: CERTS.map((k, i) => k.li ? 'k' + i : null).filter(Boolean), cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, matDraft: EMPTY_MAT, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -987,7 +1023,9 @@ class Component extends DCLogic {
         rank: pct * 10 + (enrolled ? 5 : 0),
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT }) };
     };
-    const active = all.map(deco).sort((a, b) => b.rank - a.rank);
+    const decoAll = all.map(deco).sort((a, b) => b.rank - a.rank);
+    // C42: curso a 100% sai da lista e vai para a aba Concluídos, com resumo, materiais e certificado guardados.
+    const active = decoAll.filter((c) => c.pct < 100), doneCourses = decoAll.filter((c) => c.pct === 100);
     const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: !k.cvFora && !k.novo }))).map((k) => { const th = theme(k.theme);
       return { ...k, img: k.img || '', pdf: k.pdf || '', file: k.file || '', hasImg: !!k.img, isPdf: !k.img && !!k.pdf, noImg: !k.img, noFile: !k.img && !k.pdf, key: monthKey(k.date),
         placeholder: k.pdf ? 'PDF guardado · clique para abrir' : 'Arquivo ainda na plataforma',
@@ -1020,14 +1058,14 @@ class Component extends DCLogic {
 
     const cvPend = certs.filter((k) => !k.inCv && !k.cvFora && !s.cvQueue.includes(k.id)), cvPendN = cvPend.length, cvQN = s.cvQueue.length;
     const navOn = s.screen === 'curso' ? 'cursos' : s.screen;
-    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)], ['curriculo', 'Currículo', '#8A93A3', cvPendN ? cvPendN + ' novo' + (cvPendN === 1 ? '' : 's') : '✓']].map(([id, label, dot, badge]) => ({
+    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(active.length)], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)], ['curriculo', 'Currículo', '#8A93A3', cvPendN ? cvPendN + ' novo' + (cvPendN === 1 ? '' : 's') : '✓']].map(([id, label, dot, badge]) => ({
       label, dot, badge, current: navOn === id ? 'page' : 'false', go: () => set({ screen: id }),
       style: 'min-height: 44px; display: flex; align-items: center; gap: 10px; text-align: left; padding: 0 12px; border: 0; border-radius: 10px; font-size: 14.5px; font-weight: ' + (navOn === id ? '800; background: #E6F2FF; color: #0062B8' : '600; background: transparent; color: #14181F')
     }));
     const inTheme = (x) => s.theme === 'todos' || x.theme === s.theme;
     const filtered = active.filter(inTheme);
     const themeCards = [{ id: 'todos', name: 'Todos os temas', color: '#071A3D', tint: '#E6ECF5' }].concat(THEMES).map((t) => {
-      const nc = all.filter((x) => t.id === 'todos' || x.theme === t.id).length, nk = certs.filter((x) => t.id === 'todos' || x.theme === t.id).length, on = s.theme === t.id;
+      const nc = active.filter((x) => t.id === 'todos' || x.theme === t.id).length, nk = certs.filter((x) => t.id === 'todos' || x.theme === t.id).length + doneCourses.filter((c) => (t.id === 'todos' || c.theme === t.id) && !CERTS.some((k) => k.cid === c.id)).length, on = s.theme === t.id;
       return { ...t, on, count: nc + nk, sub: nc + ' na lista · ' + nk + ' concluídos', pick: () => set({ theme: t.id }),
         style: 'text-align: left; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #14181F; background: ' + (on ? t.tint : '#FFFFFF') + '; border: 2px solid ' + (on ? t.color : '#E3E8F0') };
     });
@@ -1111,10 +1149,11 @@ class Component extends DCLogic {
         approve: () => this.toast('Sugestão aprovada', 'Entrou na sua lista. Falta só a matrícula.', { approved: s.approved.concat(g.id) }),
         dismiss: () => set({ dismissed: s.dismissed.concat(g.id) }) };
     });
-    const enrolledN = all.filter((c) => c.enrolled).length;
+    const enrolledN = active.filter((c) => c.enrolled).length;
     const summary = [
-      { label: enrolledN + (enrolledN === 1 ? ' curso matriculado' : ' cursos matriculados'), bg: '#E6F2FF', ink: '#0062B8' },
-      { label: (all.length - enrolledN) + ' para se matricular', bg: '#F0F3F8', ink: '#3A4150' },
+      { label: enrolledN ? enrolledN + (enrolledN === 1 ? ' curso em andamento' : ' cursos em andamento') : 'Nenhum curso em andamento', bg: '#E6F2FF', ink: '#0062B8' },
+      { label: (active.length - enrolledN) + ' para se matricular', bg: '#F0F3F8', ink: '#3A4150' },
+      { label: doneCourses.length + (doneCourses.length === 1 ? ' concluído na LIA' : ' concluídos na LIA'), bg: '#DDF7EF', ink: '#006B54' },
       { label: certs.length + ' certificados', bg: '#FFE3EE', ink: '#B8124E' }
     ];
     const ring = [[50, 2], [97, 38], [80, 92], [20, 92], [3, 38]];
@@ -1131,8 +1170,11 @@ class Component extends DCLogic {
       luz, week, tiers, summary, syncDate: SYNC,
       todayLabel: today.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase(),
       orbitChips, sugs, resume, hasResume: !!resumeC, hasSugs: sugs.length > 0,
-      activeCount: all.length, certCount: certs.length,
-      active, continueList: active.slice(0, 3), continueTitle: active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter(inTheme),
+      activeCount: active.length, certCount: certs.length,
+      active, continueList: active.slice(0, 3), continueTitle: active.length && active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter((k) => inTheme(k) && !doneCourses.some((c) => c.id === k.cid)).map((k) => ({ ...k, thumb: k.img || '', hasThumb: !!k.img, noThumb: !k.img })),
+      doneFiltered: doneCourses.filter(inTheme).map((c) => ({ ...c, keep: [c.modCount ? c.modCount + ' módulos com resumo' : '', (s.mats[c.id] || []).length ? (s.mats[c.id] || []).length + ' materiais' : '', CERTS.some((k) => k.cid === c.id) ? 'certificado' : ''].filter(Boolean).join(' · ') })),
+      hasDoneCourses: doneCourses.some(inTheme), hasOtherCerts: certs.some((k) => inTheme(k) && !doneCourses.some((c) => c.id === k.cid)), tabLista: s.cursosTab !== 'concluidos', tabConcluidos: s.cursosTab === 'concluidos',
+      cursosTabs: [['lista', 'Na sua lista', active.filter(inTheme).length], ['concluidos', 'Concluídos', doneCourses.filter(inTheme).length + certs.filter((k) => inTheme(k) && !doneCourses.some((c) => c.id === k.cid)).length]].map(([id, label, n]) => ({ label: label + ' · ' + n, on: (s.cursosTab || 'lista') === id, pick: () => set({ cursosTab: id }), style: pill((s.cursosTab || 'lista') === id, '#0192FF') })),
       sel, tabs, tabGeral: s.tab === 'geral', tabMat: s.tab === 'materiais', tabNotas: s.tab === 'notas', tabCert: s.tab === 'cert', selCert,
       certFilters, galleryCerts, noCerts: galleryCerts.length === 0, newCert: () => startCert({ cid: null }),
       certLine: certs.length + ' certificados' + (cvPendN ? ', ' + cvPendN + (cvPendN === 1 ? ' novo fora do currículo.' : ' novos fora do currículo.') : cvQN ? ', com ' + cvQN + ' na fila do currículo.' : foraN ? ', ' + (certs.length - foraN) + ' no currículo e ' + foraN + ' fora por escolha sua.' : ', todos já no seu currículo.'),

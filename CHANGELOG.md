@@ -4,6 +4,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.7-prototipo] - 2026-12-30
+
+Aba Concluídos.
+
+#### Adicionado
+- A tela Cursos ganhou duas abas: Na sua lista e Concluídos. O curso a 100% vai para Concluídos com resumo, mapas, materiais e certificado (C42).
+- Os outros certificados mostram a imagem do próprio certificado como capa (C42).
+
+#### Corrigido
+- O Painel dizia "1 curso matriculado" para um curso já concluído, e o mantinha em "Continue de onde parou". Agora aparece "1 concluído na LIA", e os números do Painel e do menu contam só os cursos em aberto (C42).
+
 ### [cursos-v0.6.6-prototipo] - 2026-12-30
 
 Sugestões de outras instituições, sempre gratuitas e com certificado.
