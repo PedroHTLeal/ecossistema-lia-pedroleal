@@ -1,6 +1,6 @@
 # LIA (site)
 
-Next.js 16 com Supabase (G3, G11). Só o Pedro entra: por link no e-mail do dono ou, quando `LIA_GOOGLE_ATIVO=1`, pela conta Google (G14).
+Next.js 16 com Supabase (G3, G11). Só o Pedro entra: com e-mail e senha (o usuário é criado no Supabase, em Authentication → Users) ou, quando `LIA_GOOGLE_ATIVO=1`, pela conta Google (G14).
 
 - `/entrar`: login da LIA.
 - `/`: Início, onde se escolhe Cursos ou HQs (G12).
