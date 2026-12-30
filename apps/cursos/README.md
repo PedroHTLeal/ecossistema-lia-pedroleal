@@ -21,7 +21,7 @@ As decisões que guiam o app estão em [docs/decisoes.md](../../docs/decisoes.md
 
 ## App real
 
-O código fica em [`web/`](web/). Veja como rodar em [web/README.md](web/README.md).
+O código fica no site da LIA, em [`apps/lia/web`](../lia/web/), nas páginas `/cursos` (G12). Veja como rodar em [apps/lia/web/README.md](../lia/web/README.md).
 
 ## Protótipo
 

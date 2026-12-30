@@ -40,7 +40,7 @@ export default async function Painel() {
             </a>
           ) : null}
         </div>
-        <Link href="/foco" className="noite" style={{ textDecoration: 'none' }} aria-label="Abrir o Foco da LIA">
+        <Link href="/cursos/foco" className="noite" style={{ textDecoration: 'none' }} aria-label="Abrir o Foco da LIA">
           <img src={lupa(ti)} alt="" width={150} height={150} />
           <span className="redondo" style={{ fontSize: 22, fontWeight: 700 }}>
             {seguidos} {seguidos === 1 ? 'DIA' : 'DIAS'}
@@ -51,7 +51,7 @@ export default async function Painel() {
       <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h2>{lista[0]?.pct ? 'Continue de onde parou' : 'Comece por aqui'}</h2>
-          <Link href="/cursos" style={{ color: '#0070D1', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
+          <Link href="/cursos/lista" style={{ color: '#0070D1', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
             Ver os {d.abertos.length} cursos →
           </Link>
         </div>

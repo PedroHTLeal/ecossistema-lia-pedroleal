@@ -1,7 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import { redirect } from 'next/navigation';
-import { supabaseServidor } from '@/lib/supabase/server';
+import { exigirDono } from '@/lib/acesso';
 import { capaNeutra, estagioDe, mesAno, plataforma, tema } from '@/lib/lia';
 
 type CursoLinha = {
@@ -19,15 +18,9 @@ const diaAnterior = (iso: string) => {
   return d.toISOString().slice(0, 10);
 };
 
-// Lê tudo uma vez por requisição. Sem sessão de dono, volta para /entrar.
+// Lê tudo uma vez por requisição. O acesso do dono é conferido em exigirDono().
 export const carregar = cache(async () => {
-  const sb = await supabaseServidor();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
-  if (!user) redirect('/entrar');
-  const { data: ehDono } = await sb.rpc('lia_eh_dono');
-  if (!ehDono) redirect('/entrar?erro=acesso');
+  const { sb } = await exigirDono();
   const [cursos, modulos, certs, dias, leitura] = await Promise.all([
     sb.from('cursos').select('*').neq('situacao', 'dispensada').order('ordem'),
     sb.from('modulos').select('curso_id, posicao, titulo, concluido').order('posicao'),

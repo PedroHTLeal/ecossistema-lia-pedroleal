@@ -3,8 +3,8 @@ import type { MetadataRoute } from 'next';
 // G4: app web instalável.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'LIA · Cursos',
-    short_name: 'LIA Cursos',
+    name: 'LIA',
+    short_name: 'LIA',
     lang: 'pt-BR',
     start_url: '/',
     display: 'standalone',

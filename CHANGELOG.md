@@ -2,6 +2,20 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões são separadas por app.
 
+## LIA (site)
+
+### [lia-v0.1.0] - não lançado
+
+Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
+
+#### Adicionado
+- Login novo no formato do Oráculo: conteúdo à esquerda e vitrine azul-marinho com a lupa da LIA em órbita à direita. Ele não fala de cursos.
+- Início da LIA, onde se escolhe entre Cursos e HQs.
+- Espaço das HQs em `/hqs`, ainda vazio (G13).
+
+#### Alterado
+- O código saiu de `apps/cursos/web` e foi para `apps/lia/web`. As páginas de Cursos agora ficam em `/cursos` (Painel), `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
+
 ## Cursos
 
 ### [cursos-v1.0.0] - não lançado
@@ -9,7 +23,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados. Já foi publicada na Vercel, mas só será lançada (com a tag) quando o login com Google funcionar no ar.
 
 #### Adicionado
-- App em Next.js em `apps/cursos/web`, com dados no Supabase (G3, G11).
+- App em Next.js com dados no Supabase (G3, G11). Hoje o código fica em `apps/lia/web`, nas rotas `/cursos` (G12).
 - Login com Google, só para o Pedro: o e-mail é conferido no servidor e o banco só libera os dados para o dono, pelo RLS (G11).
 - Telas Painel, Cursos (abas Na sua lista e Concluídos, com filtro por tema), detalhe do curso e Foco da LIA (C17, C40, C42).
 - Sugestões gratuitas e com certificado, com Aprovar e Agora não (C20, C41).
