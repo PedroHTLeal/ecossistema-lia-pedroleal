@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       Adicionar curso
     </button>
-    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.6. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
+    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.6. O progresso é lido nas plataformas pelo Claude (última leitura em {{syncDate}}). Nada aqui é marcado à mão.</p>
   </aside>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 4vw, 48px) 64px">
@@ -250,37 +250,18 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
               </div>
               <p style="margin: 0; font-size: 13px; color: #5A6170; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{sel.sourceDot}}; flex-shrink: 0"></span>{{sel.source}}</p>
               <sc-if value="{{sel.hasMods}}" hint-placeholder-val="{{ true }}">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-                  <span style="font-size: 13px; font-weight: 700; color: #3A4150; margin-right: 4px">Medir por</span>
-                  <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
-                    <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
-                  </sc-for>
-                </div>
-                <sc-if value="{{modeMods}}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; flex-direction: column; gap: 8px">
                     <sc-for list="{{mods}}" as="m" hint-placeholder-count="5">
-                      <label style="{{m.style}}">
-                        <input type="checkbox" checked="{{m.done}}" onChange="{{m.toggle}}" style="width: 20px; height: 20px; accent-color: {{sel.color}}; flex-shrink: 0">
+                      <div style="{{m.style}}">
+                        <span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #FFFFFF; background: {{m.dot}}; border: 2px solid {{m.ring}}">{{m.icon}}</span>
                         <span style="flex: 1; display: flex; flex-direction: column">
                           <span style="font-size: 11.5px; font-weight: 700; color: #5A6170; letter-spacing: .06em">MÓDULO {{m.num}}</span>
                           <span style="font-size: 14.5px; font-weight: 600">{{m.name}}</span>
                         </span>
                         <span style="font-size: 12px; font-weight: 800; color: {{sel.ink}}">{{m.mark}}</span>
-                      </label>
+                      </div>
                     </sc-for>
                   </div>
-                </sc-if>
-                <sc-if value="{{modePct}}" hint-placeholder-val="{{ false }}">
-                  <label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 600">Quanto do curso você já fez? <b style="font-family: Fredoka, sans-serif; font-size: 26px">{{selPct}}%</b>
-                    <input type="range" min="0" max="100" step="5" value="{{selPct}}" onChange="{{setPct}}" style="accent-color: {{sel.color}}; width: 100%">
-                  </label>
-                </sc-if>
-                <sc-if value="{{modeHrs}}" hint-placeholder-val="{{ false }}">
-                  <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 600">Horas estudadas
-                    <input type="number" min="0" max="{{sel.h}}" value="{{selHrs}}" onChange="{{setHrs}}" style="width: 90px; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid #C9D2DF; border-radius: 10px; font: inherit">
-                    <span style="color: #5A6170">de {{sel.h}} h</span>
-                  </label>
-                </sc-if>
               </sc-if>
               <sc-if value="{{sel.noMods}}" hint-placeholder-val="{{ false }}">
                 <p style="margin: 0; padding: 16px; border-radius: 12px; background: #F6F8FB; color: #3A4150; font-size: 14px">Os módulos aparecem quando você se matricular: o Claude lê a página do curso e preenche a lista.</p>
@@ -837,16 +818,13 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, matDraft: EMPTY_MAT, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, matDraft: EMPTY_MAT, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
   componentDidUpdate(_, prev) { if (prev.screen !== this.state.screen || prev.cid !== this.state.cid) { const el = document.scrollingElement || document.documentElement; if (el) el.scrollTop = 0; } }
   list(s) { return COURSES.concat(SUGS.filter((g) => s.approved.includes(g.id)).map((g) => ({ ...g, mods: [], fromSug: true }))); }
   pctOf(c, s) {
-    const m = s.mode[c.id] || 'modulos';
-    if (m === 'pct') return s.pct[c.id] || 0;
-    if (m === 'horas') return Math.min(100, Math.round(((s.hrs[c.id] || 0) / c.h) * 100));
     if (!c.mods.length) return 0;
     return Math.round(((s.done[c.id] || []).filter(Boolean).length / c.mods.length) * 100);
   }
@@ -879,7 +857,7 @@ class Component extends DCLogic {
         ringSub: n ? nDone + ' de ' + n + ' módulos' : 'sem módulos ainda',
         statusShort, statusColor: pct > 0 || enrolled ? '#0070D1' : '#5A6170',
         status: pct === 100 ? 'Concluído! O Claude baixa o certificado' : statusShort,
-        source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos' + (c.platform ? ' (' + c.platform + ').' : '.') + (nDone !== (c.done || 0) ? ' O que você marcou aqui vale até a próxima leitura.' : '') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
+        source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos' + (c.platform ? ' (' + c.platform + ').' : '.') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
         sourceDot: enrolled ? '#00A884' : '#C2CBD8',
         rank: pct * 10 + (enrolled ? 5 : 0),
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT }) };
@@ -929,22 +907,17 @@ class Component extends DCLogic {
         style: 'text-align: left; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #14181F; background: ' + (on ? t.tint : '#FFFFFF') + '; border: 2px solid ' + (on ? t.color : '#E3E8F0') };
     });
     const sel = deco(all.find((c) => c.id === s.cid) || all[0]);
-    const mode = s.mode[sel.id] || 'modulos', doneArr = s.done[sel.id] || [];
+    const doneArr = s.done[sel.id] || [];
     const matsArr = s.mats[sel.id] || [];
     const tabs = [['geral', 'Visão geral'], ['materiais', 'Materiais' + (matsArr.length ? ' · ' + matsArr.length : '')], ['notas', 'Resumo' + (sel.mods.some((_, i) => doneArr[i]) ? ' · ' + sel.mods.filter((_, i) => doneArr[i]).length : '')], ['cert', 'Certificado']].map(([id, label]) => ({
       label, on: s.tab === id, pick: () => set({ tab: id }), style: pill(s.tab === id, '#071A3D')
     }));
-    const modes = [['modulos', 'Módulos'], ['pct', 'Porcentagem'], ['horas', 'Horas']].map(([id, label]) => ({
-      label, on: mode === id, pick: () => set({ mode: { ...s.mode, [sel.id]: id } }), style: pill(mode === id, sel.color)
-    }));
+    // Progresso só automático (C35): lido nas plataformas pelo Claude, sem marcação manual.
     const mods = sel.mods.map((name, i) => {
-      const done = !!doneArr[i];
-      return { name, num: i + 1, done, mark: done ? '✓ Concluído' : '',
-        style: 'display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 14px; border-radius: 12px; cursor: pointer; transition: background .2s; background: ' + (done ? sel.tint : '#F6F8FB'),
-        toggle: () => { const a = sel.mods.map((_, j) => !!doneArr[j]); a[i] = !a[i];
-          const patch = { done: { ...s.done, [sel.id]: a } }, n = a.filter(Boolean).length;
-          if (a[i]) this.studied(patch, n === a.length ? 'Curso concluído!' : 'Módulo concluído', n === a.length ? 'O Claude baixa o certificado assim que sair.' : n + ' de ' + a.length + ' módulos');
-          else this.setState(patch); } };
+      const done = !!doneArr[i], cur = !done && sel.current === i;
+      return { name, num: i + 1, done, mark: done ? '✓ Concluído' : cur ? 'Em andamento' : '', icon: done ? '✓' : '',
+        dot: done ? sel.color : cur ? '#FFFFFF' : '#FFFFFF', ring: done ? sel.color : cur ? sel.color : '#C9D2DF',
+        style: 'display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 14px; border-radius: 12px; background: ' + (done ? sel.tint : '#F6F8FB') };
     });
     const putMats = (arr, extra) => ({ mats: { ...s.mats, [sel.id]: arr }, ...(extra || {}) });
     const md = s.matDraft;
@@ -979,7 +952,7 @@ class Component extends DCLogic {
       const k = { id: 'n' + s.seq, t: cf.t.trim(), inst: cf.inst.trim(), date: monthLabel(cf.month), h: Number(cf.h) || 0, theme: cf.theme, img: cf.img, pdf: cf.pdf, file: cf.file, cid: cf.cid || null };
       const patch = { newCerts: [k].concat(s.newCerts), cf: null, seq: s.seq + 1 };
       const c = cf.cid && all.find((x) => x.id === cf.cid);
-      if (c) { patch.done = { ...s.done, [c.id]: c.mods.map(() => true) }; patch.mode = { ...s.mode, [c.id]: 'modulos' }; patch.screen = 'curso'; patch.cid = c.id; patch.tab = 'cert'; }
+      if (c) { patch.done = { ...s.done, [c.id]: c.mods.map(() => true) }; patch.screen = 'curso'; patch.cid = c.id; patch.tab = 'cert'; }
       this.toast('Certificado guardado', c ? 'O curso foi a 100%.' : k.t, patch); };
     const certFilters = [{ id: 'todos', name: 'Todos', color: '#071A3D' }].concat(THEMES).map((t) => { const n = certs.filter((k) => t.id === 'todos' || k.theme === t.id).length;
       return { label: t.name + ' · ' + n, on: s.certTheme === t.id, pick: () => set({ certTheme: t.id }), style: pill(s.certTheme === t.id, t.color), n }; }).filter((f) => f.n > 0 || f.on);
@@ -1036,10 +1009,7 @@ class Component extends DCLogic {
       setMatFile: (e) => { const f = e.target.files && e.target.files[0]; if (f) set({ matDraft: { ...md, file: f.name, t: md.t || f.name.replace(/\.[^.]+$/, '') } }); },
       setMatT: (e) => set({ matDraft: { ...md, t: e.target.value } }), setMatUrl: (e) => set({ matDraft: { ...md, url: e.target.value } }),
       rs,
-      modes, modeMods: mode === 'modulos', modePct: mode === 'pct', modeHrs: mode === 'horas', mods,
-      selPct: s.pct[sel.id] || 0, selHrs: s.hrs[sel.id] || 0,
-      setPct: (e) => this.studied({ pct: { ...s.pct, [sel.id]: Number(e.target.value) } }),
-      setHrs: (e) => this.studied({ hrs: { ...s.hrs, [sel.id]: Math.max(0, Math.min(sel.h, Number(e.target.value) || 0)) } }),
+      mods,
       facts: [
         { k: 'INSTITUIÇÃO', v: sel.inst }, { k: 'INSTRUTOR / CONTEUDISTA', v: sel.who }, { k: 'CARGA HORÁRIA', v: sel.h + ' horas' },
         { k: 'MÓDULOS', v: sel.hasMods ? sel.modCount + ' módulos' : 'Aparecem depois da matrícula' }, { k: 'MODALIDADE', v: META[sel.inst].modal }, { k: 'CERTIFICADO', v: META[sel.inst].cert },

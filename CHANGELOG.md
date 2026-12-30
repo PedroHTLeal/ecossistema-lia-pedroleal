@@ -4,6 +4,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.2-prototipo] - 2026-12-30
+
+Progresso só automático.
+
+#### Removido
+- A escolha "Medir por" (módulos, porcentagem ou horas), o controle de porcentagem, o campo de horas e as caixas de marcar módulo (C35).
+
+#### Alterado
+- A lista de módulos só mostra o que o Claude leu na plataforma: concluído, em andamento ou a fazer.
+- O aviso da barra lateral diz que nada é marcado à mão.
+
 ### [cursos-v0.6.1-prototipo] - 2026-12-30
 
 Resumo pronto, sem anotações.

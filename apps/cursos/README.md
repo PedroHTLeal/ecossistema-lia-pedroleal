@@ -6,7 +6,7 @@ O primeiro app da LIA serve para acompanhar cursos com certificado, do cadastro 
 
 | Versão | O que entra | Estado |
 |---|---|---|
-| v0.1 | Temas, cadastro de cursos, módulos, progresso (por módulos, porcentagem ou horas) e painel | Protótipo pronto |
+| v0.1 | Temas, cadastro de cursos, módulos, progresso lido automaticamente (C35) e painel | Protótipo pronto |
 | v0.2 | Materiais (arquivos e links), resumo por módulo | Protótipo pronto |
 | v0.3 | Certificados: upload do PDF, leitura automática dos dados, galeria | Protótipo pronto |
 | v0.4 | Estudar pela LIA: atalho para começar ou continuar o curso, materiais salvos pelo Claude | Protótipo pronto |
