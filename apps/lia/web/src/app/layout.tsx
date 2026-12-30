@@ -7,8 +7,8 @@ const texto = Plus_Jakarta_Sans({ variable: '--fonte-texto', subsets: ['latin'],
 const redonda = Fredoka({ variable: '--fonte-redonda', subsets: ['latin'], weight: ['600', '700'] });
 
 export const metadata: Metadata = {
-  title: 'LIA · Cursos',
-  description: 'Cursos com certificado, do cadastro ao currículo.',
+  title: 'LIA',
+  description: 'O ecossistema pessoal da LIA: Cursos e HQs.',
   robots: { index: false, follow: false },
 };
 
