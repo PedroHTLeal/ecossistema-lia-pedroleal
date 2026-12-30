@@ -4,6 +4,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.5-prototipo] - 2026-12-30
+
+Foco da LIA no lugar da Luz da LIA.
+
+#### Alterado
+- A sequência de estudo virou o Foco da LIA. Em vez da bola de luz, aparece a lupa da LIA com rosto, em cinco estágios: Dormindo, Desperta, Focada, Faísca e Em chamas (C40).
+- No menu lateral, o card do Foco abre a tela da sequência. O item "Luz da LIA", que repetia o card, saiu do menu (C40).
+
 ### [cursos-v0.6.4-prototipo] - 2026-12-30
 
 Certificado novo vai sozinho para o currículo e o LinkedIn.

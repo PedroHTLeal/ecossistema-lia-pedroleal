@@ -41,10 +41,10 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <span style="width: 1.5px; height: 30px; background: #14181F"></span>
       <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; line-height: 1.2">CURSOS</span>
     </div>
-    <button class="lift" onClick="{{goLuz}}" aria-label="Luz da LIA: {{luz.label}}" style="text-align: left; border: 0; background: #071A3D; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 14px">
-      <span class="glow {{luz.anim}}" style="width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; background: {{luz.orb}}; box-shadow: {{luz.shadowSm}}; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 700; color: {{luz.numColor}}">{{luz.days}}</span>
+    <button class="lift" onClick="{{goLuz}}" aria-current="{{luz.cardCurrent}}" aria-label="Foco da LIA: {{luz.tier}}, {{luz.label}}. Abrir a sequência" style="box-shadow: {{luz.cardRing}}; text-align: left; border: 0; background: #071A3D; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 14px">
+      <span style="position: relative; width: 52px; height: 52px; flex-shrink: 0"><img class="{{luz.anim}}" src="{{luz.icon}}" alt="" style="width: 52px; height: 52px; display: block"><span style="position: absolute; right: -4px; bottom: -2px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: #0192FF; color: #FFFFFF; font: 700 12px/22px Fredoka, sans-serif; text-align: center; border: 2px solid #071A3D">{{luz.days}}</span></span>
       <span style="display: flex; flex-direction: column">
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #9CC9FF">LUZ DA LIA</span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #9CC9FF">FOCO DA LIA</span>
         <span style="font-family: Fredoka, sans-serif; font-size: 19px; font-weight: 600">{{luz.tier}}</span>
         <span style="font-size: 12px; color: #C9DDF5">{{luz.label}}</span>
       </span>
@@ -91,10 +91,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <span class="unspin" style="position: absolute; left: {{o.x}}; top: {{o.y}}; transform-origin: center; margin: -14px 0 0 -50px; width: 100px; display: flex; justify-content: center"><span style="background: #FFFFFF; color: #14181F; font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 99px; box-shadow: 0 4px 10px rgba(0,0,0,.25); white-space: nowrap; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{o.color}}"></span>{{o.name}}</span></span>
               </sc-for>
             </div>
-            <div class="glow {{luz.anim}}" style="width: 132px; height: 132px; border-radius: 50%; background: {{luz.orb}}; box-shadow: {{luz.shadow}}; display: flex; flex-direction: column; align-items: center; justify-content: center; color: {{luz.numColor}}; position: relative">
-              <span style="font-family: Fredoka, sans-serif; font-size: 54px; font-weight: 700; line-height: 1">{{luz.days}}</span>
-              <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em">{{luz.unit}}</span>
-            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative"><img class="{{luz.anim}}" src="{{luz.icon}}" alt="A lupa da LIA: {{luz.tier}}" style="width: 150px; height: 150px; display: block"><span style="color: #FFFFFF; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 700; line-height: 1">{{luz.days}} <span style="font-size: 12px; letter-spacing: .14em">{{luz.unit}}</span></span></div>
           </div>
         </section>
 
@@ -442,14 +439,11 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <sc-if value="{{isLuz}}" hint-placeholder-val="{{ false }}">
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SUA SEQUÊNCIA</span>
-          <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Luz da LIA</h1>
-          <p style="margin: 0; color: #4A5160; max-width: 620px">Cada dia em que você avança em um curso, a luz acende um pouco mais. Se passar um dia sem estudar, ela apaga e a contagem recomeça.</p>
+          <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Foco da LIA</h1>
+          <p style="margin: 0; color: #4A5160; max-width: 620px">A LIA é uma lupa, e lupa concentra a luz num ponto: o foco. Cada dia em que você avança num curso, ela acorda mais e o foco fica mais forte, até virar faísca e chama. Se passar um dia sem estudar, ela volta a dormir e a contagem recomeça.</p>
         </div>
         <section class="rise" style="background: #071A3D; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center">
-          <div class="glow {{luz.anim}}" style="width: 150px; height: 150px; border-radius: 50%; flex-shrink: 0; background: {{luz.orb}}; box-shadow: {{luz.shadow}}; display: flex; flex-direction: column; align-items: center; justify-content: center; color: {{luz.numColor}}">
-            <span style="font-family: Fredoka, sans-serif; font-size: 60px; font-weight: 700; line-height: 1">{{luz.days}}</span>
-            <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em">{{luz.unit}}</span>
-          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0"><img class="{{luz.anim}}" src="{{luz.icon}}" alt="A lupa da LIA: {{luz.tier}}" style="width: 160px; height: 160px; display: block"><span style="font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 700; line-height: 1">{{luz.days}} <span style="font-size: 12px; letter-spacing: .14em">{{luz.unit}}</span></span></div>
           <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
             <span style="display: flex; flex-direction: column">
               <span style="font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600">{{luz.tier}}</span>
@@ -466,11 +460,11 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           </div>
         </section>
         <section style="display: flex; flex-direction: column; gap: 12px">
-          <h2 style="font-size: 19px; font-weight: 800">Como a luz cresce</h2>
+          <h2 style="font-size: 19px; font-weight: 800">Como o foco cresce</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px">
             <sc-for list="{{tiers}}" as="t" hint-placeholder-count="5">
               <div style="background: #FFFFFF; border: 2px solid {{t.border}}; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-                <span style="width: 34px; height: 34px; border-radius: 50%; background: {{t.orb}}; box-shadow: {{t.shadow}}"></span>
+                <span style="width: 64px; height: 64px; border-radius: 14px; background: #071A3D; display: flex; align-items: center; justify-content: center"><img src="{{t.icon}}" alt="" style="width: 50px; height: 50px"></span>
                 <span style="font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">{{t.name}}</span>
                 <span style="font-size: 12.5px; color: #5A6170">{{t.range}}</span>
               </div>
@@ -882,9 +876,19 @@ const CERTS = [
   { t: 'Oratória e Comunicação', img: '/_blob/c11e7ebd7fce87e81c41fe73441f737e', inst: 'MPE Select', date: 'abr. 2024', theme: 'lider', li: true },
   { t: 'Regulação da Preocupação e da Ansiedade', pdf: '/_blob/1563a5f24e2eebc0fc854d2b3114b057', file: 'Certificado - Regulação da Preocupação e da Ansiedade.pdf', inst: 'Fundação Bradesco', date: 'jul. 2024', h: 4, theme: 'lider', cvFora: true }
 ];
-// Luz da LIA: em 30/12/2026 o Pedro concluiu a Fase 1 na Orango (lido no player), então hoje já conta como dia de estudo.
+// Foco da LIA (antiga Luz da LIA): em 30/12/2026 o Pedro concluiu a Fase 1 na Orango (lido no player), então hoje já conta como dia de estudo.
 const STREAK_BEFORE = 0;
-const TIERS = [[0, 'Apagada', 'Nenhum dia seguido'], [1, 'Faísca', '1 a 2 dias seguidos'], [3, 'Acesa', '3 a 6 dias seguidos'], [7, 'Brilhante', '7 a 13 dias seguidos'], [14, 'Farol', '14 dias ou mais']];
+const TIERS = [[0, 'Dormindo', 'Nenhum dia seguido'], [1, 'Desperta', '1 a 2 dias seguidos'], [3, 'Focada', '3 a 6 dias seguidos'], [7, 'Faísca', '7 a 13 dias seguidos'], [14, 'Em chamas', '14 dias ou mais']];
+// Foco da LIA (C40): a lupa da LIA com rosto. Dormindo, ela fecha os olhos; com dias seguidos, a lente acende e o foco vira faísca e chama.
+const LUPA = (ti) => {
+  const lens = ['#24304A', '#CFE6FF', '#4DB2FF', '#FFD166', '#FF9A3D'][ti], ring = ti === 0 ? '#7A86A0' : '#FFFFFF', face = ti === 0 ? '#7A86A0' : ti >= 3 ? '#5A2A00' : '#0B2A5B';
+  const eyes = ti === 0 ? '<path d="M29 41h9M46 41h9" stroke="' + face + '" stroke-width="3.4" stroke-linecap="round"/><text x="66" y="22" font-family="Arial" font-weight="700" font-size="13" fill="#7A86A0">z</text><text x="75" y="13" font-family="Arial" font-weight="700" font-size="9" fill="#7A86A0">z</text>'
+    : '<path d="M29 43q4.5-7 9 0M46 43q4.5-7 9 0" fill="none" stroke="' + face + '" stroke-width="3.4" stroke-linecap="round"/>' + (ti >= 2 ? '<path d="M35 52q7 6 14 0" fill="none" stroke="' + face + '" stroke-width="3" stroke-linecap="round"/>' : '');
+  const halo = ti >= 2 ? '<circle cx="42" cy="42" r="37" fill="' + lens + '" opacity="' + [0, 0, .18, .26, .34][ti] + '"/>' : '';
+  const spark = ti === 3 ? '<path d="M84 16l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFD166"/>' : ti === 4 ? '<path d="M86 4c6 8 10 13 10 19a10 10 0 0 1-20 0c0-4 3-7 5-10 1 4 3 5 5 5-2-5-2-9 0-14z" fill="#FF7A1A"/><path d="M86 15c3 4 5 6 5 9a5 5 0 0 1-10 0c0-2 2-5 5-9z" fill="#FFD166"/>' : '';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + halo + '<line x1="62" y1="62" x2="86" y2="86" stroke="' + ring + '" stroke-width="11" stroke-linecap="round"/><circle cx="42" cy="42" r="25" fill="' + lens + '" stroke="' + ring + '" stroke-width="8"/>' + eyes + spark + '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+};
 const ORB = [
   { orb: 'radial-gradient(circle at 35% 30%, #DDE3EC, #8A93A3 70%)', shadow: 'none', sm: 'none', num: '#FFFFFF' },
   { orb: 'radial-gradient(circle at 35% 30%, #D6ECFF, #4DB2FF 65%)', shadow: '0 0 0 8px rgba(1,146,255,.12), 0 0 30px rgba(1,146,255,.45)', sm: '0 0 14px rgba(1,146,255,.5)', num: '#071A3D' },
@@ -942,7 +946,7 @@ class Component extends DCLogic {
     this.setState(patch);
   }
   studied(patch, title, sub) {
-    if (!this.state.studiedToday) { patch.studiedToday = true; this.toast('Luz da LIA acesa!', 'Você estudou hoje. Volte amanhã para ela crescer.', patch); }
+    if (!this.state.studiedToday) { patch.studiedToday = true; this.toast('A LIA acordou!', 'Você estudou hoje. Volte amanhã para o foco dela crescer.', patch); }
     else if (title) this.toast(title, sub, patch);
     else this.setState(patch);
   }
@@ -991,19 +995,19 @@ class Component extends DCLogic {
 
     const days = STREAK_BEFORE + (s.studiedToday ? 1 : 0), ti = tierOf(days), o = ORB[ti];
     const nextTier = TIERS[ti + 1];
-    const luz = { days, tier: TIERS[ti][1], orb: o.orb, shadow: o.shadow, shadowSm: o.sm, numColor: o.num, anim: days > 0 ? 'breathe' : '',
+    const luz = { days, tier: TIERS[ti][1], icon: LUPA(ti), cardRing: s.screen === 'luz' ? '0 0 0 3px #4DB2FF' : 'none', cardCurrent: s.screen === 'luz' ? 'page' : 'false', orb: o.orb, shadow: o.shadow, shadowSm: o.sm, numColor: o.num, anim: days > 0 ? 'breathe' : '',
       unit: days === 1 ? 'DIA' : 'DIAS',
-      label: days === 0 ? 'Estude hoje para acender' : days === 1 ? '1 dia seguido' : days + ' dias seguidos',
-      headline: days === 0 ? 'Bora acender a luz hoje, Pedro?' : 'Luz acesa, Pedro!',
-      text: days === 0 ? 'Avance no curso hoje e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
-      next: nextTier ? 'Faltam ' + (nextTier[0] - days) + (nextTier[0] - days === 1 ? ' dia' : ' dias') + ' para virar ' + nextTier[1] + '.' : 'Brilho máximo. Agora é manter.' };
+      label: days === 0 ? 'Estude hoje para acordá-la' : days === 1 ? '1 dia seguido' : days + ' dias seguidos',
+      headline: days === 0 ? 'Bora acordar a LIA hoje, Pedro?' : 'Foco ligado, Pedro!',
+      text: days === 0 ? 'Avance no curso hoje e a LIA acorda. A cada dia seguido de estudo, o foco dela fica mais forte.' : 'Você estudou hoje. Volte amanhã para o foco crescer' + (nextTier ? ': com ' + nextTier[0] + ' dias seguidos a LIA fica ' + nextTier[1] + '.' : '.'),
+      next: nextTier ? 'Faltam ' + (nextTier[0] - days) + (nextTier[0] - days === 1 ? ' dia' : ' dias') + ' para virar ' + nextTier[1] + '.' : 'Foco máximo. Agora é manter.' };
     const today = new Date(), wd = (today.getDay() + 6) % 7;
     const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && s.studiedToday ? '#0192FF' : 'rgba(255,255,255,.06)', border: i === wd ? '#4DB2FF' : 'rgba(255,255,255,.18)', shadow: i === wd && s.studiedToday ? '0 0 14px rgba(1,146,255,.8)' : 'none' }));
-    const tiers = TIERS.map(([min, name, range], i) => ({ name, range, orb: ORB[i].orb, shadow: ORB[i].sm, border: i === ti ? '#0192FF' : '#E3E8F0' }));
+    const tiers = TIERS.map(([min, name, range], i) => ({ name, range, icon: LUPA(i), orb: ORB[i].orb, shadow: ORB[i].sm, border: i === ti ? '#0192FF' : '#E3E8F0' }));
 
     const cvPend = certs.filter((k) => !k.inCv && !k.cvFora && !s.cvQueue.includes(k.id)), cvPendN = cvPend.length, cvQN = s.cvQueue.length;
     const navOn = s.screen === 'curso' ? 'cursos' : s.screen;
-    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['luz', 'Luz da LIA', '#4DB2FF', days + (days === 1 ? ' dia' : ' dias')], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)], ['curriculo', 'Currículo', '#8A93A3', cvPendN ? cvPendN + ' novo' + (cvPendN === 1 ? '' : 's') : '✓']].map(([id, label, dot, badge]) => ({
+    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)], ['curriculo', 'Currículo', '#8A93A3', cvPendN ? cvPendN + ' novo' + (cvPendN === 1 ? '' : 's') : '✓']].map(([id, label, dot, badge]) => ({
       label, dot, badge, current: navOn === id ? 'page' : 'false', go: () => set({ screen: id }),
       style: 'min-height: 44px; display: flex; align-items: center; gap: 10px; text-align: left; padding: 0 12px; border: 0; border-radius: 10px; font-size: 14.5px; font-weight: ' + (navOn === id ? '800; background: #E6F2FF; color: #0062B8' : '600; background: transparent; color: #14181F')
     }));
