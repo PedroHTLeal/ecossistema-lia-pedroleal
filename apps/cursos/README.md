@@ -21,4 +21,4 @@ O arquivo `Main.dc.html` só funciona dentro desse editor. Ele fica aqui como re
 
 O redesenho já aplicou o nome e o logo da LIA, o visual (C10), as etiquetas (C1), a gamificação (C11), as capas oficiais e as informações essenciais de cada curso (C15), as telas minimalistas (C13) e os certificados que abrem ao clicar (C14).
 
-Pendentes com o Pedro: a fonte dele (a Fredoka é provisória, C10), os 4 certificados que ainda não têm arquivo (C14), se a gamificação fica (C11) e como o progresso será alimentado.
+Pendentes com o Pedro: a fonte dele (a Fredoka é provisória, C10), os 4 certificados que ainda não têm arquivo (C14), se a gamificação fica (C11) o login dele na Orango e na EV.G para a primeira leitura de progresso e a frequência dessa leitura (C16).
