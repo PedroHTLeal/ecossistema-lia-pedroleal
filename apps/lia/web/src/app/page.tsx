@@ -21,7 +21,7 @@ export default async function Inicio() {
     `${d.certificados.length} certificados`,
   ].join(' · ');
   // Três capas de cada espaço, para o cartão mostrar o que há dentro.
-  const capasCursos = d.abertos.slice(0, 3).map((c) => c.capa);
+  const capasCursos = [...d.abertos, ...d.concluidos].slice(0, 3).map((c) => c.capa);
   const capasHqs = hqs.flatMap((h) => (h.capa ? [h.capa] : [])).slice(0, 3);
   const espacos = [
     { href: '/cursos', classe: 'espaco-cursos', nome: 'Cursos', texto: 'Certificados, progresso e o Foco da LIA.', info: resumoCursos, capas: capasCursos },
