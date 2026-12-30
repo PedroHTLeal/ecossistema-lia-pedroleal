@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       Adicionar curso
     </button>
-    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.3. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
+    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.4. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
   </aside>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 4vw, 48px) 64px">
@@ -75,6 +75,12 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <span style="font-size: 12.5px; font-weight: 700; color: {{m.ink}}; background: {{m.bg}}; padding: 5px 11px; border-radius: 99px">{{m.label}}</span>
               </sc-for>
             </div>
+            <sc-if value="{{hasResume}}" hint-placeholder-val="{{ true }}">
+              <a class="lift" href="{{resume.url}}" target="_blank" rel="noopener" style="align-self: flex-start; max-width: 100%; box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #0192FF; color: #FFFFFF; box-shadow: 0 10px 24px rgba(1,146,255,.32)">
+                <span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+                <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 800; font-size: 15px">{{resume.label}}</span><span style="font-size: 12.5px; color: #DCEEFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{resume.sub}}</span></span>
+              </a>
+            </sc-if>
           </div>
           <div aria-hidden="true" style="flex: 1 1 340px; min-height: 340px; background: #071A3D; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center">
             <div style="position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(255,255,255,.08)"></div>
@@ -216,6 +222,10 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             <span style="display: flex; flex-wrap: wrap; gap: 6px">
               <sc-for list="{{sel.tagList}}" as="g" hint-placeholder-count="3"><span style="font-size: 12px; font-weight: 700; color: {{sel.ink}}; background: #FFFFFF; padding: 3px 10px; border-radius: 99px">#{{g}}</span></sc-for>
             </span>
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px">
+              <a class="lift" href="{{sel.startUrl}}" target="_blank" rel="noopener" style="min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px; border-radius: 14px; background: #071A3D; color: #FFFFFF; font-weight: 800; font-size: 15px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>{{sel.startLabel}}</a>
+              <span style="font-size: 12.5px; color: #3A4150">{{sel.startHint}}</span>
+            </span>
           </div>
           <div style="width: 150px; height: 150px; border-radius: 50%; background: conic-gradient({{sel.color}} {{sel.deg}}deg, rgba(255,255,255,.7) 0); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
             <div style="width: 116px; height: 116px; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">
@@ -303,7 +313,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <div class="rise" style="border: 1px solid #E3E8F0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
                   <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
                     <span style="width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; background: {{m.color}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></span>
-                    <span style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 14.5px; line-height: 1.3">{{m.t}}</span><span style="font-size: 12.5px; color: #5A6170">{{m.typeLabel}} · {{m.host}}</span></span>
+                    <span style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 14.5px; line-height: 1.3">{{m.t}}</span><span style="font-size: 12.5px; color: #5A6170">{{m.typeLabel}} · {{m.host}}</span><sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 700; color: #0062B8; background: #E6F2FF; padding: 2px 8px; border-radius: 99px">Salvo pelo Claude · {{m.autoDate}}</span></sc-if></span>
                     <sc-if value="{{m.isFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #006B54; background: #DDF7EF; padding: 4px 10px; border-radius: 99px">No seu Drive</span></sc-if>
                     <sc-if value="{{m.hasUrl}}" hint-placeholder-val="{{ true }}"><a href="{{m.url}}" target="_blank" rel="noopener" style="min-height: 38px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #E6F2FF; color: #0062B8; font-weight: 700; font-size: 13px; text-decoration: none">Abrir ↗</a></sc-if>
                     <button onClick="{{m.remove}}" aria-label="Remover {{m.t}}" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #5A6170; font-size: 18px; line-height: 1">×</button>
@@ -442,7 +452,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SUA COLEÇÃO</span>
           <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Certificados</h1>
-          <p style="margin: 0; color: #4A5160">{{certLine}} Clique em um para abrir. O currículo chega na v0.4 e o LinkedIn na v0.5.</p>
+          <p style="margin: 0; color: #4A5160">{{certLine}} Clique em um para abrir. O currículo chega na v0.5 e o LinkedIn na v0.6.</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
           <sc-for list="{{certFilters}}" as="f" hint-placeholder-count="6"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button></sc-for>
@@ -630,8 +640,9 @@ const EXTRA = {
 };
 const META = { [OR]: { modal: 'Online, autoinstrucional', cert: 'Sim, certificado Senac (gratuito)' }, [EV]: { modal: 'Online, inscrição a qualquer momento', cert: 'Sim, certificado EV.G (gratuito)' } };
 // enrolled: lido na plataforma em SYNC. done: módulos concluídos lidos na plataforma.
+// start: link direto para estudar (lido na plataforma). Na Orango, o curso é um pacote único de aulas que reabre onde você parou.
 const COURSES = [
-  { id: 'prod', enrolled: true, done: 0, t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
+  { id: 'prod', enrolled: true, done: 0, start: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
   { id: 'agil', t: 'Gestão ágil de projetos para resultados rápidos', inst: OR, who: 'Igor Costa Gomes', theme: 'gestao', h: 6, tags: ['scrum', 'kanban', 'ágil'], url: 'https://orango.senac.br/inicio/cursos/gestao-agil-de-projetos-para-resultados-rapidos/', desc: 'Práticas ágeis para se adaptar a mudanças, colaborar melhor e entregar valor mais rápido.', mods: ['Métodos tradicionais x ágeis', 'Explorando conceitos da agilidade', 'Técnicas e práticas para times ágeis', 'Gestão de produtos', 'Gestão de processos', 'Gerenciando expectativas', 'Cultura ágil', 'Principais certificações', 'Conteúdo extra'] },
   { id: 'gproj', t: 'Gestão de projetos na prática: eficiência e resultados', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['planejamento', 'prazos'], url: 'https://orango.senac.br/inicio/cursos/gestao-de-projetos-na-pratica-eficiencia-e-resultados/', desc: 'Planejar, organizar, executar e acompanhar projetos, controlando prazos e resultados.', mods: ['Fundamentos da gestão de projetos', 'Planejamento e execução', 'Monitoramento e acompanhamento de progresso', 'Produtividade, gestão do tempo e soluções criativas', 'Encerramento e melhoria contínua'] },
   { id: 'ianeg', t: 'IA para negócios: estratégias de automatização inteligente', inst: OR, who: 'Kaptiva', theme: 'ia', h: 6, tags: ['IA generativa', 'prompts'], url: 'https://orango.senac.br/inicio/cursos/ia-para-negocios-estrategias-de-automatizacao-inteligente/', desc: 'IA generativa para automatizar tarefas, ganhar produtividade e escrever prompts eficazes.', mods: ['Introdução à IA generativa', 'Como a IA funciona', 'Criando prompts eficazes', 'Onde aplicar no dia a dia', 'Comparativo entre ferramentas de IA'] },
@@ -642,6 +653,10 @@ const COURSES = [
   { id: 'times', t: 'Desenvolvendo Times de Alta Performance', inst: EV, who: 'Receita Federal do Brasil', theme: 'lider', h: 30, tags: ['coaching', 'alta performance'], url: 'https://www.escolavirtual.gov.br/cursos/desenvolvendo-times-de-alta-performance', desc: 'Competências gerenciais, técnicas de coaching e ferramentas de times de alta performance.', mods: ['Competências gerenciais', 'Técnicas de coaching', 'Ferramentas de um time de alta performance'] },
   { id: 'lidger', t: 'Liderança e Gestão de Equipes', inst: EV, who: 'Receita Federal do Brasil', theme: 'lider', h: 30, tags: ['liderança', 'clima organizacional'], url: 'https://www.escolavirtual.gov.br/cursos/lideranca-e-gestao-de-equipes', desc: 'A essência da liderança, técnicas de trabalho em equipe e o clima organizacional.', mods: ['Essência da liderança', 'Técnicas e abordagens para trabalho em equipe', 'Clima organizacional como propulsor de equipes'] }
 ];
+// Materiais que o Claude salvou sozinho ao ler a plataforma (C25).
+const AUTO_MATS = {
+  prod: [{ id: 'a-prod-1', type: 'link', t: 'Aulas do curso (pacote da Orango: Começar, Conta para gente, Certificado)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC }]
+};
 const SUGS = [
   { id: 's-decisao', t: 'Tomada de decisão inteligente', inst: OR, who: 'Senac', theme: 'lider', h: 3, cover: '/_blob/dace567d7a5cf1afe505ed5c742e4f78', tags: ['decisão', 'comportamento'], url: 'https://orango.senac.br/inicio/cursos/tomada-de-decisao-inteligente/', desc: 'Tomar decisões mais eficazes diante de contextos complexos.', ex: { cat: 'Comportamento' }, why: 'Continua o que você fez em "Processo de Julgamento e Tomada de Decisões Responsáveis".' },
   { id: 's-mktia', t: 'Marketing com IA e automação', inst: OR, who: 'Senac', theme: 'ia', h: 4, cover: '/_blob/200f0d220f2e4ce987ebeb98da0f7108', tags: ['IA', 'automação'], url: 'https://orango.senac.br/inicio/cursos/marketing-com-ia-e-automacao/', desc: 'Usar IA e automação para otimizar campanhas de marketing digital, reduzir custos e ganhar eficiência.', ex: { cat: 'Marketing' }, why: 'Você já tem 4 certificados de IA. Este leva a IA para automação de campanhas, perto do que você faz no Bitrix24.' },
@@ -706,7 +721,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, newCerts: [], cf: null, certTheme: 'todos', mats: {}, notes: {}, sum: {}, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, markDraft: {}, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, newCerts: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: {}, sum: {}, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, markDraft: {}, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -738,7 +753,11 @@ class Component extends DCLogic {
       const ex = c.ex || EXTRA[c.id] || {};
       const enrolled = !!c.enrolled;
       const statusShort = pct === 100 ? 'Concluído' : pct > 0 ? 'Em andamento' : enrolled ? 'Matriculado · ainda não começou' : c.fromSug ? 'Aprovado · falta a matrícula' : 'Ainda sem matrícula';
-      return { ...c, ex, cover: c.cover || COVER[c.id], instShort: c.inst === OR ? 'SENAC' : 'EV.G', pct, deg: Math.round(pct * 3.6), modCount: n, hasMods: n > 0, noMods: n === 0,
+      const pf = c.inst === OR ? 'Orango' : 'EV.G';
+      const startUrl = enrolled ? c.start || c.url : c.url;
+      const startLabel = !enrolled ? 'Ir para a matrícula' : pct === 100 ? 'Rever o curso' : pct > 0 ? 'Continuar de onde parou' : 'Começar o curso';
+      const startHint = !enrolled ? 'Abre a página do curso na ' + pf + '. A matrícula é sua.' : 'Abre direto as aulas na ' + pf + (pct > 0 ? ', no ponto em que você parou.' : '.');
+      return { ...c, ex, startUrl, startLabel, startHint, cover: c.cover || COVER[c.id], instShort: c.inst === OR ? 'SENAC' : 'EV.G', pct, deg: Math.round(pct * 3.6), modCount: n, hasMods: n > 0, noMods: n === 0,
         modsLabel: n ? n + ' módulos' : 'módulos depois da matrícula',
         color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, themeUpper: th.name.toUpperCase(), tagList: c.tags,
         ringSub: n ? nDone + ' de ' + n + ' módulos' : 'sem módulos ainda',
@@ -753,7 +772,7 @@ class Component extends DCLogic {
     const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: true }))).map((k) => { const th = theme(k.theme);
       return { ...k, img: k.img || '', pdf: k.pdf || '', file: k.file || '', hasImg: !!k.img, isPdf: !k.img && !!k.pdf, noImg: !k.img, noFile: !k.img && !k.pdf, key: monthKey(k.date),
         placeholder: k.pdf ? 'PDF guardado · clique para abrir' : 'Arquivo ainda na plataforma',
-        cvLabel: k.inCv ? '✓ No currículo' : 'Novo · currículo na v0.4', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
+        cvLabel: k.inCv ? '✓ No currículo' : 'Novo · currículo na v0.5', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
         color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: k.id }) }; }).sort((a, b) => b.key - a.key);
     const vc = s.cert === null ? null : certs.find((k) => k.id === s.cert) || null;
 
@@ -851,6 +870,8 @@ class Component extends DCLogic {
       return { label: t.name + ' · ' + n, on: s.certTheme === t.id, pick: () => set({ certTheme: t.id }), style: pill(s.certTheme === t.id, t.color), n }; }).filter((f) => f.n > 0 || f.on);
     const galleryCerts = certs.filter((k) => s.certTheme === 'todos' || k.theme === s.certTheme);
     const totalH = certs.reduce((a, k) => a + (k.h || 0), 0), newN = s.newCerts.length;
+    const resumeC = active.find((c) => c.enrolled && c.pct < 100);
+    const resume = resumeC ? { url: resumeC.startUrl, label: resumeC.pct > 0 ? 'Voltar aos estudos' : 'Começar agora', sub: resumeC.t + (resumeC.pct > 0 ? ' · ' + resumeC.pct + '%' : '') } : { url: '', label: '', sub: '' };
     const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
       const th = theme(g.theme);
       return { ...g, instShort: g.inst === OR ? 'SENAC' : 'EV.G', color: th.color, ink: th.ink, tint: th.tint,
@@ -876,7 +897,7 @@ class Component extends DCLogic {
       isPainel: s.screen === 'painel', isCursos: s.screen === 'cursos', isCurso: s.screen === 'curso', isLuz: s.screen === 'luz', isCerts: s.screen === 'certificados', isNovo: s.screen === 'novo',
       luz, week, tiers, summary, syncDate: SYNC,
       todayLabel: today.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase(),
-      orbitChips, sugs, hasSugs: sugs.length > 0,
+      orbitChips, sugs, resume, hasResume: !!resumeC, hasSugs: sugs.length > 0,
       activeCount: all.length, certCount: certs.length,
       active, continueList: active.slice(0, 3), continueTitle: active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter(inTheme),
       sel, tabs, tabGeral: s.tab === 'geral', tabMat: s.tab === 'materiais', tabNotas: s.tab === 'notas', tabCert: s.tab === 'cert', selCert,

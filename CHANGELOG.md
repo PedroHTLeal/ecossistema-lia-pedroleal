@@ -4,6 +4,18 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.4.0-prototipo] - 2026-12-30
+
+Estudar pela LIA: começar ou voltar ao curso sem procurar por ele.
+
+#### Adicionado
+- Botão em cada curso que abre direto as aulas na plataforma: "Começar o curso", "Continuar de onde parou" ou "Rever o curso". Curso sem matrícula abre a página de matrícula (C23, C25).
+- Atalho "Voltar aos estudos" (ou "Começar agora") no Painel, para o curso em andamento.
+- Materiais salvos pelo Claude ao ler a plataforma, com o selo "Salvo pelo Claude". Por enquanto, só o link das aulas de "Produtividade no trabalho". Listar os vídeos de dentro do pacote depende do Pedro (C25).
+
+#### Alterado
+- O plano de versões ganhou a v0.4. O currículo passou para a v0.5 e o LinkedIn para a v0.6.
+
 ### [cursos-v0.3.0-prototipo] - 2026-12-30
 
 Certificados: envio com leitura automática, galeria e aba Certificado em cada curso.
