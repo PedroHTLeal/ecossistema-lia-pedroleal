@@ -24,7 +24,9 @@ export default async function Entrar({ searchParams }: PageProps<'/entrar'>) {
           </div>
           {erro ? (
             <p role="alert" className="entrada-alerta">
-              Esta conta não tem acesso à LIA. Entre com a conta do dono.
+              {erro === 'link'
+                ? 'O link é inválido, venceu ou foi aberto em outro navegador. Peça outro.'
+                : 'Esta conta não tem acesso à LIA. Entre com a conta do dono.'}
             </p>
           ) : null}
           <div className="entrada-cartao">

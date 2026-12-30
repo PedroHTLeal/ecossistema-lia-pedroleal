@@ -7,7 +7,7 @@ import { supabaseAdmin, supabaseServidor } from '@/lib/supabase/server';
 export type EstadoEntrada = { erro?: string };
 
 // G14: entrada por e-mail e senha. Só o e-mail de LIA_EMAIL_DONO entra; ele vira dono no primeiro acesso.
-// O usuário é criado pelo Pedro no Supabase (Authentication → Users); a senha nunca passa pelo repositório.
+// A senha é criada pelo próprio dono (ver pedirPrimeiroAcesso) e nunca passa pelo repositório.
 export async function entrarComSenha(_antes: EstadoEntrada, dados: FormData): Promise<EstadoEntrada> {
   const email = String(dados.get('email') ?? '').trim().toLowerCase();
   const senha = String(dados.get('senha') ?? '');

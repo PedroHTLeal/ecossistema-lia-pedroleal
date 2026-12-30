@@ -6,7 +6,8 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get('code');
   const supabase = await supabaseServidor();
-  if (code) await supabase.auth.exchangeCodeForSession(code);
+  const troca = code ? await supabase.auth.exchangeCodeForSession(code) : null;
+  if (!troca || troca.error) return NextResponse.redirect(`${origin}/entrar?erro=link`);
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -15,7 +16,8 @@ export async function GET(request: NextRequest) {
     await supabase.auth.signOut();
     return NextResponse.redirect(`${origin}/entrar?erro=acesso`);
   }
-  await supabaseAdmin().from('lia_donos').upsert({ user_id: user.id }, { onConflict: 'user_id', ignoreDuplicates: true });
+  const { error: falhaDono } = await supabaseAdmin().from('lia_donos').upsert({ user_id: user.id }, { onConflict: 'user_id', ignoreDuplicates: true });
+  if (falhaDono) return NextResponse.redirect(`${origin}/entrar?erro=link`);
   const definir = request.cookies.has('lia_definir_senha');
   const resposta = NextResponse.redirect(`${origin}${definir ? '/definir-senha' : '/'}`);
   if (definir) resposta.cookies.delete('lia_definir_senha');
