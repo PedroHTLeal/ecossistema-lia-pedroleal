@@ -4,6 +4,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.2.0-prototipo] - 2026-12-30
+
+Materiais, anotações e resumo dentro de cada curso.
+
+#### Adicionado
+- Aba Materiais: guardar links, PDFs, slides e vídeos do curso. PDFs, slides e vídeos próprios também podem ser enviados como arquivo, que vai para o Drive (simulado no protótipo). Nos vídeos, você marca os trechos pelo tempo, com uma descrição (C5).
+- Aba Anotações e resumo: anotações por módulo ou sobre o curso todo, com o trecho do vídeo opcional. Ao lado fica um resumo opcional com o botão "Gerar rascunho com IA" (C6). No protótipo, o rascunho só organiza as anotações por módulo.
+- Anotar e marcar trechos acendem a Luz da LIA (C22).
+
 ### [cursos-v0.1.3-prototipo] - 2026-12-30
 
 Sem gamificação, com a Luz da LIA, o progresso real e sugestões de cursos.

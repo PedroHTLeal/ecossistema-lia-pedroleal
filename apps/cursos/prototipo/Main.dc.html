@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       Adicionar curso
     </button>
-    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.1. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
+    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.2. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
   </aside>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 4vw, 48px) 64px">
@@ -289,6 +289,96 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           </div>
         </sc-if>
 
+        <sc-if value="{{tabMat}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <section style="flex: 2 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap">
+                <h2 style="font-size: 19px; font-weight: 800">Materiais</h2>
+                <span style="font-size: 13px; color: #5A6170">{{matCount}}</span>
+              </div>
+              <sc-if value="{{noMats}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 18px; border-radius: 12px; background: #F6F8FB; color: #3A4150; font-size: 14px">Nenhum material ainda. Guarde aqui os PDFs, slides, links e vídeos do curso. Nos vídeos, você marca os trechos importantes pelo tempo.</p>
+              </sc-if>
+              <sc-for list="{{matList}}" as="m" hint-placeholder-count="2">
+                <div class="rise" style="border: 1px solid #E3E8F0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+                  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+                    <span style="width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; background: {{m.color}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></span>
+                    <span style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 14.5px; line-height: 1.3">{{m.t}}</span><span style="font-size: 12.5px; color: #5A6170">{{m.typeLabel}} · {{m.host}}</span></span>
+                    <sc-if value="{{m.isFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #006B54; background: #DDF7EF; padding: 4px 10px; border-radius: 99px">No seu Drive</span></sc-if>
+                    <sc-if value="{{m.hasUrl}}" hint-placeholder-val="{{ true }}"><a href="{{m.url}}" target="_blank" rel="noopener" style="min-height: 38px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #E6F2FF; color: #0062B8; font-weight: 700; font-size: 13px; text-decoration: none">Abrir ↗</a></sc-if>
+                    <button onClick="{{m.remove}}" aria-label="Remover {{m.t}}" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #5A6170; font-size: 18px; line-height: 1">×</button>
+                  </div>
+                  <sc-if value="{{m.isVideo}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #F7F4FF">
+                      <span style="font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #5B2FD6">MARCAÇÕES DE TEMPO</span>
+                      <sc-for list="{{m.marks}}" as="k" hint-placeholder-count="2">
+                        <span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px"><b style="font-family: Fredoka, sans-serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #7C4DFF; padding: 2px 9px; border-radius: 99px">{{k.time}}</b><span style="flex: 1">{{k.txt}}</span><button onClick="{{k.remove}}" aria-label="Remover marcação {{k.time}}" style="width: 32px; height: 32px; border: 0; background: transparent; color: #5A6170; font-size: 16px">×</button></span>
+                      </sc-for>
+                      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                        <input type="text" inputmode="numeric" placeholder="12:30" aria-label="Tempo no vídeo" value="{{m.markT}}" onChange="{{m.setMarkT}}" style="width: 86px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF">
+                        <input type="text" placeholder="O que tem nesse trecho" aria-label="O que tem nesse trecho" value="{{m.markTxt}}" onChange="{{m.setMarkTxt}}" style="flex: 1 1 180px; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF">
+                        <button onClick="{{m.addMark}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #7C4DFF; color: #FFFFFF; font-weight: 700; font-size: 14px">Marcar</button>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </section>
+            <section style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+              <h2 style="font-size: 19px; font-weight: 800">Guardar material</h2>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{matTypes}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Título<input type="text" placeholder="{{matPh}}" value="{{matDraft.t}}" onChange="{{setMatT}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Link<input type="url" placeholder="https://…" value="{{matDraft.url}}" onChange="{{setMatUrl}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+              <sc-if value="{{matCanFile}}" hint-placeholder-val="{{ false }}">
+                <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Ou envie o arquivo (vai para o seu Drive)<input type="file" accept="{{matAccept}}" onChange="{{setMatFile}}" style="font: 400 13.5px 'Plus Jakarta Sans', sans-serif"></label>
+                <sc-if value="{{matHasFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #006B54">Arquivo escolhido: {{matDraft.file}}</span></sc-if>
+              </sc-if>
+              <button class="lift" onClick="{{addMat}}" style="min-height: 46px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14.5px">Salvar material</button>
+              <p style="margin: 0; font-size: 12.5px; color: #5A6170">Vídeos das plataformas ficam como link, com as suas marcações. Seus próprios arquivos e vídeos vão para o Google Drive. Neste protótipo, o arquivo enviado não sai do seu computador.</p>
+            </section>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{tabNotas}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+            <section style="flex: 2 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+              <h2 style="font-size: 19px; font-weight: 800">Anotações</h2>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{noteMods}}" as="n" hint-placeholder-count="4"><button onClick="{{n.pick}}" aria-pressed="{{n.on}}" title="{{n.name}}" style="{{n.style}}">{{n.label}}</button></sc-for>
+              </div>
+              <span style="font-size: 13px; font-weight: 600; color: #3A4150">{{noteModName}}</span>
+              <textarea rows="4" placeholder="O que você aprendeu, uma dúvida, uma ideia para aplicar…" aria-label="Anotação" value="{{noteDraft.txt}}" onChange="{{setNoteTxt}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14.5px/1.5 'Plus Jakarta Sans', sans-serif; resize: vertical"></textarea>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #3A4150">Trecho do vídeo<input type="text" inputmode="numeric" placeholder="opcional" value="{{noteDraft.time}}" onChange="{{setNoteTime}}" style="width: 96px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+                <button class="lift" onClick="{{addNote}}" style="margin-left: auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px">Salvar anotação</button>
+              </div>
+              <sc-if value="{{noNotes}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 16px; border-radius: 12px; background: #F6F8FB; color: #5A6170; font-size: 14px">Nenhuma anotação ainda. Escolha o módulo e escreva a primeira.</p>
+              </sc-if>
+              <sc-for list="{{noteList}}" as="n" hint-placeholder-count="2">
+                <div class="rise" style="border-left: 4px solid {{sel.color}}; background: #F6F8FB; border-radius: 0 12px 12px 0; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start">
+                  <span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+                    <span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: #5A6170">{{n.modLabel}}<sc-if value="{{n.hasTime}}" hint-placeholder-val="{{ false }}"><b style="font-family: Fredoka, sans-serif; font-weight: 600; color: #FFFFFF; background: #7C4DFF; padding: 1px 8px; border-radius: 99px">{{n.time}}</b></sc-if><span style="font-weight: 600">· {{n.when}}</span></span>
+                    <span style="font-size: 14.5px; white-space: pre-wrap">{{n.txt}}</span>
+                  </span>
+                  <button onClick="{{n.remove}}" aria-label="Remover anotação" style="width: 34px; height: 34px; border: 0; background: transparent; color: #5A6170; font-size: 17px">×</button>
+                </div>
+              </sc-for>
+            </section>
+            <section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+                <h2 style="font-size: 19px; font-weight: 800">Resumo</h2>
+                <span style="font-size: 12px; font-weight: 700; color: #5A6170">opcional</span>
+              </div>
+              <textarea rows="10" placeholder="Seu resumo do curso, com as suas palavras." aria-label="Resumo do curso" value="{{sumText}}" onChange="{{setSum}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14px/1.55 'Plus Jakarta Sans', sans-serif; resize: vertical"></textarea>
+              <button class="lift" onClick="{{genSum}}" style="min-height: 46px; border: 0; border-radius: 12px; background: #071A3D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #BFE3FF, #0192FF 65%); box-shadow: 0 0 8px rgba(1,146,255,.9)"></span>Gerar rascunho com IA</button>
+              <p style="margin: 0; font-size: 12.5px; color: #5A6170">O rascunho sai das suas anotações. Neste protótipo ele só organiza as anotações por módulo. No app de verdade, a IA escreve o texto do resumo.</p>
+            </section>
+          </div>
+        </sc-if>
+
         <sc-if value="{{tabSoon}}" hint-placeholder-val="{{ false }}">
           <section class="rise" style="background: #FFFFFF; border: 2px dashed #C9D2DF; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 10px; max-width: 720px">
             <span style="align-self: flex-start; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; color: #5B2FD6; background: #EEE8FF; padding: 4px 10px; border-radius: 99px">CHEGA NA {{soon.ver}}</span>
@@ -508,8 +598,6 @@ const CERTS = [
   { t: 'Oratória e Comunicação', img: '/_blob/c11e7ebd7fce87e81c41fe73441f737e', inst: 'MPE Select', date: 'abr. 2024', theme: 'lider' }
 ];
 const SOON = {
-  materiais: { ver: 'V0.2', title: 'Materiais do curso', text: 'PDFs, slides e links do curso. Vídeos de plataforma entram como link com marcações de tempo; seus próprios vídeos e arquivos vão para o Google Drive.' },
-  notas: { ver: 'V0.2', title: 'Anotações e resumo', text: 'Anotações por módulo (ou por trecho de vídeo) e um resumo opcional, com um botão que gera um rascunho com IA a partir das suas anotações.' },
   cert: { ver: 'V0.3', title: 'Certificado', text: 'Quando o certificado sai na plataforma, o Claude baixa o arquivo, o curso vai a 100% e o certificado entra aqui, pronto para o currículo (v0.4) e o LinkedIn (v0.5).' }
 };
 // Luz da LIA: a sequência começa em 0, porque ainda não há dias de estudo lidos nas plataformas.
@@ -525,17 +613,25 @@ const ORB = [
 const IC = {
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
   file: 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6',
-  pen: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4'
+  pen: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  slides: 'M3 4h18v12H3zM12 16v4M8 20h8',
+  play: 'M8 5v14l11-7z'
 };
 const WEEKDAYS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 const pill = (on, color) => 'min-height: 40px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid ' + (on ? (color || '#0192FF') + '; background: ' + (color || '#0192FF') + '; color: #FFFFFF' : '#D5DCE7; background: #FFFFFF; color: #14181F');
+const MT = { link: ['Link', '#0192FF', IC.link], pdf: ['PDF', '#FF4F8B', IC.file], slides: ['Slides', '#FF7A1A', IC.slides], video: ['Vídeo', '#7C4DFF', IC.play] };
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+const fixUrl = (u) => { u = (u || '').trim(); return !u ? '' : /^https?:\/\//i.test(u) ? u : 'https://' + u; };
+// Aceita 12, 12:30 ou 1:02:30. Devolve o texto normalizado e os segundos, ou null.
+const timeOf = (v) => { v = (v || '').trim(); if (/^\d+$/.test(v)) v = v + ':00'; if (!/^\d{1,2}(:[0-5]\d){1,2}$/.test(v)) return null; const p = v.split(':').map(Number); return { time: v, secs: p.reduce((a, b) => a * 60 + b, 0) }; };
+const EMPTY_NOTE = { mod: -1, txt: '', time: '' }, EMPTY_MAT = { type: 'link', t: '', url: '', file: '' };
 const tierOf = (d) => { let i = 0; TIERS.forEach(([min], j) => { if (d >= min) i = j; }); return i; };
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, mats: {}, notes: {}, sum: {}, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, markDraft: {}, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -576,7 +672,7 @@ class Component extends DCLogic {
         source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos.' + (nDone !== (c.done || 0) ? ' O que você marcou aqui vale até a próxima leitura.' : '') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
         sourceDot: enrolled ? '#00A884' : '#C2CBD8',
         rank: pct * 10 + (enrolled ? 5 : 0),
-        open: () => set({ screen: 'curso', cid: c.id, tab: 'geral' }) };
+        open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE }) };
     };
     const active = all.map(deco).sort((a, b) => b.rank - a.rank);
     const certs = CERTS.map((k, i) => { const th = theme(k.theme); return { ...k, img: k.img || '', hasImg: !!k.img, noImg: !k.img, color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: i }) }; });
@@ -588,7 +684,7 @@ class Component extends DCLogic {
       unit: days === 1 ? 'DIA' : 'DIAS',
       label: days === 0 ? 'Estude hoje para acender' : days === 1 ? '1 dia seguido' : days + ' dias seguidos',
       headline: days === 0 ? 'Bora acender a luz hoje, Pedro?' : 'Luz acesa, Pedro!',
-      text: days === 0 ? 'Avance em um módulo hoje e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
+      text: days === 0 ? 'Estude hoje (avance no curso, anote ou marque um trecho de vídeo) e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
       next: nextTier ? 'Faltam ' + (nextTier[0] - days) + (nextTier[0] - days === 1 ? ' dia' : ' dias') + ' para virar ' + nextTier[1] + '.' : 'Brilho máximo. Agora é manter.' };
     const today = new Date(), wd = (today.getDay() + 6) % 7;
     const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && s.studiedToday ? '#0192FF' : 'rgba(255,255,255,.06)', border: i === wd ? '#4DB2FF' : 'rgba(255,255,255,.18)', shadow: i === wd && s.studiedToday ? '0 0 14px rgba(1,146,255,.8)' : 'none' }));
@@ -608,7 +704,8 @@ class Component extends DCLogic {
     });
     const sel = deco(all.find((c) => c.id === s.cid) || all[0]);
     const mode = s.mode[sel.id] || 'modulos', doneArr = s.done[sel.id] || [];
-    const tabs = [['geral', 'Visão geral'], ['materiais', 'Materiais'], ['notas', 'Anotações e resumo'], ['cert', 'Certificado']].map(([id, label]) => ({
+    const matsArr = s.mats[sel.id] || [], notesArr = s.notes[sel.id] || [];
+    const tabs = [['geral', 'Visão geral'], ['materiais', 'Materiais' + (matsArr.length ? ' · ' + matsArr.length : '')], ['notas', 'Anotações e resumo' + (notesArr.length ? ' · ' + notesArr.length : '')], ['cert', 'Certificado']].map(([id, label]) => ({
       label, on: s.tab === id, pick: () => set({ tab: id }), style: pill(s.tab === id, '#071A3D')
     }));
     const modes = [['modulos', 'Módulos'], ['pct', 'Porcentagem'], ['horas', 'Horas']].map(([id, label]) => ({
@@ -623,6 +720,35 @@ class Component extends DCLogic {
           if (a[i]) this.studied(patch, n === a.length ? 'Curso concluído!' : 'Módulo concluído', n === a.length ? 'O Claude baixa o certificado assim que sair.' : n + ' de ' + a.length + ' módulos');
           else this.setState(patch); } };
     });
+    const putMats = (arr, extra) => ({ mats: { ...s.mats, [sel.id]: arr }, ...(extra || {}) });
+    const md = s.matDraft;
+    const matList = matsArr.map((m) => {
+      const [typeLabel, color, icon] = MT[m.type], d = s.markDraft[m.id] || { t: '', txt: '' };
+      const setD = (k) => (e) => set({ markDraft: { ...s.markDraft, [m.id]: { ...d, [k]: e.target.value } } });
+      return { ...m, typeLabel, color, icon, host: m.file ? m.file : hostOf(m.url), isFile: !!m.file, hasUrl: !!m.url, isVideo: m.type === 'video', markT: d.t, markTxt: d.txt, setMarkT: setD('t'), setMarkTxt: setD('txt'),
+        marks: m.marks.map((k) => ({ ...k, remove: () => set(putMats(matsArr.map((x) => x.id === m.id ? { ...x, marks: x.marks.filter((y) => y !== k) } : x))) })),
+        addMark: () => { const tm = timeOf(d.t); if (!tm) return this.toast('Tempo inválido', 'Use minutos e segundos, como 12:30.', {});
+          const marks = m.marks.concat({ ...tm, txt: d.txt.trim() || 'Trecho marcado' }).sort((a, b) => a.secs - b.secs);
+          this.studied(putMats(matsArr.map((x) => x.id === m.id ? { ...x, marks } : x), { markDraft: { ...s.markDraft, [m.id]: { t: '', txt: '' } } }), 'Trecho marcado', tm.time + ' em ' + m.t); },
+        remove: () => set(putMats(matsArr.filter((x) => x.id !== m.id))) };
+    });
+    const matTypes = Object.keys(MT).map((id) => ({ label: MT[id][0], on: md.type === id, pick: () => set({ matDraft: { ...md, type: id } }), style: pill(md.type === id, MT[id][1]) }));
+    const canFile = md.type !== 'link', file = canFile ? md.file : '';
+    const addMat = () => { const url = fixUrl(md.url);
+      if (!md.t.trim() || (!url && !file)) return this.toast('Falta informação', canFile ? 'Preencha o título e o link, ou envie o arquivo.' : 'Preencha o título e o link do material.', {});
+      this.toast('Material guardado', file ? file + ' vai para o seu Drive' : MT[md.type][0] + ' em ' + sel.t, putMats([{ id: 'm' + s.seq, type: md.type, t: md.t.trim(), url, file, marks: [] }].concat(matsArr), { matDraft: { ...EMPTY_MAT, type: md.type }, seq: s.seq + 1 })); };
+    const nd = s.noteDraft, modName = (i) => i < 0 ? 'Geral' : 'Módulo ' + (i + 1) + ' · ' + sel.mods[i];
+    const noteMods = [{ i: -1, label: 'Geral', name: 'Sobre o curso todo' }].concat(sel.mods.map((name, i) => ({ i, label: 'Módulo ' + (i + 1), name }))).map((n) => ({ ...n, on: nd.mod === n.i, pick: () => set({ noteDraft: { ...nd, mod: n.i } }), style: pill(nd.mod === n.i, sel.color) }));
+    const putNotes = (arr, extra) => ({ notes: { ...s.notes, [sel.id]: arr }, ...(extra || {}) });
+    const noteList = notesArr.map((n) => ({ ...n, modLabel: modName(n.mod), hasTime: !!n.time, remove: () => set(putNotes(notesArr.filter((x) => x.id !== n.id))) }));
+    const addNote = () => { if (!nd.txt.trim()) return this.toast('Anotação vazia', 'Escreva algo antes de salvar.', {});
+      let time = ''; if (nd.time.trim()) { const tm = timeOf(nd.time); if (!tm) return this.toast('Tempo inválido', 'Use minutos e segundos, como 12:30.', {}); time = tm.time; }
+      const when = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      this.studied(putNotes([{ id: 'n' + s.seq, mod: nd.mod, txt: nd.txt.trim(), time, when }].concat(notesArr), { noteDraft: { ...EMPTY_NOTE, mod: nd.mod }, seq: s.seq + 1 }), 'Anotação salva', modName(nd.mod)); };
+    const genSum = () => { if (!notesArr.length) return this.toast('Sem anotações ainda', 'O rascunho sai das suas anotações.', {});
+      const groups = [-1].concat(sel.mods.map((_, i) => i)).map((i) => [i, notesArr.filter((n) => n.mod === i).reverse()]).filter(([, a]) => a.length);
+      const text = 'Resumo de ' + sel.t + '\n\n' + groups.map(([i, a]) => modName(i) + '\n' + a.map((n) => '- ' + n.txt + (n.time ? ' (' + n.time + ')' : '')).join('\n')).join('\n\n');
+      this.toast('Rascunho pronto', 'Revise e ajuste do seu jeito.', { sum: { ...s.sum, [sel.id]: text } }); };
     const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
       const th = theme(g.theme);
       return { ...g, instShort: g.inst === OR ? 'SENAC' : 'EV.G', color: th.color, ink: th.ink, tint: th.tint,
@@ -651,7 +777,15 @@ class Component extends DCLogic {
       orbitChips, sugs, hasSugs: sugs.length > 0,
       activeCount: all.length, certCount: CERTS.length,
       active, continueList: active.slice(0, 3), continueTitle: active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter(inTheme),
-      sel, tabs, tabGeral: s.tab === 'geral', tabSoon: s.tab !== 'geral', soon: SOON[s.tab] || SOON.materiais,
+      sel, tabs, tabGeral: s.tab === 'geral', tabMat: s.tab === 'materiais', tabNotas: s.tab === 'notas', tabSoon: s.tab === 'cert', soon: SOON.cert,
+      matList, noMats: !matList.length, matCount: matList.length ? matList.length + (matList.length === 1 ? ' material' : ' materiais') : '', matTypes, matDraft: md, addMat,
+      matPh: { link: 'Artigo sobre Kanban', pdf: 'Apostila do módulo 2', slides: 'Slides da aula 1', video: 'Aula 3: retrospectiva' }[md.type],
+      matCanFile: canFile, matHasFile: !!file, matAccept: { pdf: 'application/pdf', slides: '.ppt,.pptx,.key,.odp,application/pdf', video: 'video/*' }[md.type] || '',
+      setMatFile: (e) => { const f = e.target.files && e.target.files[0]; if (f) set({ matDraft: { ...md, file: f.name, t: md.t || f.name.replace(/\.[^.]+$/, '') } }); },
+      setMatT: (e) => set({ matDraft: { ...md, t: e.target.value } }), setMatUrl: (e) => set({ matDraft: { ...md, url: e.target.value } }),
+      noteMods, noteModName: nd.mod < 0 ? 'Sobre o curso todo' : sel.mods[nd.mod], noteDraft: nd, noteList, noNotes: !noteList.length, addNote,
+      setNoteTxt: (e) => set({ noteDraft: { ...nd, txt: e.target.value } }), setNoteTime: (e) => set({ noteDraft: { ...nd, time: e.target.value } }),
+      sumText: s.sum[sel.id] || '', setSum: (e) => set({ sum: { ...s.sum, [sel.id]: e.target.value } }), genSum,
       modes, modeMods: mode === 'modulos', modePct: mode === 'pct', modeHrs: mode === 'horas', mods,
       selPct: s.pct[sel.id] || 0, selHrs: s.hrs[sel.id] || 0,
       setPct: (e) => this.studied({ pct: { ...s.pct, [sel.id]: Number(e.target.value) } }),
