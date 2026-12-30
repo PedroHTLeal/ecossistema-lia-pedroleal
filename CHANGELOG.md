@@ -21,11 +21,11 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 
 ### [cursos-v1.0.0] - não lançado
 
-Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados. Já foi publicada na Vercel, mas só será lançada (com a tag) quando o login com Google funcionar no ar.
+Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados. Já foi publicada na Vercel, mas só será lançada (com a tag) quando o login funcionar no ar.
 
 #### Adicionado
 - App em Next.js com dados no Supabase (G3, G11). Hoje o código fica em `apps/lia/web`, nas rotas `/cursos` (G12).
-- Login com Google, só para o Pedro: o e-mail é conferido no servidor e o banco só libera os dados para o dono, pelo RLS (G11).
+- Login só para o Pedro (hoje por e-mail e senha, G14): o e-mail é conferido no servidor e o banco só libera os dados para o dono, pelo RLS (G11).
 - Telas Painel, Cursos (abas Na sua lista e Concluídos, com filtro por tema), detalhe do curso e Foco da LIA (C17, C40, C42).
 - Sugestões gratuitas e com certificado, com Aprovar e Agora não (C20, C41).
 - Os dados do protótipo vieram para o banco: cursos, sugestões, módulos, certificados e dias de estudo.

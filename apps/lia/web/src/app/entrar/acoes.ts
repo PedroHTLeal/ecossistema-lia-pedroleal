@@ -19,6 +19,7 @@ export async function entrarComSenha(_antes: EstadoEntrada, dados: FormData): Pr
     await sb.auth.signOut();
     return { erro: 'Esta conta não tem acesso à LIA.' };
   }
-  await supabaseAdmin().from('lia_donos').upsert({ user_id: data.user.id }, { onConflict: 'user_id', ignoreDuplicates: true });
+  const { error: falhaDono } = await supabaseAdmin().from('lia_donos').upsert({ user_id: data.user.id }, { onConflict: 'user_id', ignoreDuplicates: true });
+  if (falhaDono) return { erro: 'Não foi possível abrir a LIA. Tente de novo.' };
   redirect('/');
 }

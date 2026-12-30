@@ -12,7 +12,7 @@ Next.js 16 com Supabase (G3, G11). Só o Pedro entra: com e-mail e senha (o usu�
 1. Copie `.env.example` para `.env` e preencha:
    - `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase → Project Settings → API Keys.
    - `SUPABASE_SERVICE_ROLE_KEY`: a chave de serviço. Ela fica só no servidor e no script.
-   - `LIA_EMAIL_DONO`: o e-mail Google que pode entrar.
+   - `LIA_EMAIL_DONO`: o e-mail do dono, o único que pode entrar.
 2. `npm install`
 3. `npm run dev` e abra http://localhost:3000
 
