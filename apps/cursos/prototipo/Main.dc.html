@@ -307,30 +307,17 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <span style="font-size: 13px; color: #5A6170">{{matCount}}</span>
               </div>
               <sc-if value="{{noMats}}" hint-placeholder-val="{{ false }}">
-                <p style="margin: 0; padding: 18px; border-radius: 12px; background: #F6F8FB; color: #3A4150; font-size: 14px">Nenhum material ainda. Guarde aqui os PDFs, slides, links e vídeos do curso. Nos vídeos, você marca os trechos importantes pelo tempo.</p>
+                <p style="margin: 0; padding: 18px; border-radius: 12px; background: #F6F8FB; color: #3A4150; font-size: 14px">Nenhum material ainda. Guarde aqui os PDFs, slides, links e vídeos do curso.</p>
               </sc-if>
               <sc-for list="{{matList}}" as="m" hint-placeholder-count="2">
                 <div class="rise" style="border: 1px solid #E3E8F0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
                   <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
                     <span style="width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; background: {{m.color}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></span>
                     <span style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 14.5px; line-height: 1.3">{{m.t}}</span><span style="font-size: 12.5px; color: #5A6170">{{m.typeLabel}} · {{m.host}}</span><sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 700; color: #0062B8; background: #E6F2FF; padding: 2px 8px; border-radius: 99px">Salvo pelo Claude · {{m.autoDate}}</span></sc-if></span>
-                    <sc-if value="{{m.isFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #006B54; background: #DDF7EF; padding: 4px 10px; border-radius: 99px">No seu Drive</span></sc-if>
+                    <sc-if value="{{m.isFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #006B54; background: #DDF7EF; padding: 4px 10px; border-radius: 99px">{{m.fileBadge}}</span></sc-if>
                     <sc-if value="{{m.hasUrl}}" hint-placeholder-val="{{ true }}"><a href="{{m.url}}" target="_blank" rel="noopener" style="min-height: 38px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #E6F2FF; color: #0062B8; font-weight: 700; font-size: 13px; text-decoration: none">Abrir ↗</a></sc-if>
                     <button onClick="{{m.remove}}" aria-label="Remover {{m.t}}" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #5A6170; font-size: 18px; line-height: 1">×</button>
                   </div>
-                  <sc-if value="{{m.isVideo}}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #F7F4FF">
-                      <span style="font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #5B2FD6">MARCAÇÕES DE TEMPO</span>
-                      <sc-for list="{{m.marks}}" as="k" hint-placeholder-count="2">
-                        <span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px"><b style="font-family: Fredoka, sans-serif; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #7C4DFF; padding: 2px 9px; border-radius: 99px">{{k.time}}</b><span style="flex: 1">{{k.txt}}</span><button onClick="{{k.remove}}" aria-label="Remover marcação {{k.time}}" style="width: 32px; height: 32px; border: 0; background: transparent; color: #5A6170; font-size: 16px">×</button></span>
-                      </sc-for>
-                      <div style="display: flex; flex-wrap: wrap; gap: 8px">
-                        <input type="text" inputmode="numeric" placeholder="12:30" aria-label="Tempo no vídeo" value="{{m.markT}}" onChange="{{m.setMarkT}}" style="width: 86px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF">
-                        <input type="text" placeholder="O que tem nesse trecho" aria-label="O que tem nesse trecho" value="{{m.markTxt}}" onChange="{{m.setMarkTxt}}" style="flex: 1 1 180px; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF">
-                        <button onClick="{{m.addMark}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #7C4DFF; color: #FFFFFF; font-weight: 700; font-size: 14px">Marcar</button>
-                      </div>
-                    </div>
-                  </sc-if>
                 </div>
               </sc-for>
             </section>
@@ -346,7 +333,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <sc-if value="{{matHasFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #006B54">Arquivo escolhido: {{matDraft.file}}</span></sc-if>
               </sc-if>
               <button class="lift" onClick="{{addMat}}" style="min-height: 46px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14.5px">Salvar material</button>
-              <p style="margin: 0; font-size: 12.5px; color: #5A6170">Vídeos das plataformas ficam como link, com as suas marcações. Seus próprios arquivos e vídeos vão para o Google Drive. Neste protótipo, o arquivo enviado não sai do seu computador.</p>
+              <p style="margin: 0; font-size: 12.5px; color: #5A6170">Vídeos das plataformas ficam como link. Seus próprios arquivos e vídeos vão para o Google Drive. Neste protótipo, o arquivo enviado não sai do seu computador.</p>
             </section>
           </div>
         </sc-if>
@@ -361,7 +348,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
               <span style="font-size: 13px; font-weight: 600; color: #3A4150">{{noteModName}}</span>
               <textarea rows="4" placeholder="O que você aprendeu, uma dúvida, uma ideia para aplicar…" aria-label="Anotação" value="{{noteDraft.txt}}" onChange="{{setNoteTxt}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14.5px/1.5 'Plus Jakarta Sans', sans-serif; resize: vertical"></textarea>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #3A4150">Trecho do vídeo<input type="text" inputmode="numeric" placeholder="opcional" value="{{noteDraft.time}}" onChange="{{setNoteTime}}" style="width: 96px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+
                 <button class="lift" onClick="{{addNote}}" style="margin-left: auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px">Salvar anotação</button>
               </div>
               <sc-if value="{{noNotes}}" hint-placeholder-val="{{ false }}">
@@ -370,7 +357,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
               <sc-for list="{{noteList}}" as="n" hint-placeholder-count="2">
                 <div class="rise" style="border-left: 4px solid {{sel.color}}; background: #F6F8FB; border-radius: 0 12px 12px 0; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start">
                   <span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
-                    <span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: #5A6170">{{n.modLabel}}<sc-if value="{{n.hasTime}}" hint-placeholder-val="{{ false }}"><b style="font-family: Fredoka, sans-serif; font-weight: 600; color: #FFFFFF; background: #7C4DFF; padding: 1px 8px; border-radius: 99px">{{n.time}}</b></sc-if><span style="font-weight: 600">· {{n.when}}</span></span>
+                    <span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: #5A6170">{{n.modLabel}}<span style="font-weight: 600">· {{n.when}}</span><sc-if value="{{n.auto}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: #0062B8; background: #E6F2FF; padding: 1px 8px; border-radius: 99px">Escrito pelo Claude</span></sc-if></span>
                     <span style="font-size: 14.5px; white-space: pre-wrap">{{n.txt}}</span>
                   </span>
                   <button onClick="{{n.remove}}" aria-label="Remover anotação" style="width: 34px; height: 34px; border: 0; background: transparent; color: #5A6170; font-size: 17px">×</button>
@@ -380,11 +367,10 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             <section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
               <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
                 <h2 style="font-size: 19px; font-weight: 800">Resumo</h2>
-                <span style="font-size: 12px; font-weight: 700; color: #5A6170">opcional</span>
+                <span style="font-size: 12px; font-weight: 700; color: #5A6170">escrito pelo Claude · você pode editar</span>
               </div>
               <textarea rows="10" placeholder="Seu resumo do curso, com as suas palavras." aria-label="Resumo do curso" value="{{sumText}}" onChange="{{setSum}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14px/1.55 'Plus Jakarta Sans', sans-serif; resize: vertical"></textarea>
-              <button class="lift" onClick="{{genSum}}" style="min-height: 46px; border: 0; border-radius: 12px; background: #071A3D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #BFE3FF, #0192FF 65%); box-shadow: 0 0 8px rgba(1,146,255,.9)"></span>Gerar rascunho com IA</button>
-              <p style="margin: 0; font-size: 12.5px; color: #5A6170">O rascunho sai das suas anotações. Neste protótipo ele só organiza as anotações por módulo. No app de verdade, a IA escreve o texto do resumo.</p>
+              <p style="margin: 0; font-size: 12.5px; color: #5A6170">O Claude escreve e atualiza este resumo a cada fase que você conclui. Você pode editar à vontade.</p>
             </section>
           </div>
         </sc-if>
@@ -642,7 +628,7 @@ const META = { [OR]: { modal: 'Online, autoinstrucional', cert: 'Sim, certificad
 // enrolled: lido na plataforma em SYNC. done: módulos concluídos lidos na plataforma.
 // start: link direto para estudar (lido na plataforma). Na Orango, o curso é um pacote único de aulas que reabre onde você parou.
 const COURSES = [
-  { id: 'prod', enrolled: true, done: 0, start: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
+  { id: 'prod', enrolled: true, done: 2, platform: '33% do pacote na Orango, 3 de 13 atividades (todas certas)', start: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
   { id: 'agil', t: 'Gestão ágil de projetos para resultados rápidos', inst: OR, who: 'Igor Costa Gomes', theme: 'gestao', h: 6, tags: ['scrum', 'kanban', 'ágil'], url: 'https://orango.senac.br/inicio/cursos/gestao-agil-de-projetos-para-resultados-rapidos/', desc: 'Práticas ágeis para se adaptar a mudanças, colaborar melhor e entregar valor mais rápido.', mods: ['Métodos tradicionais x ágeis', 'Explorando conceitos da agilidade', 'Técnicas e práticas para times ágeis', 'Gestão de produtos', 'Gestão de processos', 'Gerenciando expectativas', 'Cultura ágil', 'Principais certificações', 'Conteúdo extra'] },
   { id: 'gproj', t: 'Gestão de projetos na prática: eficiência e resultados', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['planejamento', 'prazos'], url: 'https://orango.senac.br/inicio/cursos/gestao-de-projetos-na-pratica-eficiencia-e-resultados/', desc: 'Planejar, organizar, executar e acompanhar projetos, controlando prazos e resultados.', mods: ['Fundamentos da gestão de projetos', 'Planejamento e execução', 'Monitoramento e acompanhamento de progresso', 'Produtividade, gestão do tempo e soluções criativas', 'Encerramento e melhoria contínua'] },
   { id: 'ianeg', t: 'IA para negócios: estratégias de automatização inteligente', inst: OR, who: 'Kaptiva', theme: 'ia', h: 6, tags: ['IA generativa', 'prompts'], url: 'https://orango.senac.br/inicio/cursos/ia-para-negocios-estrategias-de-automatizacao-inteligente/', desc: 'IA generativa para automatizar tarefas, ganhar produtividade e escrever prompts eficazes.', mods: ['Introdução à IA generativa', 'Como a IA funciona', 'Criando prompts eficazes', 'Onde aplicar no dia a dia', 'Comparativo entre ferramentas de IA'] },
@@ -657,21 +643,33 @@ const COURSES = [
 const AUTO_MATS = {
   // Lido no player da Orango em 30/12/2026: 4 fases (módulos 2 a 5), 17 vídeos e 4 PDFs. Os vídeos abrem pelo player do curso.
   prod: [
-    { id: 'a-prod-1', type: 'link', t: 'Aulas do curso (abre onde você parou)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-2', type: 'video', t: 'Fase 1 · Por que organizar e planejar as tarefas? (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-3', type: 'pdf', t: 'Fase 1 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-1.pdf', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-4', type: 'video', t: 'Fase 2 · Definindo prioridades com a Matriz de Eisenhower', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-5', type: 'video', t: 'Fase 2 · Ferramentas para automação de tarefas repetitivas', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-6', type: 'video', t: 'Fase 2 · Estratégia para equilibrar trabalho e descanso: Pomodoro', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-7', type: 'pdf', t: 'Fase 2 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-2.pdf', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-8', type: 'video', t: 'Fase 3 · Foco é a chave (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-9', type: 'video', t: 'Fase 3 · Estratégias para lidar com interrupções frequentes e manter a concentração (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-10', type: 'video', t: 'Fase 3 · Desenvolvendo hábitos eficazes para aprimorar a produtividade', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-11', type: 'pdf', t: 'Fase 3 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-3.pdf', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-12', type: 'video', t: 'Fase 4 · Ambiente que apoia (ou atrapalha) sua energia', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-13', type: 'video', t: 'Fase 4 · Técnicas de mindfulness para reduzir estresse e aumentar produtividade (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
-    { id: 'a-prod-14', type: 'pdf', t: 'Fase 4 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-4.pdf', marks: [], auto: true, autoDate: SYNC }
+    { id: 'a-prod-1', type: 'link', t: 'Aulas do curso (abre onde você parou)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-2', type: 'video', t: 'Fase 1 · Por que organizar e planejar as tarefas? (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-3', type: 'pdf', t: 'Fase 1 · Ferramentas para deixar tudo em ordem (GTD, Kanban, to-do list, método ABC)', url: '/_blob/fc292179d64a3e6ac974e3c8680854da', file: 'senac-produtividade-no-trabalho-fase-1.pdf', auto: true, autoDate: SYNC, unlocked: true },
+    { id: 'a-prod-4', type: 'video', t: 'Fase 2 · Definindo prioridades com a Matriz de Eisenhower', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-5', type: 'video', t: 'Fase 2 · Ferramentas para automação de tarefas repetitivas', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-6', type: 'video', t: 'Fase 2 · Estratégia para equilibrar trabalho e descanso: Pomodoro', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-7', type: 'pdf', t: 'Fase 2 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-2.pdf', auto: true, autoDate: SYNC },
+    { id: 'a-prod-8', type: 'video', t: 'Fase 3 · Foco é a chave (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-9', type: 'video', t: 'Fase 3 · Estratégias para lidar com interrupções frequentes e manter a concentração (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-10', type: 'video', t: 'Fase 3 · Desenvolvendo hábitos eficazes para aprimorar a produtividade', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-11', type: 'pdf', t: 'Fase 3 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-3.pdf', auto: true, autoDate: SYNC },
+    { id: 'a-prod-12', type: 'video', t: 'Fase 4 · Ambiente que apoia (ou atrapalha) sua energia', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-13', type: 'video', t: 'Fase 4 · Técnicas de mindfulness para reduzir estresse e aumentar produtividade (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
+    { id: 'a-prod-14', type: 'pdf', t: 'Fase 4 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-4.pdf', auto: true, autoDate: SYNC }
   ]
+};
+// Anotações e resumo escritos pelo Claude a partir do conteúdo das fases concluídas (C29).
+const AUTO_NOTES = {
+  prod: [
+    { id: 'an-prod-2', mod: 1, auto: true, when: '30/12', txt: 'Objetivo da fase: sair do caos e ter método. Estruturar e priorizar tarefas, montar um planejamento semanal com ferramentas digitais e usar checklists e quadros visuais na rotina.' },
+    { id: 'an-prod-3', mod: 1, auto: true, when: '30/12', txt: 'GTD (Getting Things Done) em 5 passos: capturar tudo o que chega, clarificar o que cada item pede, organizar, refletir (revisar com frequência) e engajar (fazer). Ajuda a pensar com calma e entrar em foco.' },
+    { id: 'an-prod-4', mod: 1, auto: true, when: '30/12', txt: 'Kanban mostra o fluxo de trabalho, os gargalos e o que está travado (Trello, Asana). A to-do list serve para anotar rápido o que surge (Todoist, Google Tarefas).' },
+    { id: 'an-prod-5', mod: 1, auto: true, when: '30/12', txt: 'Método ABC para priorizar: A = grande impacto se não for feito a tempo; B = importante, mas com prazo ou sem impacto imediato; C = rotina ou menor impacto. Comece pelo A.' }
+  ]
+};
+const AUTO_SUM = {
+  prod: 'Resumo de Produtividade no trabalho com eficiência e organização (escrito pelo Claude, atualizado a cada fase)\n\nFase 1 · Organização e planejamento de tarefas\n- Ter método vale mais que motivação: capturar, organizar e priorizar antes de executar.\n- GTD: capturar, clarificar, organizar, refletir e engajar.\n- Kanban para ver o fluxo e os gargalos; to-do list para não perder o que surge.\n- Priorizar pelo método ABC, começando pelo que tem grande impacto.\n\nPróximas fases: entram aqui quando você concluir.'
 };
 const SUGS = [
   { id: 's-decisao', t: 'Tomada de decisão inteligente', inst: OR, who: 'Senac', theme: 'lider', h: 3, cover: '/_blob/dace567d7a5cf1afe505ed5c742e4f78', tags: ['decisão', 'comportamento'], url: 'https://orango.senac.br/inicio/cursos/tomada-de-decisao-inteligente/', desc: 'Tomar decisões mais eficazes diante de contextos complexos.', ex: { cat: 'Comportamento' }, why: 'Continua o que você fez em "Processo de Julgamento e Tomada de Decisões Responsáveis".' },
@@ -692,7 +690,7 @@ const CERTS = [
   { t: 'Lei Geral de Proteção de Dados (LGPD)', img: '/_blob/32b867a95b89765636c7e509d7e1d2ab', inst: 'Fundação Bradesco', date: 'abr. 2025', theme: 'tec' },
   { t: 'Oratória e Comunicação', img: '/_blob/c11e7ebd7fce87e81c41fe73441f737e', inst: 'MPE Select', date: 'abr. 2024', theme: 'lider' }
 ];
-// Luz da LIA: a sequência começa em 0, porque ainda não há dias de estudo lidos nas plataformas.
+// Luz da LIA: em 30/12/2026 o Pedro concluiu a Fase 1 na Orango (lido no player), então hoje já conta como dia de estudo.
 const STREAK_BEFORE = 0;
 const TIERS = [[0, 'Apagada', 'Nenhum dia seguido'], [1, 'Faísca', '1 a 2 dias seguidos'], [3, 'Acesa', '3 a 6 dias seguidos'], [7, 'Brilhante', '7 a 13 dias seguidos'], [14, 'Farol', '14 dias ou mais']];
 const ORB = [
@@ -715,8 +713,7 @@ const MT = { link: ['Link', '#0192FF', IC.link], pdf: ['PDF', '#FF4F8B', IC.file
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 const fixUrl = (u) => { u = (u || '').trim(); return !u ? '' : /^https?:\/\//i.test(u) ? u : 'https://' + u; };
 // Aceita 12, 12:30 ou 1:02:30. Devolve o texto normalizado e os segundos, ou null.
-const timeOf = (v) => { v = (v || '').trim(); if (/^\d+$/.test(v)) v = v + ':00'; if (!/^\d{1,2}(:[0-5]\d){1,2}$/.test(v)) return null; const p = v.split(':').map(Number); return { time: v, secs: p.reduce((a, b) => a * 60 + b, 0) }; };
-const EMPTY_NOTE = { mod: -1, txt: '', time: '' }, EMPTY_MAT = { type: 'link', t: '', url: '', file: '' };
+const EMPTY_NOTE = { mod: -1, txt: '' }, EMPTY_MAT = { type: 'link', t: '', url: '', file: '' };
 const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
 const monthLabel = (m) => { const [y, mo] = (m || '').split('-').map(Number); return y && mo ? MESES[mo - 1] + ' ' + y : ''; };
 const monthKey = (label) => { const [m, y] = label.split(' '); return Number(y) * 100 + MESES.indexOf(m) + 1; };
@@ -737,7 +734,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, newCerts: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: {}, sum: {}, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, markDraft: {}, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: { ...AUTO_NOTES }, sum: { ...AUTO_SUM }, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -779,7 +776,7 @@ class Component extends DCLogic {
         ringSub: n ? nDone + ' de ' + n + ' módulos' : 'sem módulos ainda',
         statusShort, statusColor: pct > 0 || enrolled ? '#0070D1' : '#5A6170',
         status: pct === 100 ? 'Concluído! O Claude baixa o certificado' : statusShort,
-        source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos.' + (nDone !== (c.done || 0) ? ' O que você marcou aqui vale até a próxima leitura.' : '') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
+        source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos' + (c.platform ? ' (' + c.platform + ').' : '.') + (nDone !== (c.done || 0) ? ' O que você marcou aqui vale até a próxima leitura.' : '') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
         sourceDot: enrolled ? '#00A884' : '#C2CBD8',
         rank: pct * 10 + (enrolled ? 5 : 0),
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE }) };
@@ -798,7 +795,7 @@ class Component extends DCLogic {
       unit: days === 1 ? 'DIA' : 'DIAS',
       label: days === 0 ? 'Estude hoje para acender' : days === 1 ? '1 dia seguido' : days + ' dias seguidos',
       headline: days === 0 ? 'Bora acender a luz hoje, Pedro?' : 'Luz acesa, Pedro!',
-      text: days === 0 ? 'Estude hoje (avance no curso, anote ou marque um trecho de vídeo) e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
+      text: days === 0 ? 'Estude hoje (avance no curso ou anote algo) e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
       next: nextTier ? 'Faltam ' + (nextTier[0] - days) + (nextTier[0] - days === 1 ? ' dia' : ' dias') + ' para virar ' + nextTier[1] + '.' : 'Brilho máximo. Agora é manter.' };
     const today = new Date(), wd = (today.getDay() + 6) % 7;
     const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && s.studiedToday ? '#0192FF' : 'rgba(255,255,255,.06)', border: i === wd ? '#4DB2FF' : 'rgba(255,255,255,.18)', shadow: i === wd && s.studiedToday ? '0 0 14px rgba(1,146,255,.8)' : 'none' }));
@@ -837,32 +834,22 @@ class Component extends DCLogic {
     const putMats = (arr, extra) => ({ mats: { ...s.mats, [sel.id]: arr }, ...(extra || {}) });
     const md = s.matDraft;
     const matList = matsArr.map((m) => {
-      const [typeLabel, color, icon] = MT[m.type], d = s.markDraft[m.id] || { t: '', txt: '' };
-      const setD = (k) => (e) => set({ markDraft: { ...s.markDraft, [m.id]: { ...d, [k]: e.target.value } } });
-      return { ...m, typeLabel, color, icon, host: m.file ? m.file : hostOf(m.url), isFile: !!m.file, hasUrl: !!m.url, isVideo: m.type === 'video', markT: d.t, markTxt: d.txt, setMarkT: setD('t'), setMarkTxt: setD('txt'),
-        marks: m.marks.map((k) => ({ ...k, remove: () => set(putMats(matsArr.map((x) => x.id === m.id ? { ...x, marks: x.marks.filter((y) => y !== k) } : x))) })),
-        addMark: () => { const tm = timeOf(d.t); if (!tm) return this.toast('Tempo inválido', 'Use minutos e segundos, como 12:30.', {});
-          const marks = m.marks.concat({ ...tm, txt: d.txt.trim() || 'Trecho marcado' }).sort((a, b) => a.secs - b.secs);
-          this.studied(putMats(matsArr.map((x) => x.id === m.id ? { ...x, marks } : x), { markDraft: { ...s.markDraft, [m.id]: { t: '', txt: '' } } }), 'Trecho marcado', tm.time + ' em ' + m.t); },
+      const [typeLabel, color, icon] = MT[m.type];
+      return { ...m, typeLabel, color, icon, host: m.file ? m.file : hostOf(m.url), isFile: !!m.file, fileBadge: m.unlocked ? 'Conquista da fase baixada' : 'No seu Drive', hasUrl: !!m.url,
         remove: () => set(putMats(matsArr.filter((x) => x.id !== m.id))) };
     });
     const matTypes = Object.keys(MT).map((id) => ({ label: MT[id][0], on: md.type === id, pick: () => set({ matDraft: { ...md, type: id } }), style: pill(md.type === id, MT[id][1]) }));
     const canFile = md.type !== 'link', file = canFile ? md.file : '';
     const addMat = () => { const url = fixUrl(md.url);
       if (!md.t.trim() || (!url && !file)) return this.toast('Falta informação', canFile ? 'Preencha o título e o link, ou envie o arquivo.' : 'Preencha o título e o link do material.', {});
-      this.toast('Material guardado', file ? file + ' vai para o seu Drive' : MT[md.type][0] + ' em ' + sel.t, putMats([{ id: 'm' + s.seq, type: md.type, t: md.t.trim(), url, file, marks: [] }].concat(matsArr), { matDraft: { ...EMPTY_MAT, type: md.type }, seq: s.seq + 1 })); };
+      this.toast('Material guardado', file ? file + ' vai para o seu Drive' : MT[md.type][0] + ' em ' + sel.t, putMats([{ id: 'm' + s.seq, type: md.type, t: md.t.trim(), url, file }].concat(matsArr), { matDraft: { ...EMPTY_MAT, type: md.type }, seq: s.seq + 1 })); };
     const nd = s.noteDraft, modName = (i) => i < 0 ? 'Geral' : 'Módulo ' + (i + 1) + ' · ' + sel.mods[i];
     const noteMods = [{ i: -1, label: 'Geral', name: 'Sobre o curso todo' }].concat(sel.mods.map((name, i) => ({ i, label: 'Módulo ' + (i + 1), name }))).map((n) => ({ ...n, on: nd.mod === n.i, pick: () => set({ noteDraft: { ...nd, mod: n.i } }), style: pill(nd.mod === n.i, sel.color) }));
     const putNotes = (arr, extra) => ({ notes: { ...s.notes, [sel.id]: arr }, ...(extra || {}) });
-    const noteList = notesArr.map((n) => ({ ...n, modLabel: modName(n.mod), hasTime: !!n.time, remove: () => set(putNotes(notesArr.filter((x) => x.id !== n.id))) }));
+    const noteList = notesArr.map((n) => ({ ...n, modLabel: modName(n.mod), remove: () => set(putNotes(notesArr.filter((x) => x.id !== n.id))) }));
     const addNote = () => { if (!nd.txt.trim()) return this.toast('Anotação vazia', 'Escreva algo antes de salvar.', {});
-      let time = ''; if (nd.time.trim()) { const tm = timeOf(nd.time); if (!tm) return this.toast('Tempo inválido', 'Use minutos e segundos, como 12:30.', {}); time = tm.time; }
       const when = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-      this.studied(putNotes([{ id: 'n' + s.seq, mod: nd.mod, txt: nd.txt.trim(), time, when }].concat(notesArr), { noteDraft: { ...EMPTY_NOTE, mod: nd.mod }, seq: s.seq + 1 }), 'Anotação salva', modName(nd.mod)); };
-    const genSum = () => { if (!notesArr.length) return this.toast('Sem anotações ainda', 'O rascunho sai das suas anotações.', {});
-      const groups = [-1].concat(sel.mods.map((_, i) => i)).map((i) => [i, notesArr.filter((n) => n.mod === i).reverse()]).filter(([, a]) => a.length);
-      const text = 'Resumo de ' + sel.t + '\n\n' + groups.map(([i, a]) => modName(i) + '\n' + a.map((n) => '- ' + n.txt + (n.time ? ' (' + n.time + ')' : '')).join('\n')).join('\n\n');
-      this.toast('Rascunho pronto', 'Revise e ajuste do seu jeito.', { sum: { ...s.sum, [sel.id]: text } }); };
+      this.studied(putNotes([{ id: 'n' + s.seq, mod: nd.mod, txt: nd.txt.trim(), when }].concat(notesArr), { noteDraft: { ...EMPTY_NOTE, mod: nd.mod }, seq: s.seq + 1 }), 'Anotação salva', modName(nd.mod)); };
     const myCert = certs.find((k) => k.cid === sel.id);
     const startCert = (prefill) => set({ screen: 'certificados', cf: { file: '', img: '', pdf: '', reading: false, t: '', inst: '', month: '', h: '', theme: 'tec', fromName: false, ...prefill } });
     const selCert = myCert ? { has: true, none: false, hasImg: myCert.hasImg, isPdf: myCert.isPdf, img: myCert.img, open: myCert.open, line: myCert.inst + ' · ' + myCert.date + (myCert.h ? ' · ' + myCert.h + ' h' : '') }
@@ -931,8 +918,8 @@ class Component extends DCLogic {
       setMatFile: (e) => { const f = e.target.files && e.target.files[0]; if (f) set({ matDraft: { ...md, file: f.name, t: md.t || f.name.replace(/\.[^.]+$/, '') } }); },
       setMatT: (e) => set({ matDraft: { ...md, t: e.target.value } }), setMatUrl: (e) => set({ matDraft: { ...md, url: e.target.value } }),
       noteMods, noteModName: nd.mod < 0 ? 'Sobre o curso todo' : sel.mods[nd.mod], noteDraft: nd, noteList, noNotes: !noteList.length, addNote,
-      setNoteTxt: (e) => set({ noteDraft: { ...nd, txt: e.target.value } }), setNoteTime: (e) => set({ noteDraft: { ...nd, time: e.target.value } }),
-      sumText: s.sum[sel.id] || '', setSum: (e) => set({ sum: { ...s.sum, [sel.id]: e.target.value } }), genSum,
+      setNoteTxt: (e) => set({ noteDraft: { ...nd, txt: e.target.value } }),
+      sumText: s.sum[sel.id] || '', setSum: (e) => set({ sum: { ...s.sum, [sel.id]: e.target.value } }),
       modes, modeMods: mode === 'modulos', modePct: mode === 'pct', modeHrs: mode === 'horas', mods,
       selPct: s.pct[sel.id] || 0, selHrs: s.hrs[sel.id] || 0,
       setPct: (e) => this.studied({ pct: { ...s.pct, [sel.id]: Number(e.target.value) } }),

@@ -4,6 +4,20 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.4.2-prototipo] - 2026-12-30
+
+Fase 1 de "Produtividade no trabalho" na LIA e fim das marcações de tempo.
+
+#### Adicionado
+- Progresso lido dentro do player da Orango: 33% do pacote, 3 de 13 atividades. Na LIA, os módulos 1 e 2 (abertura e Fase 1) ficaram concluídos (C28).
+- A conquista da Fase 1 (o PDF baixado pelo Pedro) entrou como material do curso, com o selo "Conquista da fase baixada" (C28).
+- A Luz da LIA acende com o dia de estudo real de 30/12/2026.
+- Anotações do módulo 2 (Fase 1) e resumo do curso escritos pelo Claude a partir do conteúdo da fase, com o selo "Escrito pelo Claude" (C29).
+
+#### Removido
+- Marcações de tempo nos vídeos e o campo "Trecho do vídeo" nas anotações (C27).
+- Botão "Gerar rascunho com IA": o resumo agora é escrito pelo Claude (C29).
+
 ### [cursos-v0.4.1-prototipo] - 2026-12-30
 
 Materiais de "Produtividade no trabalho" lidos de dentro do curso.
