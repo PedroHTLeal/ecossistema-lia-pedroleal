@@ -27,11 +27,12 @@ export function CartaoHq({ h }: { h: Hq }) {
           <span className="info">Sem oferta encontrada</span>
         )
       ) : null}
-      {h.situacao !== 'tenho' && h.frete_trabalho != null ? (
+      {h.situacao !== 'tenho' && h.frete_trabalho != null && h.preco_livraria != null ? (
         <span className="info">
-          Frete Martins Fontes: {Number(h.frete_trabalho) === Number(h.frete_casa)
-            ? `${reais(Number(h.frete_casa))} (trabalho ou casa)`
-            : `trabalho ${reais(Number(h.frete_trabalho))}, casa ${reais(Number(h.frete_casa))}`}
+          Na Martins Fontes, com frete:{' '}
+          {Number(h.frete_trabalho) === Number(h.frete_casa)
+            ? `${reais(Number(h.preco_livraria) + Number(h.frete_casa))} (trabalho ou casa)`
+            : `trabalho ${reais(Number(h.preco_livraria) + Number(h.frete_trabalho))}, casa ${reais(Number(h.preco_livraria) + Number(h.frete_casa))}`}
         </span>
       ) : null}
     </Link>

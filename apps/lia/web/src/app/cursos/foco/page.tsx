@@ -53,7 +53,7 @@ export default async function Foco() {
         <h2>Como o foco cresce</h2>
         <div className="grade" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))' }}>
           {ESTAGIOS.map(([, nome, faixa], i) => (
-            <div key={nome} className="painel-branco" style={{ padding: 16, borderColor: i === ti ? '#0192FF' : undefined, borderWidth: i === ti ? 2 : 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div key={nome} className="painel-branco" style={{ padding: 16, borderColor: i === ti ? '#00A884' : undefined, borderWidth: i === ti ? 2 : 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={{ width: 64, height: 64, borderRadius: 12, background: '#071A3D', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <img src={lupa(i)} alt="" width={48} height={48} />
               </span>

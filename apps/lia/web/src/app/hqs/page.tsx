@@ -48,7 +48,7 @@ export default async function Hqs({ searchParams }: PageProps<'/hqs'>) {
       {pedido && noPedido.length === pedido.hqs.length ? (
         <section className="painel-branco hq-pedido">
           <h2>Tudo num pedido só, na Martins Fontes</h2>
-          <p className="suave">As {noPedido.length} HQs da sua lista que a loja vende: {reais(valorPedido)} em livros.</p>
+          <p className="suave">{noPedido.length} HQs da sua lista, simuladas em {data(pedido.em)}: {reais(valorPedido)} em livros.</p>
           <ul className="hq-resumo">
             {DESTINOS.map((d) => (
               <li key={d.nome}>
@@ -59,7 +59,7 @@ export default async function Hqs({ searchParams }: PageProps<'/hqs'>) {
             ))}
           </ul>
           <p className="info">
-            Uma a uma, o frete para o trabalho somaria {reais(separado)}. Simulado em {data(pedido.em)}. O prazo do pedido é o do livro que mais demora.
+            Uma a uma, o frete para o trabalho somaria {reais(separado)}. O prazo do pedido é o do livro que mais demora.
             Os preços da loja podem ser mais altos que os da Estante Virtual, que não entra nesta conta.
           </p>
         </section>

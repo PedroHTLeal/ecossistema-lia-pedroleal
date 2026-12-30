@@ -4,14 +4,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## HQs
 
-### [hqs-v0.1.0] - 2026-12-30
-
-#### Adicionado
-- Estante em `/hqs` com as abas "Quero comprar" e "Já tenho", a começar pela lista de desejos (G15).
-- Página de cada HQ com os preços comparados, o mais em conta em destaque, a editora e imagens do livro.
-
-## LIA (site)
-
 ### [hqs-v0.2.0] - 2026-12-30
 
 #### Adicionado
@@ -20,6 +12,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 #### Alterado
 - HQs em azul claro e Cursos em verde.
+
+### [hqs-v0.1.0] - 2026-12-30
+
+#### Adicionado
+- Estante em `/hqs` com as abas "Quero comprar" e "Já tenho", a começar pela lista de desejos (G15).
+- Página de cada HQ com os preços comparados, o mais em conta em destaque, a editora e imagens do livro.
+
+## LIA (site)
 
 ### [lia-v0.2.0] - 2026-12-30
 

@@ -267,3 +267,5 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .hq-cartao:hover .hq-capa { box-shadow: 0 12px 26px rgba(7, 26, 61, 0.22); }
 .hq-selo { position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: 99px; background: #006b54; color: #fff; font-size: 12px; font-style: normal; font-weight: 800; }
 @media (prefers-reduced-motion: no-preference) { .hq-capa { transition: translate 0.2s ease, box-shadow 0.2s ease; } .hq-cartao:hover .hq-capa { translate: 0 -6px; } }
+.casca .semana span.sim, .casca .semana span.hoje { border-color: #5fd3b5; box-shadow: none; }
+.casca .cartao-foco[aria-current] { border-color: #5fd3b5; }

@@ -31,7 +31,7 @@ export default async function LayoutApp({ children }: LayoutProps<'/cursos'>) {
         </CartaoFoco>
         <Menu
           itens={[
-            { href: '/cursos', rotulo: 'Painel', cor: '#0192FF' },
+            { href: '/cursos', rotulo: 'Painel', cor: '#00A884' },
             { href: '/cursos/lista', rotulo: 'Cursos', cor: '#00A884', contagem: String(d.abertos.length) },
           ]}
         />
