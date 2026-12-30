@@ -4,7 +4,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## HQs
 
-### [hqs-v0.1.0] - não lançado
+### [hqs-v0.1.0] - 2026-12-30
 
 #### Adicionado
 - Estante em `/hqs` com as abas "Quero comprar" e "Já tenho", a começar pela lista de desejos (G15).
@@ -12,7 +12,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## LIA (site)
 
-### [lia-v0.1.0] - não lançado
+### [lia-v0.1.0] - 2026-12-30
 
 Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 
@@ -26,9 +26,9 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 
 ## Cursos
 
-### [cursos-v1.0.0] - não lançado
+### [cursos-v1.0.0] - 2026-12-30
 
-Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados. Já foi publicada na Vercel, mas só será lançada (com a tag) depois de conferida no ar.
+Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados.
 
 #### Adicionado
 - App em Next.js com dados no Supabase (G3, G11). Hoje o código fica em `apps/lia/web`, nas rotas `/cursos` (G12).
