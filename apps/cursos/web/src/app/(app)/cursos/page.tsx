@@ -8,12 +8,11 @@ export default async function Cursos({ searchParams }: PageProps<'/cursos'>) {
   const temaSel = typeof sp.tema === 'string' && TEMAS.some((t) => t.id === sp.tema) ? sp.tema : 'todos';
   const aba = sp.aba === 'concluidos' ? 'concluidos' : 'lista';
   const d = await carregar();
-  const noTema = <T extends { tema: { id: string } } | { cor: { id: string } }>(x: T) =>
-    temaSel === 'todos' || ('tema' in x ? x.tema.id : x.cor.id) === temaSel;
+  const noTema = (id: string) => temaSel === 'todos' || id === temaSel;
 
-  const abertos = d.abertos.filter(noTema);
-  const concluidos = d.concluidos.filter(noTema);
-  const outros = d.outrosCerts.filter(noTema);
+  const abertos = d.abertos.filter((c) => noTema(c.tema.id));
+  const concluidos = d.concluidos.filter((c) => noTema(c.tema.id));
+  const outros = d.outrosCerts.filter((k) => noTema(k.tema));
   const link = (mud: { tema?: string; aba?: string }) => {
     const q = new URLSearchParams();
     const t = mud.tema ?? temaSel, a = mud.aba ?? aba;

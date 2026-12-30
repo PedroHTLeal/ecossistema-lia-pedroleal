@@ -26,6 +26,8 @@ export const carregar = cache(async () => {
     data: { user },
   } = await sb.auth.getUser();
   if (!user) redirect('/entrar');
+  const { data: ehDono } = await sb.rpc('lia_eh_dono');
+  if (!ehDono) redirect('/entrar?erro=acesso');
   const [cursos, modulos, certs, dias, leitura] = await Promise.all([
     sb.from('cursos').select('*').neq('situacao', 'dispensada').order('ordem'),
     sb.from('modulos').select('curso_id, posicao, titulo, concluido').order('posicao'),

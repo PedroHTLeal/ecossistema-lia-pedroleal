@@ -57,7 +57,9 @@ export default async function Curso({ params }: PageProps<'/cursos/[id]'>) {
             {fonte}
           </p>
           {c.modulos.length ? (
-            c.modulos.map((m) => (
+            c.modulos.map((m) => {
+              const atual = c.pct > 0 && !m.concluido && m.posicao === (c.modulos.find((x) => !x.concluido)?.posicao ?? -1);
+              return (
               <div key={m.posicao} className={'modulo' + (m.concluido ? ' feito' : '')}>
                 <span className="marca-mod" style={{ background: m.concluido ? '#00A884' : '#FFFFFF', color: m.concluido ? '#FFFFFF' : '#5A6170', border: m.concluido ? 0 : '1.5px solid #D5DCE7' }}>
                   {m.concluido ? '✓' : m.posicao}
@@ -66,9 +68,10 @@ export default async function Curso({ params }: PageProps<'/cursos/[id]'>) {
                   <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.1em' }} className="suave">MÓDULO {m.posicao}</span>
                   <span style={{ fontWeight: 600 }}>{m.titulo}</span>
                 </span>
-                <span style={{ fontSize: 12.5, fontWeight: 700, color: m.concluido ? '#006B54' : '#5A6170' }}>{m.concluido ? '✓ Concluído' : 'A fazer'}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 700, color: m.concluido ? '#006B54' : atual ? '#0070D1' : '#5A6170' }}>{m.concluido ? '✓ Concluído' : atual ? 'Em andamento' : 'A fazer'}</span>
               </div>
-            ))
+              );
+            })
           ) : (
             <p className="suave">Os módulos aparecem depois da matrícula.</p>
           )}

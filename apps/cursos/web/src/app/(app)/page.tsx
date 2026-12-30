@@ -7,13 +7,14 @@ export default async function Painel() {
   const d = await carregar();
   const { seguidos, ti, estudouHoje } = d.foco;
   const proximo = ESTAGIOS.find(([min]) => min > seguidos);
-  const emAndamento = d.abertos.filter((c) => c.matriculado).length;
+  const emAndamento = d.abertos.filter((c) => c.pct > 0).length;
+  const matriculados = d.abertos.filter((c) => c.matriculado).length;
   const retomar = d.abertos.find((c) => c.matriculado && c.pct < 100);
   const lista = d.abertos.slice(0, 3);
   const hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).toUpperCase();
   const chips = [
     { t: emAndamento ? `${emAndamento} ${emAndamento === 1 ? 'curso em andamento' : 'cursos em andamento'}` : 'Nenhum curso em andamento', bg: '#E6F2FF', cor: '#0062B8' },
-    { t: `${d.abertos.length - emAndamento} para se matricular`, bg: '#F0F3F8', cor: '#3A4150' },
+    { t: `${d.abertos.length - matriculados} para se matricular`, bg: '#F0F3F8', cor: '#3A4150' },
     { t: `${d.concluidos.length} ${d.concluidos.length === 1 ? 'concluído' : 'concluídos'} na LIA`, bg: '#DDF7EF', cor: '#006B54' },
     { t: `${d.certificados.length} certificados`, bg: '#FFE3EE', cor: '#B8124E' },
   ];

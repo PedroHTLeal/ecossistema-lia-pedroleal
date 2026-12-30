@@ -19,7 +19,7 @@ export async function supabaseServidor() {
   });
 }
 
-// Chave de serviço: só no servidor, para registrar o dono no primeiro login (G7).
+// Chave de serviço: só no servidor, para registrar o dono no primeiro login (G11).
 export function supabaseAdmin() {
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false },

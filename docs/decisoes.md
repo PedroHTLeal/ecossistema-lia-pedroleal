@@ -14,7 +14,7 @@ Quando uma decisão mudar, atualize aqui. Não apague a antiga: marque como ~~su
 | G5 | Repositório público. Não commitar telefone, e-mail, documentos ou outros dados pessoais. | O repositório pode ser visto por qualquer pessoa. | 2026-12-30 |
 | G6 | Versões por app, com tags `<app>-vX.Y.Z` e um CHANGELOG. | Organização por versões, pedida pelo Pedro. | 2026-12-30 |
 | G5a | Exceções à G5, aprovadas pelo Pedro: o nome dele e a lista real de certificados (que já estão no currículo público) podem ficar no repositório, e os commits continuam assinados com o e-mail dele. | Decisão do Pedro. | 2026-12-30 |
-| G7 | App real: o código fica em `apps/<app>/web` (Next.js), os dados num projeto Supabase "lia" no plano grátis, e o app no ar pela Vercel, ligada ao GitHub. O endereço é provisório (`*.vercel.app`) até haver um domínio. Só o Pedro entra, com a conta Google dele. As chaves ficam só no `.env` local e nas variáveis da Vercel: o Claude não digita chaves, e quem cola é o Pedro. As leituras agendadas continuam no computador do Pedro e passam a gravar no Supabase. | Pedro aprovou o plano ("Pode seguir"), inclusive a criação do Supabase e da Vercel pelo Chrome dele. Os detalhes foram proposta do Claude. | 2026-12-30 |
+| G11 | App real: o código fica em `apps/<app>/web` (Next.js), os dados num projeto Supabase "lia" no plano grátis, e o app no ar pela Vercel, ligada ao GitHub. O endereço é provisório (`*.vercel.app`) até haver um domínio. Só o Pedro entra, com a conta Google dele. As chaves ficam só no `.env` local e nas variáveis da Vercel: o Claude não digita chaves, e quem cola é o Pedro. As leituras agendadas continuam no computador do Pedro e passam a gravar no Supabase. | Pedro aprovou o plano ("Pode seguir"), inclusive a criação do Supabase e da Vercel pelo Chrome dele. Os detalhes foram proposta do Claude. | 2026-12-30 |
 | G8 | O repositório se chama `ecossistema-lia-pedroleal`. | Escolha do Pedro. | 2026-12-30 |
 | G9 | A marca da LIA é a lupa com rosto sorridente + a palavra "LIA" em letras grossas e arredondadas, em azul (#0192FF, medido no arquivo do logo) ou preto. Arquivo: `docs/marca/lia-logo.png`. | Logo enviado pelo Pedro. | 2026-12-30 |
 | G7 | Toda entrega passa pelo agente revisor antes de ser mostrada ao Pedro. | Pedido do Pedro, para que nada fuja do combinado. | 2026-12-30 |
@@ -78,3 +78,7 @@ Quando uma decisão mudar, atualize aqui. Não apague a antiga: marque como ~~su
 | v0.4 | Estudar pela LIA: atalho para começar ou continuar o curso e materiais salvos pelo Claude (C25) |
 | v0.5 | Currículo gerado a partir dos dados |
 | v0.6 | LinkedIn (link pré-preenchido e rascunho de post) |
+| v1.0 | App real: base, login, Painel, Cursos com Concluídos, progresso automático e Foco da LIA (C43) |
+| v1.1 | App real: materiais e resumos com mapas (C43) |
+| v1.2 | App real: certificados no Drive (C43) |
+| v1.3 | App real: currículo e LinkedIn automáticos (C43) |
