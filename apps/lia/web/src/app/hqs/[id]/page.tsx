@@ -57,16 +57,18 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
       {h.imagens.length ? (
         <section className="painel-branco">
           <h2>Por dentro</h2>
-          <p className="info">Imagens publicadas pela livraria: podem ser páginas do miolo ou a contracapa.</p>
+          <p className="info">Páginas do miolo publicadas pela livraria.</p>
           <div className="hq-paginas">
             {h.imagens.map((src, i) => (
               <a key={src} href={src} target="_blank" rel="noopener noreferrer">
-                <img src={src} alt={`Imagem ${i + 1} de ${h.titulo}`} loading="lazy" />
+                <img src={src} alt={`Página ${i + 1} de ${h.titulo}`} loading="lazy" />
               </a>
             ))}
           </div>
         </section>
-      ) : null}
+      ) : (
+        <p className="suave">Ainda não achei páginas do miolo desta HQ.</p>
+      )}
     </>
   );
 }
