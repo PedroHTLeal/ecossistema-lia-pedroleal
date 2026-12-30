@@ -4,6 +4,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.4-prototipo] - 2026-12-30
+
+Certificado novo vai sozinho para o currículo e o LinkedIn.
+
+#### Alterado
+- O certificado de curso concluído é baixado sem perguntar (C38) e entra direto no currículo público e no LinkedIn, como certificação e sem post (C39). Os textos da tela Currículo e da parte "No LinkedIn" deixaram de pedir o OK.
+- As leituras agendadas fazem esses passos sozinhas (C38, C39).
+
+#### Adicionado
+- O certificado "Produtividade no trabalho com eficiência e organização" na galeria, no currículo e no LinkedIn.
+
 ### [cursos-v0.6.3-prototipo] - 2026-12-30
 
 Resumos visuais e certificados conferidos com o LinkedIn.

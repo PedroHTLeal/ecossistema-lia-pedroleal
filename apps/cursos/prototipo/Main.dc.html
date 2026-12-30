@@ -583,7 +583,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
               <button class="lift" onClick="{{sendCv}}" style="align-self: flex-start; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14.5px">Pedir ao Claude para atualizar</button>
             </sc-if>
             <a class="lift" href="URL_DO_CURRICULO" target="_blank" rel="noopener" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #071A3D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Abrir o currículo ↗</a>
-            <p style="margin: 0; font-size: 12.5px; color: #5A6170">O currículo é uma página pública. Antes de publicar a mudança, o Claude mostra a linha nova e espera o seu OK no chat. Depois ele reexporta o PDF do Drive, para o botão "Baixar / Imprimir PDF" ficar igual.</p>
+            <p style="margin: 0; font-size: 12.5px; color: #5A6170">Quando um certificado sai, o Claude coloca a linha nova no currículo público e salva a certificação no seu LinkedIn, sem post (C39). O PDF do Drive, do botão "Baixar / Imprimir PDF", ele não consegue gerar de novo: ele avisa quando esse PDF fica desatualizado.</p>
           </section>
         </div>
       </sc-if>
@@ -664,7 +664,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
             <a class="lift" href="{{viewer.liAdd}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #0A66C2; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Adicionar ao perfil ↗</a>
-            <span style="font-size: 12.5px; color: #5A6170">Abre o LinkedIn com nome, instituição e data já preenchidos. Você confere e salva.</span>
+            <span style="font-size: 12.5px; color: #5A6170">Quando o certificado sai, o Claude já salva a certificação no seu perfil (C39). Este botão abre o mesmo formulário preenchido, se precisar.</span>
           </div>
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3A4150">Rascunho do post
             <textarea rows="6" value="{{viewer.liPost}}" onChange="{{viewer.setLiPost}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14px/1.55 'Plus Jakarta Sans', sans-serif; color: #1A1F2B; resize: vertical"></textarea>
@@ -673,7 +673,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             <button class="lift" onClick="{{viewer.copyLi}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #C9D2DF; background: #FFFFFF; color: #071A3D; font-weight: 700; font-size: 14px">Copiar texto</button>
             <a class="lift" href="{{viewer.liShare}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #071A3D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Abrir o post no LinkedIn ↗</a>
           </div>
-          <p style="margin: 0; font-size: 12.5px; color: #5A6170">O LinkedIn não deixa apps pessoais publicarem por você, então o último clique é sempre seu (C8). Anexe a imagem do certificado no post, se quiser.</p>
+          <p style="margin: 0; font-size: 12.5px; color: #5A6170">A certificação o Claude salva sozinho, sem post (C39). O post é opcional e sempre seu: o Claude não publica nada (C8). Anexe a imagem do certificado, se quiser.</p>
         </section>
       </div>
     </div>
@@ -868,7 +868,7 @@ const SUGS = [
   { id: 's-equipes', t: 'Gestão de Equipes Híbridas e Desafios para a Cultura Organizacional', inst: EV, who: 'Enap', theme: 'lider', h: 25, cover: '/_blob/b7cbbe0573ddafbe413d953f348f8b4d', tags: ['cultura', 'equipes'], url: 'https://www.escolavirtual.gov.br/cursos/gestao-de-equipes-hibridas-e-desafios-para-a-cultura-organizacional', desc: 'Gerir equipes híbridas e cuidar da cultura organizacional.', ex: { rating: '4,8', votes: 32, launch: '04/08/2023', pub: 'Gestores e quem trabalha com equipes' }, why: 'Combina com Desenvolvendo Times de Alta Performance e com o seu trabalho de treinar equipes.' }
 ];
 const CERTS = [
-  { t: 'Produtividade no trabalho com eficiência e organização', cid: 'prod', img: '/_blob/a5dda1fee9f727c84eec3bf09ae6f2a0', pdf: '/_blob/25ca1d47c4aa2b123612342ac8c7aaaf', file: 'Certificado - Produtividade no trabalho (Orango).pdf', inst: OR, date: 'dez. 2026', h: 10, theme: 'gestao', novo: true },
+  { t: 'Produtividade no trabalho com eficiência e organização', cid: 'prod', img: '/_blob/a5dda1fee9f727c84eec3bf09ae6f2a0', pdf: '/_blob/25ca1d47c4aa2b123612342ac8c7aaaf', file: 'Certificado - Produtividade no trabalho (Orango).pdf', inst: OR, date: 'dez. 2026', h: 10, theme: 'gestao', li: true },
   { t: 'Produtividade turbinada: como potencializar suas atividades com IA', img: '/_blob/f23837d26c38b64479a169beb7179c63', inst: OR, date: 'dez. 2026', theme: 'ia', li: true },
   { t: 'Desvendando a inteligência artificial', img: '/_blob/d212fe514b2081eb77c46fc3f70b0d6d', inst: OR, date: 'dez. 2026', theme: 'ia', li: true },
   { t: 'Sistemas com IA: do protótipo ao agente', img: '/_blob/1611e7b0f5c5796da9dd027d628f4077', inst: 'CESAR School', date: 'ago. 2026', theme: 'ia', li: true },
@@ -1085,9 +1085,9 @@ class Component extends DCLogic {
     const foraN = certs.filter((k) => k.cvFora).length;
     const cvLines = certs.filter((k) => !k.cvFora).map((k) => ({ t: k.t, inst: k.inst === 'Participação' ? 'participação' : k.inst, date: k.date, isNew: !k.inCv, tag: s.cvQueue.includes(k.id) ? 'NA FILA' : 'NOVO', tagBg: s.cvQueue.includes(k.id) ? '#FFE58A' : '#9CC9FF' }));
     const cv = cvPendN ? { badge: cvPendN + (cvPendN === 1 ? ' CERTIFICADO NOVO' : ' CERTIFICADOS NOVOS'), ink: '#0062B8', bg: '#E6F2FF', title: cvPendN === 1 ? 'Um certificado ainda não está no currículo' : cvPendN + ' certificados ainda não estão no currículo', text: 'Eles aparecem na prévia com a marca NOVO, já na posição certa.', canSend: true }
-      : cvQN ? { badge: 'NA FILA', ink: '#7A5A00', bg: '#FFF4CC', title: 'O Claude vai atualizar o currículo', text: 'Na próxima vez que trabalhar no LIA, ele mostra as linhas novas no chat, espera o seu OK, atualiza a página e o PDF do Drive.', canSend: false }
+      : cvQN ? { badge: 'NA FILA', ink: '#7A5A00', bg: '#FFF4CC', title: 'O Claude vai atualizar o currículo', text: 'Na próxima vez que trabalhar no LIA, ele coloca as linhas novas no currículo público e avisa se o PDF do Drive ficar desatualizado.', canSend: false }
       : { badge: 'TUDO EM DIA', ink: '#006B54', bg: '#DDF7EF', title: 'O currículo está em dia', text: 'Os ' + cvLines.length + ' certificados escolhidos para o currículo já estão lá' + (foraN ? ' (' + foraN + ' fica fora por escolha sua).' : '.') + ' Quando um certificado novo entrar, ele aparece aqui.', canSend: false };
-    const sendCv = () => this.toast('Pedido anotado', 'O Claude atualiza o currículo e te pede o OK antes.', { cvQueue: s.cvQueue.concat(cvPend.map((k) => k.id)) });
+    const sendCv = () => this.toast('Pedido anotado', 'O Claude coloca no currículo público na próxima vez que trabalhar no LIA.', { cvQueue: s.cvQueue.concat(cvPend.map((k) => k.id)) });
     const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
       const th = theme(g.theme);
       return { ...g, instShort: g.inst === OR ? 'SENAC' : 'EV.G', color: th.color, ink: th.ink, tint: th.tint,
