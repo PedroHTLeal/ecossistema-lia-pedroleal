@@ -4,6 +4,23 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.1-prototipo] - 2026-12-30
+
+Resumo pronto, sem anotações.
+
+#### Alterado
+- A aba "Anotações e resumo" virou "Resumo": objetivo do curso e, por módulo, objetivo, principais pontos e conceitos com o significado, tudo escrito pelo Claude a partir das aulas e dos PDFs (C33).
+- Objetivo do curso e resumo da abertura escritos a partir das aulas.
+- Resumos das Fases 1, 2 e 3. Na Fase 3 entram os hacks de neurociência e os 7 hábitos das pessoas altamente eficazes.
+- Progresso lido na Orango: 66% do pacote, 9 de 13 atividades. Na LIA, 3 de 5 módulos, com a Fase 3 em andamento.
+- O PDF da Fase 2 entrou como arquivo do curso, e os materiais em PDF ganharam o título de verdade.
+
+#### Removido
+- Campo de anotação, lista de anotações e campo de resumo (C33).
+
+#### Corrigido
+- Erro "Cannot access 'rsReady' before initialization", que impedia a página de abrir.
+
 ### [cursos-v0.6.0-prototipo] - 2026-12-30
 
 LinkedIn a partir dos certificados.

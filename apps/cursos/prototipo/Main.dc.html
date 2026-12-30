@@ -339,39 +339,41 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         </sc-if>
 
         <sc-if value="{{tabNotas}}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-            <section style="flex: 2 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
-              <h2 style="font-size: 19px; font-weight: 800">Anotações</h2>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px">
-                <sc-for list="{{noteMods}}" as="n" hint-placeholder-count="4"><button onClick="{{n.pick}}" aria-pressed="{{n.on}}" title="{{n.name}}" style="{{n.style}}">{{n.label}}</button></sc-for>
-              </div>
-              <span style="font-size: 13px; font-weight: 600; color: #3A4150">{{noteModName}}</span>
-              <textarea rows="4" placeholder="O que você aprendeu, uma dúvida, uma ideia para aplicar…" aria-label="Anotação" value="{{noteDraft.txt}}" onChange="{{setNoteTxt}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14.5px/1.5 'Plus Jakarta Sans', sans-serif; resize: vertical"></textarea>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-
-                <button class="lift" onClick="{{addNote}}" style="margin-left: auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px">Salvar anotação</button>
-              </div>
-              <sc-if value="{{noNotes}}" hint-placeholder-val="{{ false }}">
-                <p style="margin: 0; padding: 16px; border-radius: 12px; background: #F6F8FB; color: #5A6170; font-size: 14px">Nenhuma anotação ainda. Escolha o módulo e escreva a primeira.</p>
-              </sc-if>
-              <sc-for list="{{noteList}}" as="n" hint-placeholder-count="2">
-                <div class="rise" style="border-left: 4px solid {{sel.color}}; background: #F6F8FB; border-radius: 0 12px 12px 0; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start">
-                  <span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
-                    <span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: #5A6170">{{n.modLabel}}<span style="font-weight: 600">· {{n.when}}</span><sc-if value="{{n.auto}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: #0062B8; background: #E6F2FF; padding: 1px 8px; border-radius: 99px">Escrito pelo Claude</span></sc-if></span>
-                    <span style="font-size: 14.5px; white-space: pre-wrap">{{n.txt}}</span>
-                  </span>
-                  <button onClick="{{n.remove}}" aria-label="Remover anotação" style="width: 34px; height: 34px; border: 0; background: transparent; color: #5A6170; font-size: 17px">×</button>
+          <div style="display: flex; flex-direction: column; gap: 18px">
+            <section style="background: {{sel.tint}}; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 12px; font-weight: 800; letter-spacing: .12em; color: {{sel.ink}}">OBJETIVO DO CURSO</span>
+              <p style="margin: 0; font-size: 16px; color: #1A1F2B">{{rs.objetivo}}</p>
+              <span style="font-size: 12.5px; color: #4A5160">Escrito pelo Claude a partir das aulas e dos materiais do curso. A cada fase que você concluir, o resumo dela aparece aqui pronto. Você não precisa anotar nada.</span>
+            </section>
+            <sc-for list="{{rs.mods}}" as="m" hint-placeholder-count="3">
+              <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap">
+                  <h2 style="font-size: 18px; font-weight: 800">{{m.label}}</h2>
+                  <span style="font-size: 11.5px; font-weight: 700; color: {{m.ink}}; background: {{m.bg}}; padding: 3px 10px; border-radius: 99px">{{m.badge}}</span>
                 </div>
-              </sc-for>
-            </section>
-            <section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
-                <h2 style="font-size: 19px; font-weight: 800">Resumo</h2>
-                <span style="font-size: 12px; font-weight: 700; color: #5A6170">escrito pelo Claude · você pode editar</span>
-              </div>
-              <textarea rows="10" placeholder="Seu resumo do curso, com as suas palavras." aria-label="Resumo do curso" value="{{sumText}}" onChange="{{setSum}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14px/1.55 'Plus Jakarta Sans', sans-serif; resize: vertical"></textarea>
-              <p style="margin: 0; font-size: 12.5px; color: #5A6170">O Claude escreve e atualiza este resumo a cada fase que você conclui. Você pode editar à vontade.</p>
-            </section>
+                <sc-if value="{{m.ready}}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-direction: column; gap: 14px">
+                    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #5A6170">OBJETIVO</span><p style="margin: 0; color: #1A1F2B">{{m.objetivo}}</p></div>
+                    <sc-if value="{{m.hasPontos}}" hint-placeholder-val="{{ true }}">
+                      <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #5A6170">PRINCIPAIS PONTOS</span>
+                        <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; color: #1A1F2B">
+                          <sc-for list="{{m.pontos}}" as="t" hint-placeholder-count="4"><li>{{t.txt}}</li></sc-for>
+                        </ul></div>
+                    </sc-if>
+                    <sc-if value="{{m.hasConceitos}}" hint-placeholder-val="{{ true }}">
+                      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #5A6170">CONCEITOS E SIGNIFICADOS</span>
+                        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px">
+                          <sc-for list="{{m.conceitos}}" as="c" hint-placeholder-count="4"><div style="background: #F6F8FB; border-radius: 12px; padding: 12px 14px"><dt style="font-weight: 800; color: {{sel.ink}}">{{c.termo}}</dt><dd style="margin: 4px 0 0; font-size: 14px; color: #3A4150">{{c.sig}}</dd></div></sc-for>
+                        </dl></div>
+                    </sc-if>
+                    <span style="font-size: 12px; color: #5A6170">Fonte: {{m.fonte}}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{m.waiting}}" hint-placeholder-val="{{ false }}">
+                  <p style="margin: 0; color: #5A6170">O resumo entra aqui quando você concluir este módulo.</p>
+                </sc-if>
+              </section>
+            </sc-for>
           </div>
         </sc-if>
 
@@ -674,7 +676,7 @@ const META = { [OR]: { modal: 'Online, autoinstrucional', cert: 'Sim, certificad
 // enrolled: lido na plataforma em SYNC. done: módulos concluídos lidos na plataforma.
 // start: link direto para estudar (lido na plataforma). Na Orango, o curso é um pacote único de aulas que reabre onde você parou.
 const COURSES = [
-  { id: 'prod', enrolled: true, done: 2, platform: '33% do pacote na Orango, 3 de 13 atividades (todas certas)', start: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
+  { id: 'prod', enrolled: true, done: 3, current: 3, platform: '66% do pacote na Orango, 9 de 13 atividades; Fase 3 em andamento', start: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', t: 'Produtividade no trabalho com eficiência e organização', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['produtividade', 'gestão do tempo'], url: 'https://orango.senac.br/inicio/cursos/produtividade-no-trabalho-com-eficiencia-e-organizacao/', desc: 'Organização e gestão do tempo para ganhar foco, priorizar tarefas e reduzir distrações no trabalho.', mods: ['Produtividade com eficiência e organização', 'Organização e planejamento de tarefas', 'Otimização do tempo no trabalho', 'Foco e redução de distrações', 'Produtividade com equilíbrio e bem-estar'] },
   { id: 'agil', t: 'Gestão ágil de projetos para resultados rápidos', inst: OR, who: 'Igor Costa Gomes', theme: 'gestao', h: 6, tags: ['scrum', 'kanban', 'ágil'], url: 'https://orango.senac.br/inicio/cursos/gestao-agil-de-projetos-para-resultados-rapidos/', desc: 'Práticas ágeis para se adaptar a mudanças, colaborar melhor e entregar valor mais rápido.', mods: ['Métodos tradicionais x ágeis', 'Explorando conceitos da agilidade', 'Técnicas e práticas para times ágeis', 'Gestão de produtos', 'Gestão de processos', 'Gerenciando expectativas', 'Cultura ágil', 'Principais certificações', 'Conteúdo extra'] },
   { id: 'gproj', t: 'Gestão de projetos na prática: eficiência e resultados', inst: OR, who: 'Vinicius Farah', theme: 'gestao', h: 10, tags: ['planejamento', 'prazos'], url: 'https://orango.senac.br/inicio/cursos/gestao-de-projetos-na-pratica-eficiencia-e-resultados/', desc: 'Planejar, organizar, executar e acompanhar projetos, controlando prazos e resultados.', mods: ['Fundamentos da gestão de projetos', 'Planejamento e execução', 'Monitoramento e acompanhamento de progresso', 'Produtividade, gestão do tempo e soluções criativas', 'Encerramento e melhoria contínua'] },
   { id: 'ianeg', t: 'IA para negócios: estratégias de automatização inteligente', inst: OR, who: 'Kaptiva', theme: 'ia', h: 6, tags: ['IA generativa', 'prompts'], url: 'https://orango.senac.br/inicio/cursos/ia-para-negocios-estrategias-de-automatizacao-inteligente/', desc: 'IA generativa para automatizar tarefas, ganhar produtividade e escrever prompts eficazes.', mods: ['Introdução à IA generativa', 'Como a IA funciona', 'Criando prompts eficazes', 'Onde aplicar no dia a dia', 'Comparativo entre ferramentas de IA'] },
@@ -695,27 +697,82 @@ const AUTO_MATS = {
     { id: 'a-prod-4', type: 'video', t: 'Fase 2 · Definindo prioridades com a Matriz de Eisenhower', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
     { id: 'a-prod-5', type: 'video', t: 'Fase 2 · Ferramentas para automação de tarefas repetitivas', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
     { id: 'a-prod-6', type: 'video', t: 'Fase 2 · Estratégia para equilibrar trabalho e descanso: Pomodoro', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
-    { id: 'a-prod-7', type: 'pdf', t: 'Fase 2 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-2.pdf', auto: true, autoDate: SYNC },
+    { id: 'a-prod-7', type: 'pdf', t: 'Fase 2 · Você no controle do tempo (Matriz de Eisenhower, Pomodoro, apps)', url: '/_blob/917dc98214ff2659dc77b7b5860064ce', file: 'senac-produtividade-no-trabalho-fase-2.pdf', auto: true, autoDate: SYNC, unlocked: true },
     { id: 'a-prod-8', type: 'video', t: 'Fase 3 · Foco é a chave (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
     { id: 'a-prod-9', type: 'video', t: 'Fase 3 · Estratégias para lidar com interrupções frequentes e manter a concentração (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
     { id: 'a-prod-10', type: 'video', t: 'Fase 3 · Desenvolvendo hábitos eficazes para aprimorar a produtividade', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
-    { id: 'a-prod-11', type: 'pdf', t: 'Fase 3 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-3.pdf', auto: true, autoDate: SYNC },
+    { id: 'a-prod-11', type: 'pdf', t: 'Fase 3 · Hacks para ativar o modo foco (neurociência e os 7 hábitos)', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-3.pdf', auto: true, autoDate: SYNC },
     { id: 'a-prod-12', type: 'video', t: 'Fase 4 · Ambiente que apoia (ou atrapalha) sua energia', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
     { id: 'a-prod-13', type: 'video', t: 'Fase 4 · Técnicas de mindfulness para reduzir estresse e aumentar produtividade (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', auto: true, autoDate: SYNC },
     { id: 'a-prod-14', type: 'pdf', t: 'Fase 4 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-4.pdf', auto: true, autoDate: SYNC }
   ]
 };
-// Anotações e resumo escritos pelo Claude a partir do conteúdo das fases concluídas (C29).
-const AUTO_NOTES = {
-  prod: [
-    { id: 'an-prod-2', mod: 1, auto: true, when: '30/12', txt: 'Objetivo da fase: sair do caos e ter método. Estruturar e priorizar tarefas, montar um planejamento semanal com ferramentas digitais e usar checklists e quadros visuais na rotina.' },
-    { id: 'an-prod-3', mod: 1, auto: true, when: '30/12', txt: 'GTD (Getting Things Done) em 5 passos: capturar tudo o que chega, clarificar o que cada item pede, organizar, refletir (revisar com frequência) e engajar (fazer). Ajuda a pensar com calma e entrar em foco.' },
-    { id: 'an-prod-4', mod: 1, auto: true, when: '30/12', txt: 'Kanban mostra o fluxo de trabalho, os gargalos e o que está travado (Trello, Asana). A to-do list serve para anotar rápido o que surge (Todoist, Google Tarefas).' },
-    { id: 'an-prod-5', mod: 1, auto: true, when: '30/12', txt: 'Método ABC para priorizar: A = grande impacto se não for feito a tempo; B = importante, mas com prazo ou sem impacto imediato; C = rotina ou menor impacto. Comece pelo A.' }
-  ]
-};
-const AUTO_SUM = {
-  prod: 'Resumo de Produtividade no trabalho com eficiência e organização (escrito pelo Claude, atualizado a cada fase)\n\nFase 1 · Organização e planejamento de tarefas\n- Ter método vale mais que motivação: capturar, organizar e priorizar antes de executar.\n- GTD: capturar, clarificar, organizar, refletir e engajar.\n- Kanban para ver o fluxo e os gargalos; to-do list para não perder o que surge.\n- Priorizar pelo método ABC, começando pelo que tem grande impacto.\n\nPróximas fases: entram aqui quando você concluir.'
+// Resumo do curso escrito pelo Claude a partir das aulas e dos materiais de cada fase concluída (C33). O Pedro não anota nada.
+const RESUMOS = {
+  prod: {
+    objetivo: 'Ao final, você será capaz de organizar e planejar as tarefas, otimizar o tempo para fugir da correria, reduzir distrações mesmo com notificações e interrupções, e unir produtividade e bem-estar para não "pifar" de cansaço.',
+    0: { fonte: 'abertura do curso na Orango', objetivo: 'Apresentar a jornada: um curso leve e interativo, com conceitos práticos de autores de produtividade, foco e desenvolvimento pessoal.',
+      pontos: ['O curso é uma expedição em 4 fases: organização e planejamento, otimização do tempo, foco e redução de distrações, e produtividade com bem-estar.',
+        'Cada fase termina com uma medalha e um PDF de resumo para baixar.',
+        'A história acompanha a Luana, recém-promovida, e você ajuda a personagem a resolver enigmas e desafios de cada fase.'],
+      conceitos: [['Produtividade sustentável', 'Fazer mais em menos tempo, do jeito que respeita quem você é e sem esgotar a saúde física e emocional.']] },
+    1: { fonte: 'aulas e PDF da Fase 1 na Orango. O curso só lista os 5 passos do GTD; o significado de cada passo é complemento do Claude', objetivo: 'Sair do caos e ter método: estruturar e priorizar as tarefas, montar um planejamento semanal com ferramentas digitais e usar checklists e quadros visuais na rotina.',
+      pontos: ['Método vem antes da motivação: primeiro capturar e organizar o que chega, depois executar.',
+        'Tirar as tarefas da cabeça e pôr num sistema ajuda a pensar com calma, decidir melhor e entrar em foco profundo (GTD).',
+        'Quadro visual (Kanban) mostra onde o trabalho trava; lista de tarefas (to-do list) guarda o que surge no dia.',
+        'Para escolher por onde começar, classifique as tarefas pelo método ABC e faça primeiro as do grupo A.'],
+      conceitos: [['GTD (Getting Things Done)', 'Método de organização em 5 etapas: capturar, clarificar, organizar, refletir e engajar.'],
+        ['Capturar', 'Registrar tudo o que chega (pedidos, ideias, pendências) num lugar só, para não depender da memória.'],
+        ['Clarificar', 'Decidir o que cada item pede: se é uma ação, qual é e para quando.'],
+        ['Organizar', 'Colocar cada item no lugar certo: lista de tarefas, agenda ou projeto.'],
+        ['Refletir', 'Revisar as listas com frequência para manter tudo atualizado.'],
+        ['Engajar', 'Executar, escolhendo a próxima ação com base no que foi organizado.'],
+        ['Kanban', 'Quadro em colunas (por exemplo, a fazer, fazendo e feito) que mostra o fluxo do trabalho. Apps: Trello e Asana.'],
+        ['Gargalo', 'Etapa em que o trabalho trava e se acumula. O Kanban ajuda a encontrar.'],
+        ['To-do list', 'Lista simples para anotar rápido o que surge e manter tudo sob controle. Apps: Todoist e Google Tarefas.'],
+        ['Método ABC', 'Prioridade em 3 grupos. A (crítico): grande impacto se não for feita a tempo. B (importante): relevante, mas com margem de prazo ou sem impacto imediato. C (desejável): rotina ou menor impacto.']] },
+    2: { fonte: 'aulas e PDF da Fase 2 na Orango', objetivo: 'Usar o tempo a seu favor: eliminar distrações e aumentar o foco, priorizar atividades por urgência e impacto e organizar pausas produtivas.',
+      pontos: ['Otimizar o tempo não é correr contra o relógio: é fazer cada minuto contar, equilibrando foco profundo e pausas.',
+        'Diante de cada pedido, pergunte: precisa ser feito por mim? É importante ou só urgente? Dá para planejar, delegar ou eliminar?',
+        'O que mais rende está no Quadrante 2 (importante, mas não urgente): reserve horários fixos na semana para isso, antes que vire emergência.',
+        'Automatize o que se repete (agendar reuniões, responder e-mails padrão) para sobrar tempo para o estratégico.',
+        'Confiar num sistema de organização libera a mente: a energia mental é limitada e precisa ser bem administrada.'],
+      conceitos: [['Matriz de Eisenhower', 'Classifica as tarefas por importância e urgência em 4 quadrantes. Frase-base: "o que é importante raramente é urgente, e o que é urgente nem sempre é importante".'],
+        ['1º quadrante: fazer agora', 'Importante e urgente.'],
+        ['2º quadrante: planejar', 'Importante, mas não urgente. É onde ficam as ações estratégicas.'],
+        ['3º quadrante: delegar', 'Urgente, mas pouco importante para você.'],
+        ['4º quadrante: eliminar', 'Nem importante nem urgente.'],
+        ['Modo reativo ("apagar incêndios")', 'Responder a tudo no impulso, sem critério de prioridade. Faz o importante ficar sempre para depois.'],
+        ['Técnica Pomodoro', 'Ciclos de 25 minutos de foco com micropausas de 5 a 10 minutos e, depois de quatro ciclos, uma pausa longa de 15 a 30 minutos. Reduz a exaustão mental, cria foco com prazo e divide tarefas grandes em partes menores.'],
+        ['Automação de tarefas', 'Usar ferramentas que fazem sozinhas o que antes era manual.'],
+        ['Calendly', 'Ferramenta para agendar reuniões automaticamente.'],
+        ['RescueTime', 'App que mede o tempo gasto em sites e apps, no computador e no celular.']] },
+    3: { fonte: 'aulas e PDF da Fase 3 na Orango (fase em andamento)', objetivo: 'Proteger o foco: minimizar interrupções, aplicar hacks de produtividade baseados em neurociência e montar uma rotina eficiente sem sobrecarga.',
+      pontos: ['A dificuldade de manter o foco tem explicação: notificações liberam dopamina, e o cérebro se distrai naturalmente depois de um esforço intenso.',
+        'Disciplina sozinha não basta: crie barreiras digitais (bloqueio de sites, notificações silenciadas, e-mail em horários definidos).',
+        'Nem toda distração vem da internet: combine com a equipe blocos de foco em que você só é interrompido em caso de urgência.',
+        'Medir antes de mudar: com o RescueTime, a Luana descobriu quase 3 horas por semana em redes sociais e e-mails não urgentes.',
+        'Produtividade de longo prazo vem de hábitos: metas claras, equilíbrio e foco no que tem impacto real, e não de parecer ocupado.'],
+      conceitos: [['Dopamina', 'Substância de prazer liberada a cada notificação ou clique interessante. Cria um ciclo vicioso de checagem difícil de romper.'],
+        ['Curva de atenção', 'O cérebro não mantém foco absoluto por horas: depois de um período de esforço, ele se distrai naturalmente.'],
+        ['Hacks de neurociência', 'Estratégias simples, baseadas no funcionamento do cérebro, para melhorar foco, memória e bem-estar.'],
+        ['Ritual de foco', 'Gatilho que avisa o cérebro que é hora de concentrar, como limpar a mesa, fechar abas e pôr os fones.'],
+        ['Picos de energia', 'Momentos do dia em que você rende mais. Reserve-os para as tarefas que exigem mais concentração.'],
+        ['Pausas inteligentes', 'Pausas curtas a cada 25 a 30 minutos de foco, para manter a energia e evitar o cansaço no fim do dia.'],
+        ['Context switching', 'Pular de uma tarefa para outra. Quebra a linha de raciocínio e custa tempo para voltar.'],
+        ['Resíduo de atenção', 'Cada interrupção exige de 20 a 25 minutos para o cérebro retomar o foco total.'],
+        ['Forest', 'App que une Pomodoro e gamificação: você planta uma árvore que cresce em 25 minutos de foco e morre se você abandonar a tarefa.'],
+        ['Freedom', 'App que bloqueia sites e apps de distração durante o horário de foco.'],
+        ['Os 7 hábitos das pessoas altamente eficazes', 'Conjunto de hábitos de Stephen Covey para agir com intenção e propósito, e não só resolver problemas.'],
+        ['1. Tenha proatividade', 'Antecipe entregas, proponha soluções e mostre autonomia.'],
+        ['2. Comece com o objetivo em mente', 'Defina metas claras e alinhe suas ações a elas.'],
+        ['3. Priorize o que é mais importante', 'Use métodos como a Matriz de Eisenhower para focar no que é estratégico.'],
+        ['4. Pense em ganhos mútuos', 'Busque soluções que beneficiem todos os envolvidos.'],
+        ['5. Pratique escuta ativa', 'Ouça com atenção para melhorar a comunicação e evitar conflitos.'],
+        ['6. Crie sinergia', 'Colabore com pessoas diversas para gerar ideias mais criativas.'],
+        ['7. Afine o instrumento', 'Cuide do seu bem-estar para manter a performance em alta.'],
+        ['Micro-hábitos', 'Pequenas pausas e ajustes frequentes na rotina que preservam a energia e evitam o esgotamento.']] }
+  }
 };
 const SUGS = [
   { id: 's-decisao', t: 'Tomada de decisão inteligente', inst: OR, who: 'Senac', theme: 'lider', h: 3, cover: '/_blob/dace567d7a5cf1afe505ed5c742e4f78', tags: ['decisão', 'comportamento'], url: 'https://orango.senac.br/inicio/cursos/tomada-de-decisao-inteligente/', desc: 'Tomar decisões mais eficazes diante de contextos complexos.', ex: { cat: 'Comportamento' }, why: 'Continua o que você fez em "Processo de Julgamento e Tomada de Decisões Responsáveis".' },
@@ -759,7 +816,7 @@ const MT = { link: ['Link', '#0192FF', IC.link], pdf: ['PDF', '#FF4F8B', IC.file
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 const fixUrl = (u) => { u = (u || '').trim(); return !u ? '' : /^https?:\/\//i.test(u) ? u : 'https://' + u; };
 // Aceita 12, 12:30 ou 1:02:30. Devolve o texto normalizado e os segundos, ou null.
-const EMPTY_NOTE = { mod: -1, txt: '' }, EMPTY_MAT = { type: 'link', t: '', url: '', file: '' };
+const EMPTY_MAT = { type: 'link', t: '', url: '', file: '' };
 const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
 const monthLabel = (m) => { const [y, mo] = (m || '').split('-').map(Number); return y && mo ? MESES[mo - 1] + ' ' + y : ''; };
 const monthKey = (label) => { const [m, y] = label.split(' '); return Number(y) * 100 + MESES.indexOf(m) + 1; };
@@ -780,7 +837,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: { ...AUTO_NOTES }, sum: { ...AUTO_SUM }, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, matDraft: EMPTY_MAT, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -825,7 +882,7 @@ class Component extends DCLogic {
         source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos' + (c.platform ? ' (' + c.platform + ').' : '.') + (nDone !== (c.done || 0) ? ' O que você marcou aqui vale até a próxima leitura.' : '') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
         sourceDot: enrolled ? '#00A884' : '#C2CBD8',
         rank: pct * 10 + (enrolled ? 5 : 0),
-        open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE }) };
+        open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT }) };
     };
     const active = all.map(deco).sort((a, b) => b.rank - a.rank);
     const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: true }))).map((k) => { const th = theme(k.theme);
@@ -852,7 +909,7 @@ class Component extends DCLogic {
       unit: days === 1 ? 'DIA' : 'DIAS',
       label: days === 0 ? 'Estude hoje para acender' : days === 1 ? '1 dia seguido' : days + ' dias seguidos',
       headline: days === 0 ? 'Bora acender a luz hoje, Pedro?' : 'Luz acesa, Pedro!',
-      text: days === 0 ? 'Estude hoje (avance no curso ou anote algo) e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
+      text: days === 0 ? 'Avance no curso hoje e a luz da LIA acende. A cada dia seguido de estudo, ela brilha mais.' : 'Você estudou hoje. Volte amanhã para a luz crescer: com 3 dias seguidos ela fica Acesa.',
       next: nextTier ? 'Faltam ' + (nextTier[0] - days) + (nextTier[0] - days === 1 ? ' dia' : ' dias') + ' para virar ' + nextTier[1] + '.' : 'Brilho máximo. Agora é manter.' };
     const today = new Date(), wd = (today.getDay() + 6) % 7;
     const week = WEEKDAYS.map((l, i) => ({ l, bg: i === wd && s.studiedToday ? '#0192FF' : 'rgba(255,255,255,.06)', border: i === wd ? '#4DB2FF' : 'rgba(255,255,255,.18)', shadow: i === wd && s.studiedToday ? '0 0 14px rgba(1,146,255,.8)' : 'none' }));
@@ -873,8 +930,8 @@ class Component extends DCLogic {
     });
     const sel = deco(all.find((c) => c.id === s.cid) || all[0]);
     const mode = s.mode[sel.id] || 'modulos', doneArr = s.done[sel.id] || [];
-    const matsArr = s.mats[sel.id] || [], notesArr = s.notes[sel.id] || [];
-    const tabs = [['geral', 'Visão geral'], ['materiais', 'Materiais' + (matsArr.length ? ' · ' + matsArr.length : '')], ['notas', 'Anotações e resumo' + (notesArr.length ? ' · ' + notesArr.length : '')], ['cert', 'Certificado']].map(([id, label]) => ({
+    const matsArr = s.mats[sel.id] || [];
+    const tabs = [['geral', 'Visão geral'], ['materiais', 'Materiais' + (matsArr.length ? ' · ' + matsArr.length : '')], ['notas', 'Resumo' + (sel.mods.some((_, i) => doneArr[i]) ? ' · ' + sel.mods.filter((_, i) => doneArr[i]).length : '')], ['cert', 'Certificado']].map(([id, label]) => ({
       label, on: s.tab === id, pick: () => set({ tab: id }), style: pill(s.tab === id, '#071A3D')
     }));
     const modes = [['modulos', 'Módulos'], ['pct', 'Porcentagem'], ['horas', 'Horas']].map(([id, label]) => ({
@@ -901,13 +958,10 @@ class Component extends DCLogic {
     const addMat = () => { const url = fixUrl(md.url);
       if (!md.t.trim() || (!url && !file)) return this.toast('Falta informação', canFile ? 'Preencha o título e o link, ou envie o arquivo.' : 'Preencha o título e o link do material.', {});
       this.toast('Material guardado', file ? file + ' vai para o seu Drive' : MT[md.type][0] + ' em ' + sel.t, putMats([{ id: 'm' + s.seq, type: md.type, t: md.t.trim(), url, file }].concat(matsArr), { matDraft: { ...EMPTY_MAT, type: md.type }, seq: s.seq + 1 })); };
-    const nd = s.noteDraft, modName = (i) => i < 0 ? 'Geral' : 'Módulo ' + (i + 1) + ' · ' + sel.mods[i];
-    const noteMods = [{ i: -1, label: 'Geral', name: 'Sobre o curso todo' }].concat(sel.mods.map((name, i) => ({ i, label: 'Módulo ' + (i + 1), name }))).map((n) => ({ ...n, on: nd.mod === n.i, pick: () => set({ noteDraft: { ...nd, mod: n.i } }), style: pill(nd.mod === n.i, sel.color) }));
-    const putNotes = (arr, extra) => ({ notes: { ...s.notes, [sel.id]: arr }, ...(extra || {}) });
-    const noteList = notesArr.map((n) => ({ ...n, modLabel: modName(n.mod), remove: () => set(putNotes(notesArr.filter((x) => x.id !== n.id))) }));
-    const addNote = () => { if (!nd.txt.trim()) return this.toast('Anotação vazia', 'Escreva algo antes de salvar.', {});
-      const when = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-      this.studied(putNotes([{ id: 'n' + s.seq, mod: nd.mod, txt: nd.txt.trim(), when }].concat(notesArr), { noteDraft: { ...EMPTY_NOTE, mod: nd.mod }, seq: s.seq + 1 }), 'Anotação salva', modName(nd.mod)); };
+    const rsData = RESUMOS[sel.id] || {};
+    const rs = { objetivo: rsData.objetivo || sel.desc, mods: sel.mods.map((name, i) => { const isDone = !!doneArr[i], isCur = sel.current === i && !!rsData[i], r = !isDone && !isCur ? null : i === 0 && !rsData[0] ? { fonte: 'abertura do curso', objetivo: 'Apresentar o curso e as fases. O conteúdo começa na Fase 1.', pontos: [], conceitos: [] } : rsData[i]; const ready = !!r;
+      return { label: 'Módulo ' + (i + 1) + ' · ' + name, ready, waiting: !ready, badge: ready ? (isDone ? 'Resumo pronto' : 'Em andamento · resumo do que já tem') : 'Ainda não concluído', ink: ready ? (isDone ? '#006B54' : '#7A5A00') : '#5A6170', bg: ready ? (isDone ? '#DDF7EF' : '#FFF4CC') : '#EEF1F6',
+        objetivo: r ? r.objetivo : '', fonte: r ? r.fonte : '', pontos: r ? r.pontos.map((txt) => ({ txt })) : [], hasPontos: !!(r && r.pontos.length), conceitos: r ? r.conceitos.map(([termo, sig]) => ({ termo, sig })) : [], hasConceitos: !!(r && r.conceitos.length) }; }) };
     const myCert = certs.find((k) => k.cid === sel.id);
     const startCert = (prefill) => set({ screen: 'certificados', cf: { file: '', img: '', pdf: '', reading: false, t: '', inst: '', month: '', h: '', theme: 'tec', fromName: false, ...prefill } });
     const selCert = myCert ? { has: true, none: false, hasImg: myCert.hasImg, isPdf: myCert.isPdf, img: myCert.img, open: myCert.open, line: myCert.inst + ' · ' + myCert.date + (myCert.h ? ' · ' + myCert.h + ' h' : '') }
@@ -981,9 +1035,7 @@ class Component extends DCLogic {
       matCanFile: canFile, matHasFile: !!file, matAccept: { pdf: 'application/pdf', slides: '.ppt,.pptx,.key,.odp,application/pdf', video: 'video/*' }[md.type] || '',
       setMatFile: (e) => { const f = e.target.files && e.target.files[0]; if (f) set({ matDraft: { ...md, file: f.name, t: md.t || f.name.replace(/\.[^.]+$/, '') } }); },
       setMatT: (e) => set({ matDraft: { ...md, t: e.target.value } }), setMatUrl: (e) => set({ matDraft: { ...md, url: e.target.value } }),
-      noteMods, noteModName: nd.mod < 0 ? 'Sobre o curso todo' : sel.mods[nd.mod], noteDraft: nd, noteList, noNotes: !noteList.length, addNote,
-      setNoteTxt: (e) => set({ noteDraft: { ...nd, txt: e.target.value } }),
-      sumText: s.sum[sel.id] || '', setSum: (e) => set({ sum: { ...s.sum, [sel.id]: e.target.value } }),
+      rs,
       modes, modeMods: mode === 'modulos', modePct: mode === 'pct', modeHrs: mode === 'horas', mods,
       selPct: s.pct[sel.id] || 0, selHrs: s.hrs[sel.id] || 0,
       setPct: (e) => this.studied({ pct: { ...s.pct, [sel.id]: Number(e.target.value) } }),
