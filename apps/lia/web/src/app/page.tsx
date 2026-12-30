@@ -4,6 +4,7 @@ import { carregar } from '@/lib/dados';
 import { carregarHqs } from '@/lib/hqs';
 import { lupa } from '@/lib/lia';
 import { sair } from '@/app/acoes';
+import { BoasVindas } from '@/components/boas-vindas';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,7 @@ export default async function Inicio() {
   ].join(' · ');
   return (
     <div className="inicio">
+      <BoasVindas />
       <header className="inicio-topo">
         <img src="/lia-logo.png" alt="LIA" width={110} style={{ height: 'auto' }} />
         <form action={sair}>

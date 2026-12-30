@@ -19,6 +19,7 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 #### Adicionado
 - Login novo no formato do Oráculo: conteúdo à esquerda e vitrine azul-marinho com a lupa da LIA em órbita à direita. Ele não fala de cursos.
 - Início da LIA, onde se escolhe entre Cursos e HQs.
+- Animação da LIA ficando feliz ao abrir o Início (G16).
 - Espaço próprio das HQs em `/hqs` (G13); a estante está em `hqs-v0.1.0`.
 - Entrada por e-mail e senha, só para o dono. O botão do Google aparece quando o provedor for ligado (G14).
 - Primeiro acesso e senha esquecida por link no e-mail, com a senha criada pelo próprio dono (G14).
