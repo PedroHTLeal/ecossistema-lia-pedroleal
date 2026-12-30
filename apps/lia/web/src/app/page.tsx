@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { exigirDono } from '@/lib/acesso';
 import { carregar } from '@/lib/dados';
+import { carregarHqs } from '@/lib/hqs';
 import { lupa } from '@/lib/lia';
 import { sair } from '@/app/acoes';
 
@@ -15,6 +16,8 @@ const saudacao = () => {
 export default async function Inicio() {
   const { nome } = await exigirDono();
   const d = await carregar();
+  const hqs = await carregarHqs();
+  const resumoHqs = `${hqs.filter((h) => h.situacao === 'quero').length} para comprar · ${hqs.filter((h) => h.situacao === 'tenho').length} na estante`;
   const emAndamento = d.abertos.filter((c) => c.pct > 0).length;
   const resumoCursos = [
     emAndamento ? `${emAndamento} em andamento` : `${d.abertos.length} na lista`,
@@ -53,7 +56,7 @@ export default async function Inicio() {
             </span>
             <span className="espaco-nome redondo">HQs</span>
             <span className="espaco-texto">Sua estante de quadrinhos, organizada do seu jeito.</span>
-            <span className="espaco-info">Em montagem</span>
+            <span className="espaco-info">{resumoHqs}</span>
             <span className="espaco-abrir">Abrir →</span>
           </Link>
         </div>

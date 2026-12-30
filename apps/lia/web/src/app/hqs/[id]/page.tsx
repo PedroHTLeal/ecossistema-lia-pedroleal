@@ -13,7 +13,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
   return (
     <>
       <Link href={h.situacao === 'tenho' ? '/hqs?aba=tenho' : '/hqs'} className="botao secundario">← Estante</Link>
-      <section className="painel-branco hq-detalhe">
+      <section className={h.capa ? 'painel-branco hq-detalhe' : 'painel-branco'}>
         {h.capa ? <img className="hq-capa-grande" src={h.capa} alt={`Capa de ${h.titulo}`} /> : null}
         <div>
           <h1>{h.titulo}</h1>
@@ -50,7 +50,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
           )}
           <p className="info">
             Preços vistos em {h.precos_em ? new Date(`${h.precos_em}T12:00:00`).toLocaleDateString('pt-BR') : 'data não registrada'}, sem frete.
-            Na Estante Virtual o exemplar pode ser usado.
+            Na Estante Virtual o exemplar pode ser usado, e o link abre uma busca: o preço visto pode já ter sido vendido.
           </p>
         </div>
       </section>
