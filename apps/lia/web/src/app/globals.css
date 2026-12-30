@@ -236,3 +236,15 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 @keyframes inicio-seta { 50% { translate: 5px 0; } }
 .hq-pagina { min-height: 100vh; }
 .hq-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px clamp(20px, 5vw, 56px); }
+/* Janela baixa (notebook): o Início inteiro cabe sem rolar. */
+@media (max-height: 720px) and (min-width: 640px) {
+  .inicio { gap: 10px; padding: 12px 20px; }
+  .inicio-topo img { width: 130px; height: auto; }
+  .inicio-corpo { gap: 12px; }
+  .inicio-ola h1 { font-size: 26px; margin-bottom: 0; }
+  .inicio-ola p { font-size: 14px; margin: 0; }
+  .espaco { gap: 4px; padding: 14px 20px 16px; }
+  .leque { zoom: 0.65; margin-bottom: 0; }
+  .espaco-nome { font-size: 26px; }
+  .espaco-abrir { margin-top: 4px; padding: 7px 22px; }
+}
