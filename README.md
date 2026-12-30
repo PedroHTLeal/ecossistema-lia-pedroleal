@@ -10,7 +10,7 @@ Cada app resolve uma coisa só e, aos poucos, eles passam a conversar entre si.
 | App | O que faz | Estado |
 |---|---|---|
 | [Cursos](apps/cursos/) | Cursos com certificado: temas, progresso, materiais, resumos, certificados, currículo e LinkedIn | v1.0 no ar (falta o login com Google) |
-| HQs | Estante pessoal de HQs | Espaço criado, conteúdo a definir (G13) |
+| HQs | Estante pessoal de HQs | Estante v0.1 com preços comparados (G15) |
 
 Os dois ficam no mesmo site da LIA ([`apps/lia/web`](apps/lia/web/)): o login leva ao Início, onde se escolhe Cursos ou HQs (G12).
 

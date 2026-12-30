@@ -2,6 +2,14 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões são separadas por app.
 
+## HQs
+
+### [hqs-v0.1.0] - não lançado
+
+#### Adicionado
+- Estante em `/hqs` com as abas "Quero comprar" e "Já tenho", a começar pela lista de desejos (G15).
+- Página de cada HQ com os preços comparados, o mais em conta em destaque, a editora e imagens do livro.
+
 ## LIA (site)
 
 ### [lia-v0.1.0] - não lançado

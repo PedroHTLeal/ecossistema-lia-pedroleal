@@ -5,7 +5,7 @@ Next.js 16 com Supabase (G3, G11). Só o Pedro entra: com e-mail e senha (o usu�
 - `/entrar`: login da LIA.
 - `/`: Início, onde se escolhe Cursos ou HQs (G12).
 - `/cursos`: Painel; `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
-- `/hqs`: estante de HQs (G13), ainda vazia.
+- `/hqs` e `/hqs/[id]`: estante de HQs e preços (G15). A tabela é criada por `supabase/migrations/0002_hqs.sql`.
 
 ## Rodar no computador
 
