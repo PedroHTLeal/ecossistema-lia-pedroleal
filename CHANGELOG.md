@@ -21,6 +21,7 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 - Início da LIA, onde se escolhe entre Cursos e HQs.
 - Espaço próprio das HQs em `/hqs` (G13); a estante está em `hqs-v0.1.0`.
 - Entrada por e-mail e senha, só para o dono. O botão do Google aparece quando o provedor for ligado (G14).
+- Primeiro acesso e senha esquecida por link no e-mail, com a senha criada pelo próprio dono (G14).
 
 #### Alterado
 - O código saiu de `apps/cursos/web` e foi para `apps/lia/web`. As páginas de Cursos agora ficam em `/cursos` (Painel), `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.

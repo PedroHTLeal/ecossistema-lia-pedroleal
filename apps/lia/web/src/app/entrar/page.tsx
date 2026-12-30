@@ -1,5 +1,6 @@
 import { BotaoGoogle } from './botao-google';
 import { FormSenha } from './form-senha';
+import { PrimeiroAcesso } from './primeiro-acesso';
 import { lupa } from '@/lib/lia';
 
 const EM_ORBITA = ['Aprender', 'Colecionar', 'Organizar', 'Acompanhar'];
@@ -28,6 +29,7 @@ export default async function Entrar({ searchParams }: PageProps<'/entrar'>) {
           ) : null}
           <div className="entrada-cartao">
             <FormSenha />
+            <PrimeiroAcesso />
             {googleAtivo ? (
               <>
                 <div className="entrada-ou"><span>ou</span></div>
