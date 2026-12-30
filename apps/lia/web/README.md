@@ -1,6 +1,11 @@
-# LIA · Cursos (app real)
+# LIA (site)
 
 Next.js 16 com Supabase (G3, G11). Só o Pedro entra, com a conta Google.
+
+- `/entrar`: login da LIA.
+- `/`: Início, onde se escolhe Cursos ou HQs (G12).
+- `/cursos`: Painel; `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
+- `/hqs`: estante de HQs (G13), ainda vazia.
 
 ## Rodar no computador
 
@@ -32,4 +37,4 @@ node --env-file=.env scripts/registrar.mjs leitura ["resumo"]
 
 ## Publicação
 
-O app fica na Vercel, ligado ao GitHub, com a pasta raiz `apps/cursos/web`. As mesmas variáveis do `.env` são cadastradas no painel da Vercel.
+O app fica na Vercel, ligado ao GitHub, com a pasta raiz `apps/lia/web`. As mesmas variáveis do `.env` são cadastradas no painel da Vercel.

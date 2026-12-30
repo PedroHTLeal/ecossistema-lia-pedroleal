@@ -23,8 +23,7 @@ export default async function Hqs() {
           </span>
           <h1>Sua estante de HQs</h1>
           <p className="suave">
-            Este espaço é só das HQs e não se mistura com os cursos. A estante está sendo montada: as suas HQs aparecem aqui
-            na próxima versão.
+            Este espaço é só das HQs e não se mistura com os cursos. O que entra na estante ainda vai ser combinado com você.
           </p>
         </section>
       </main>

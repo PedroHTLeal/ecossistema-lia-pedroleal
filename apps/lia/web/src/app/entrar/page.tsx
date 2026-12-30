@@ -1,7 +1,7 @@
 import { BotaoGoogle } from './botao-google';
 import { lupa } from '@/lib/lia';
 
-const EM_ORBITA = ['Cursos', 'HQs', 'Certificados', 'Foco'];
+const EM_ORBITA = ['Aprender', 'Colecionar', 'Organizar', 'Acompanhar'];
 
 // Login da LIA no formato do Oráculo: conteúdo à esquerda e vitrine com órbita à direita (G12).
 export default async function Entrar({ searchParams }: PageProps<'/entrar'>) {
