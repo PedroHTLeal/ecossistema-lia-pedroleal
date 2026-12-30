@@ -4,6 +4,16 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.3.0-prototipo] - 2026-12-30
+
+Certificados: envio com leitura automática, galeria e aba Certificado em cada curso.
+
+#### Adicionado
+- "Adicionar certificado": envie o PDF ou a imagem, e o LIA preenche nome, instituição, mês, carga horária e tema para você conferir (C24). Também funciona pela opção "Enviar o PDF do certificado" em Adicionar curso.
+- Aba Certificado em cada curso: mostra o certificado do curso ou o que falta para ele sair, com o botão "Já tenho o arquivo: enviar". Ao salvar, o curso vai a 100% (C19).
+- Galeria com filtro por tema, do mais recente ao mais antigo. Os novos aparecem como "Novo · currículo na v0.4".
+- Certificado da CESAR School ("Sistemas com IA: do protótipo ao agente"): agora os 11 abrem ao clicar.
+
 ### [cursos-v0.2.0-prototipo] - 2026-12-30
 
 Materiais, anotações e resumo dentro de cada curso.

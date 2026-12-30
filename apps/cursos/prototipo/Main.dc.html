@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       Adicionar curso
     </button>
-    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.2. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
+    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.3. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
   </aside>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 4vw, 48px) 64px">
@@ -379,11 +379,21 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           </div>
         </sc-if>
 
-        <sc-if value="{{tabSoon}}" hint-placeholder-val="{{ false }}">
-          <section class="rise" style="background: #FFFFFF; border: 2px dashed #C9D2DF; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-            <span style="align-self: flex-start; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; color: #5B2FD6; background: #EEE8FF; padding: 4px 10px; border-radius: 99px">CHEGA NA {{soon.ver}}</span>
-            <h2 style="font-size: 21px; font-weight: 800">{{soon.title}}</h2>
-            <p style="margin: 0; color: #3A4150">{{soon.text}}</p>
+        <sc-if value="{{tabCert}}" hint-placeholder-val="{{ false }}">
+          <section class="rise" style="max-width: 760px; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+            <sc-if value="{{selCert.has}}" hint-placeholder-val="{{ false }}">
+              <button class="lift" onClick="{{selCert.open}}" aria-label="Abrir certificado" style="padding: 0; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden; background: #F6F8FB; display: block">
+                <sc-if value="{{selCert.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{selCert.img}}" alt="Certificado: {{sel.t}}" style="width: 100%; display: block"></sc-if>
+                <sc-if value="{{selCert.isPdf}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 40px; font-weight: 700; color: {{sel.ink}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L8 21l4-2 4 2-1-7.5"></path></svg> PDF do certificado · clique para abrir</span></sc-if>
+              </button>
+              <span style="font-size: 14px; color: #3A4150">{{selCert.line}}</span>
+            </sc-if>
+            <sc-if value="{{selCert.none}}" hint-placeholder-val="{{ true }}">
+              <span style="align-self: flex-start; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; color: {{sel.ink}}; background: {{sel.tint}}; padding: 4px 10px; border-radius: 99px">{{selCert.badge}}</span>
+              <h2 style="font-size: 21px; font-weight: 800">{{selCert.title}}</h2>
+              <p style="margin: 0; color: #3A4150">{{selCert.text}}</p>
+              <button class="lift" onClick="{{selCert.upload}}" style="align-self: flex-start; min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px">Já tenho o arquivo: enviar</button>
+            </sc-if>
           </section>
         </sc-if>
       </sc-if>
@@ -432,10 +442,58 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SUA COLEÇÃO</span>
           <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Certificados</h1>
-          <p style="margin: 0; color: #4A5160">{{certCount}} certificados, todos já no seu currículo. Clique em um para abrir. O envio para o LinkedIn chega na v0.5.</p>
+          <p style="margin: 0; color: #4A5160">{{certLine}} Clique em um para abrir. O currículo chega na v0.4 e o LinkedIn na v0.5.</p>
         </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <sc-for list="{{certFilters}}" as="f" hint-placeholder-count="6"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button></sc-for>
+          <button class="lift" onClick="{{newCert}}" style="margin-left: auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar certificado</button>
+        </div>
+        <sc-if value="{{hasCertForm}}" hint-placeholder-val="{{ false }}">
+          <section class="rise" style="max-width: 880px; box-shadow: 0 10px 30px rgba(7,26,61,.1); background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+              <h2 style="font-size: 19px; font-weight: 800">{{cf.heading}}</h2>
+              <button onClick="{{closeCertForm}}" aria-label="Fechar" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E3E8F0; background: #F6F8FB; font-size: 18px; line-height: 1">×</button>
+            </div>
+            <sc-if value="{{cf.noFile}}" hint-placeholder-val="{{ true }}">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Arquivo do certificado (PDF ou imagem)<input type="file" accept="application/pdf,image/*" onChange="{{setCertFile}}" style="font: 400 14px 'Plus Jakarta Sans', sans-serif"></label>
+              <p style="margin: 0; font-size: 13px; color: #5A6170">O LIA lê o certificado e preenche nome, instituição, data e carga horária. Você só confere.</p>
+            </sc-if>
+            <sc-if value="{{cf.reading}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 14px; background: #F0F7FF">
+                <span class="breathe" style="width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E8F5FF, #0192FF 60%); box-shadow: 0 0 20px rgba(1,146,255,.7)"></span>
+                <span style="font-weight: 700">Lendo {{cf.file}}…</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{cf.ready}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+                <div style="flex: 1 1 240px; min-width: 0; border-radius: 12px; overflow: hidden; border: 1px solid #E3E8F0; background: #F6F8FB">
+                  <sc-if value="{{cf.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{cf.img}}" alt="Prévia do certificado" style="width: 100%; display: block"></sc-if>
+                  <sc-if value="{{cf.isPdf}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 16px; text-align: center; font-size: 13px; font-weight: 700; color: #B8124E"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L8 21l4-2 4 2-1-7.5"></path></svg>{{cf.file}}</span></sc-if>
+                </div>
+                <div style="flex: 2 1 320px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700; grid-column: 1 / -1">Nome do curso<input type="text" value="{{cf.t}}" onChange="{{cf.setT}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Instituição<input type="text" list="insts2" value="{{cf.inst}}" onChange="{{cf.setInst}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Mês de conclusão<input type="month" value="{{cf.month}}" onChange="{{cf.setMonth}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Carga horária (h)<input type="number" min="0" value="{{cf.h}}" onChange="{{cf.setH}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">Tema
+                    <select value="{{cf.theme}}" onChange="{{cf.setTheme}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C9D2DF; border-radius: 10px; font: 400 14.5px 'Plus Jakarta Sans', sans-serif; background: #FFFFFF">
+                      <sc-for list="{{themeOpts}}" as="t" hint-placeholder-count="5"><option value="{{t.id}}">{{t.name}}</option></sc-for>
+                    </select>
+                  </label>
+                  <datalist id="insts2"><option value="Orango | Senac"></option><option value="Escola Virtual de Governo (Enap)"></option><option value="Fundação Bradesco"></option><option value="CESAR School"></option></datalist>
+                </div>
+              </div>
+              <p style="margin: 0; font-size: 12.5px; color: #5A6170">{{cf.source}}</p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                <button class="lift" onClick="{{saveCert}}" style="min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14.5px">Salvar certificado</button>
+                <button onClick="{{resetCertFile}}" style="min-height: 46px; padding: 0 16px; border: 1px solid #D5DCE7; border-radius: 12px; background: #FFFFFF; color: #14181F; font-weight: 700; font-size: 14px">Trocar arquivo</button>
+              </div>
+            </sc-if>
+          </section>
+        </sc-if>
+        <sc-if value="{{noCerts}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5A6170">Nenhum certificado neste tema ainda.</p></sc-if>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
-          <sc-for list="{{certs}}" as="k" hint-placeholder-count="8">
+          <sc-for list="{{galleryCerts}}" as="k" hint-placeholder-count="8">
             <button class="lift rise" onClick="{{k.open}}" aria-label="Abrir certificado: {{k.t}}" style="text-align: left; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; padding: 0; color: inherit">
               <span style="aspect-ratio: 1.4; background: {{k.tint}}; position: relative; display: block; overflow: hidden; border-bottom: 1px solid #E3E8F0">
                 <sc-if value="{{k.hasImg}}" hint-placeholder-val="{{ true }}">
@@ -444,7 +502,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <sc-if value="{{k.noImg}}" hint-placeholder-val="{{ false }}">
                   <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: {{k.ink}}; text-align: center; padding: 18px">
                     <span style="width: 54px; height: 54px; border-radius: 50%; background: {{k.color}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px rgba(255,255,255,.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L8 21l4-2 4 2-1-7.5"></path></svg></span>
-                    <span style="font-size: 12.5px; font-weight: 700">Arquivo ainda na plataforma</span>
+                    <span style="font-size: 12.5px; font-weight: 700">{{k.placeholder}}</span>
                   </span>
                 </sc-if>
               </span>
@@ -453,7 +511,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                 <span style="font-size: 12.5px; color: #5A6170">{{k.inst}} · {{k.date}}</span>
                 <span style="margin-top: auto; padding-top: 6px; display: flex; gap: 6px; flex-wrap: wrap">
                   <span style="font-size: 11.5px; font-weight: 700; color: {{k.ink}}; background: {{k.tint}}; padding: 3px 9px; border-radius: 99px">{{k.themeName}}</span>
-                  <span style="font-size: 11.5px; font-weight: 700; color: #006B54; background: #DDF7EF; padding: 3px 9px; border-radius: 99px">✓ No currículo</span>
+                  <span style="font-size: 11.5px; font-weight: 700; color: {{k.cvInk}}; background: {{k.cvBg}}; padding: 3px 9px; border-radius: 99px">{{k.cvLabel}}</span>
                 </span>
               </span>
             </button>
@@ -485,7 +543,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           </sc-if>
           <sc-if value="{{addPdf}}" hint-placeholder-val="{{ false }}">
             <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700">PDF do certificado
-              <input type="file" accept="application/pdf" style="font: 400 14px 'Plus Jakarta Sans', sans-serif">
+              <input type="file" accept="application/pdf,image/*" onChange="{{setCertFileNovo}}" style="font: 400 14px 'Plus Jakarta Sans', sans-serif">
             </label>
           </sc-if>
           <sc-if value="{{addManual}}" hint-placeholder-val="{{ false }}">
@@ -518,7 +576,13 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           <img src="{{viewer.img}}" alt="Certificado: {{viewer.t}}" style="width: 100%; display: block; background: #F6F8FB">
           <div style="padding: 14px 20px; display: flex; justify-content: flex-end"><a href="{{viewer.img}}" target="_blank" rel="noopener" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Abrir em tamanho real</a></div>
         </sc-if>
-        <sc-if value="{{viewer.noImg}}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{viewer.isPdf}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: {{viewer.tint}}; color: {{viewer.ink}}">
+            <span style="font-weight: 800; font-size: 17px">{{viewer.file}}</span>
+            <a href="{{viewer.pdf}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Abrir o PDF</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{viewer.noFile}}" hint-placeholder-val="{{ false }}">
           <div style="padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: {{viewer.tint}}; color: {{viewer.ink}}">
             <span style="font-weight: 800; font-size: 17px">O arquivo deste certificado ainda não está no LIA</span>
             <span style="font-size: 14px; max-width: 460px; color: #4A5160">Ele não está na Orango nem na EV.G, então o Claude não consegue baixar sozinho. Quando o PDF aparecer nas suas pastas ou no Drive, ele entra aqui.</span>
@@ -587,7 +651,7 @@ const SUGS = [
 const CERTS = [
   { t: 'Produtividade turbinada: como potencializar suas atividades com IA', img: '/_blob/f23837d26c38b64479a169beb7179c63', inst: OR, date: 'dez. 2026', theme: 'ia' },
   { t: 'Desvendando a inteligência artificial', img: '/_blob/d212fe514b2081eb77c46fc3f70b0d6d', inst: OR, date: 'dez. 2026', theme: 'ia' },
-  { t: 'Sistemas com IA: do protótipo ao agente', inst: 'CESAR School', date: 'ago. 2026', theme: 'ia' },
+  { t: 'Sistemas com IA: do protótipo ao agente', img: '/_blob/1611e7b0f5c5796da9dd027d628f4077', inst: 'CESAR School', date: 'ago. 2026', theme: 'ia' },
   { t: 'Gestão Ágil de Projetos com Scrum e Kanban', img: '/_blob/be9329c0162edd6a3453da52c899726f', inst: OR, date: 'dez. 2025', theme: 'gestao' },
   { t: "Rec'n'Play 2025", img: '/_blob/97f0c71f5b4e154a553a6436d297e424', inst: 'Participação', date: 'nov. 2025', theme: 'eventos' },
   { t: 'FluêncIA: IA Generativa', img: '/_blob/92df01acd5ffaf8d520611bc67f8f60d', inst: 'Fundação Bradesco', date: 'jul. 2025', theme: 'ia' },
@@ -597,9 +661,6 @@ const CERTS = [
   { t: 'Lei Geral de Proteção de Dados (LGPD)', img: '/_blob/32b867a95b89765636c7e509d7e1d2ab', inst: 'Fundação Bradesco', date: 'abr. 2025', theme: 'tec' },
   { t: 'Oratória e Comunicação', img: '/_blob/c11e7ebd7fce87e81c41fe73441f737e', inst: 'MPE Select', date: 'abr. 2024', theme: 'lider' }
 ];
-const SOON = {
-  cert: { ver: 'V0.3', title: 'Certificado', text: 'Quando o certificado sai na plataforma, o Claude baixa o arquivo, o curso vai a 100% e o certificado entra aqui, pronto para o currículo (v0.4) e o LinkedIn (v0.5).' }
-};
 // Luz da LIA: a sequência começa em 0, porque ainda não há dias de estudo lidos nas plataformas.
 const STREAK_BEFORE = 0;
 const TIERS = [[0, 'Apagada', 'Nenhum dia seguido'], [1, 'Faísca', '1 a 2 dias seguidos'], [3, 'Acesa', '3 a 6 dias seguidos'], [7, 'Brilhante', '7 a 13 dias seguidos'], [14, 'Farol', '14 dias ou mais']];
@@ -625,13 +686,27 @@ const fixUrl = (u) => { u = (u || '').trim(); return !u ? '' : /^https?:\/\//i.t
 // Aceita 12, 12:30 ou 1:02:30. Devolve o texto normalizado e os segundos, ou null.
 const timeOf = (v) => { v = (v || '').trim(); if (/^\d+$/.test(v)) v = v + ':00'; if (!/^\d{1,2}(:[0-5]\d){1,2}$/.test(v)) return null; const p = v.split(':').map(Number); return { time: v, secs: p.reduce((a, b) => a * 60 + b, 0) }; };
 const EMPTY_NOTE = { mod: -1, txt: '', time: '' }, EMPTY_MAT = { type: 'link', t: '', url: '', file: '' };
+const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+const monthLabel = (m) => { const [y, mo] = (m || '').split('-').map(Number); return y && mo ? MESES[mo - 1] + ' ' + y : ''; };
+const monthKey = (label) => { const [m, y] = label.split(' '); return Number(y) * 100 + MESES.indexOf(m) + 1; };
+const INSTS = [[/orango|senac/i, 'Orango | Senac'], [/ev\.?g|enap|escola virtual/i, 'Escola Virtual de Governo (Enap)'], [/bradesco/i, 'Fundação Bradesco'], [/cesar/i, 'CESAR School']];
+const guessTheme = (t) => /\bia\b|intelig|agente|gpt/i.test(t) ? 'ia' : /lideran|equipe|conflit|orat|comunica|decis/i.test(t) ? 'lider' : /scrum|kanban|ágil|agil|projet|gest|produtiv/i.test(t) ? 'gestao' : /imers|evento|play|semana/i.test(t) ? 'eventos' : 'tec';
+// Protótipo: lê os dados do nome do arquivo, como "Certificado - Nome (Instituição).pdf" ou "Certificado - Nome - Instituição.jpg".
+const readCertName = (name) => {
+  let base = name.replace(/\.[^.]+$/, '').replace(/^certificado\s*[-–:]\s*/i, '').trim(), inst = '';
+  const par = base.match(/\(([^)]+)\)\s*$/);
+  if (par) { inst = par[1]; base = base.slice(0, par.index).trim(); }
+  else { const parts = base.split(/\s+[-–]\s+/); if (parts.length > 1 && INSTS.some(([re]) => re.test(parts[parts.length - 1]))) { inst = parts.pop(); base = parts.join(' - '); } }
+  const known = INSTS.find(([re]) => re.test(inst));
+  return { t: base, inst: known ? known[1] : inst, theme: guessTheme(base) };
+};
 const tierOf = (d) => { let i = 0; TIERS.forEach(([min], j) => { if (d >= min) i = j; }); return i; };
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, mats: {}, notes: {}, sum: {}, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, markDraft: {}, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: false, newCerts: [], cf: null, certTheme: 'todos', mats: {}, notes: {}, sum: {}, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, markDraft: {}, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -675,8 +750,12 @@ class Component extends DCLogic {
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE }) };
     };
     const active = all.map(deco).sort((a, b) => b.rank - a.rank);
-    const certs = CERTS.map((k, i) => { const th = theme(k.theme); return { ...k, img: k.img || '', hasImg: !!k.img, noImg: !k.img, color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: i }) }; });
-    const vc = s.cert === null ? null : certs[s.cert];
+    const certs = s.newCerts.concat(CERTS.map((k, i) => ({ ...k, id: 'k' + i, inCv: true }))).map((k) => { const th = theme(k.theme);
+      return { ...k, img: k.img || '', pdf: k.pdf || '', file: k.file || '', hasImg: !!k.img, isPdf: !k.img && !!k.pdf, noImg: !k.img, noFile: !k.img && !k.pdf, key: monthKey(k.date),
+        placeholder: k.pdf ? 'PDF guardado · clique para abrir' : 'Arquivo ainda na plataforma',
+        cvLabel: k.inCv ? '✓ No currículo' : 'Novo · currículo na v0.4', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
+        color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: k.id }) }; }).sort((a, b) => b.key - a.key);
+    const vc = s.cert === null ? null : certs.find((k) => k.id === s.cert) || null;
 
     const days = STREAK_BEFORE + (s.studiedToday ? 1 : 0), ti = tierOf(days), o = ORB[ti];
     const nextTier = TIERS[ti + 1];
@@ -691,14 +770,14 @@ class Component extends DCLogic {
     const tiers = TIERS.map(([min, name, range], i) => ({ name, range, orb: ORB[i].orb, shadow: ORB[i].sm, border: i === ti ? '#0192FF' : '#E3E8F0' }));
 
     const navOn = s.screen === 'curso' ? 'cursos' : s.screen;
-    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['luz', 'Luz da LIA', '#4DB2FF', days + (days === 1 ? ' dia' : ' dias')], ['certificados', 'Certificados', '#FF4F8B', String(CERTS.length)]].map(([id, label, dot, badge]) => ({
+    const navs = [['painel', 'Painel', '#0192FF', ''], ['cursos', 'Cursos', '#00A884', String(all.length)], ['luz', 'Luz da LIA', '#4DB2FF', days + (days === 1 ? ' dia' : ' dias')], ['certificados', 'Certificados', '#FF4F8B', String(certs.length)]].map(([id, label, dot, badge]) => ({
       label, dot, badge, current: navOn === id ? 'page' : 'false', go: () => set({ screen: id }),
       style: 'min-height: 44px; display: flex; align-items: center; gap: 10px; text-align: left; padding: 0 12px; border: 0; border-radius: 10px; font-size: 14.5px; font-weight: ' + (navOn === id ? '800; background: #E6F2FF; color: #0062B8' : '600; background: transparent; color: #14181F')
     }));
     const inTheme = (x) => s.theme === 'todos' || x.theme === s.theme;
     const filtered = active.filter(inTheme);
     const themeCards = [{ id: 'todos', name: 'Todos os temas', color: '#071A3D', tint: '#E6ECF5' }].concat(THEMES).map((t) => {
-      const nc = all.filter((x) => t.id === 'todos' || x.theme === t.id).length, nk = CERTS.filter((x) => t.id === 'todos' || x.theme === t.id).length, on = s.theme === t.id;
+      const nc = all.filter((x) => t.id === 'todos' || x.theme === t.id).length, nk = certs.filter((x) => t.id === 'todos' || x.theme === t.id).length, on = s.theme === t.id;
       return { ...t, on, count: nc + nk, sub: nc + ' na lista · ' + nk + ' concluídos', pick: () => set({ theme: t.id }),
         style: 'text-align: left; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #14181F; background: ' + (on ? t.tint : '#FFFFFF') + '; border: 2px solid ' + (on ? t.color : '#E3E8F0') };
     });
@@ -749,6 +828,29 @@ class Component extends DCLogic {
       const groups = [-1].concat(sel.mods.map((_, i) => i)).map((i) => [i, notesArr.filter((n) => n.mod === i).reverse()]).filter(([, a]) => a.length);
       const text = 'Resumo de ' + sel.t + '\n\n' + groups.map(([i, a]) => modName(i) + '\n' + a.map((n) => '- ' + n.txt + (n.time ? ' (' + n.time + ')' : '')).join('\n')).join('\n\n');
       this.toast('Rascunho pronto', 'Revise e ajuste do seu jeito.', { sum: { ...s.sum, [sel.id]: text } }); };
+    const myCert = certs.find((k) => k.cid === sel.id);
+    const startCert = (prefill) => set({ screen: 'certificados', cf: { file: '', img: '', pdf: '', reading: false, t: '', inst: '', month: '', h: '', theme: 'tec', fromName: false, ...prefill } });
+    const selCert = myCert ? { has: true, none: false, hasImg: myCert.hasImg, isPdf: myCert.isPdf, img: myCert.img, open: myCert.open, line: myCert.inst + ' · ' + myCert.date + (myCert.h ? ' · ' + myCert.h + ' h' : '') }
+      : { has: false, none: true, badge: sel.pct === 100 ? 'CONCLUÍDO' : 'AINDA NÃO', title: sel.pct === 100 ? 'Esperando o certificado' : 'O certificado aparece aqui quando você concluir',
+        text: sel.enrolled || sel.pct === 100 ? 'Quando o certificado sair na ' + (sel.inst === OR ? 'Orango' : 'EV.G') + ', o Claude baixa o arquivo e ele entra aqui sozinho. O curso vai a 100%.' : 'Primeiro a matrícula, depois o curso. Quando o certificado sair na plataforma, o Claude baixa e ele entra aqui.',
+        upload: () => startCert({ cid: sel.id, t: sel.t, inst: sel.inst, h: String(sel.h), theme: sel.theme }) };
+    const cf = s.cf, setCf = (k) => (e) => set({ cf: { ...s.cf, [k]: e.target.value } });
+    const onCertFile = (e, extra) => { const f = e.target.files && e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f), isImg = /^image\//.test(f.type), d = new Date(f.lastModified || Date.now());
+      const base = s.cf || { cid: null, t: '', inst: '', h: '', theme: 'tec' };
+      const got = base.cid ? {} : readCertName(f.name);
+      const next = { ...base, ...got, file: f.name, img: isImg ? url : '', pdf: isImg ? '' : url, month: base.month || d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), reading: true, fromName: !base.cid };
+      set({ cf: next, ...(extra || {}) }); clearTimeout(this.rt); this.rt = setTimeout(() => this.setState((st) => ({ cf: st.cf ? { ...st.cf, reading: false } : null })), 900); };
+    const saveCert = () => { if (!cf.t.trim() || !cf.inst.trim() || !cf.month) return this.toast('Falta informação', 'Preencha nome, instituição e mês.', {});
+      const k = { id: 'n' + s.seq, t: cf.t.trim(), inst: cf.inst.trim(), date: monthLabel(cf.month), h: Number(cf.h) || 0, theme: cf.theme, img: cf.img, pdf: cf.pdf, file: cf.file, cid: cf.cid || null };
+      const patch = { newCerts: [k].concat(s.newCerts), cf: null, seq: s.seq + 1 };
+      const c = cf.cid && all.find((x) => x.id === cf.cid);
+      if (c) { patch.done = { ...s.done, [c.id]: c.mods.map(() => true) }; patch.mode = { ...s.mode, [c.id]: 'modulos' }; patch.screen = 'curso'; patch.cid = c.id; patch.tab = 'cert'; }
+      this.toast('Certificado guardado', c ? 'O curso foi a 100%.' : k.t, patch); };
+    const certFilters = [{ id: 'todos', name: 'Todos', color: '#071A3D' }].concat(THEMES).map((t) => { const n = certs.filter((k) => t.id === 'todos' || k.theme === t.id).length;
+      return { label: t.name + ' · ' + n, on: s.certTheme === t.id, pick: () => set({ certTheme: t.id }), style: pill(s.certTheme === t.id, t.color), n }; }).filter((f) => f.n > 0 || f.on);
+    const galleryCerts = certs.filter((k) => s.certTheme === 'todos' || k.theme === s.certTheme);
+    const totalH = certs.reduce((a, k) => a + (k.h || 0), 0), newN = s.newCerts.length;
     const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
       const th = theme(g.theme);
       return { ...g, instShort: g.inst === OR ? 'SENAC' : 'EV.G', color: th.color, ink: th.ink, tint: th.tint,
@@ -759,7 +861,7 @@ class Component extends DCLogic {
     const summary = [
       { label: enrolledN + (enrolledN === 1 ? ' curso matriculado' : ' cursos matriculados'), bg: '#E6F2FF', ink: '#0062B8' },
       { label: (all.length - enrolledN) + ' para se matricular', bg: '#F0F3F8', ink: '#3A4150' },
-      { label: CERTS.length + ' certificados', bg: '#FFE3EE', ink: '#B8124E' }
+      { label: certs.length + ' certificados', bg: '#FFE3EE', ink: '#B8124E' }
     ];
     const ring = [[50, 2], [97, 38], [80, 92], [20, 92], [3, 38]];
     const orbitChips = THEMES.map((t, i) => ({ name: t.name, color: t.color, x: ring[i][0] + '%', y: ring[i][1] + '%' }));
@@ -775,9 +877,17 @@ class Component extends DCLogic {
       luz, week, tiers, summary, syncDate: SYNC,
       todayLabel: today.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase(),
       orbitChips, sugs, hasSugs: sugs.length > 0,
-      activeCount: all.length, certCount: CERTS.length,
+      activeCount: all.length, certCount: certs.length,
       active, continueList: active.slice(0, 3), continueTitle: active[0].pct > 0 ? 'Continue de onde parou' : 'Comece por aqui', goCursos: () => set({ screen: 'cursos' }), certs, themes: THEMES, themeCards, filtered, noActive: filtered.length === 0, filteredCerts: certs.filter(inTheme),
-      sel, tabs, tabGeral: s.tab === 'geral', tabMat: s.tab === 'materiais', tabNotas: s.tab === 'notas', tabSoon: s.tab === 'cert', soon: SOON.cert,
+      sel, tabs, tabGeral: s.tab === 'geral', tabMat: s.tab === 'materiais', tabNotas: s.tab === 'notas', tabCert: s.tab === 'cert', selCert,
+      certFilters, galleryCerts, noCerts: galleryCerts.length === 0, newCert: () => startCert({ cid: null }),
+      certLine: certs.length + ' certificados' + (newN ? ', ' + newN + (newN === 1 ? ' novo' : ' novos') + ' esperando o currículo.' : ', todos já no seu currículo.'),
+      hasCertForm: !!cf, closeCertForm: () => set({ cf: null }), resetCertFile: () => set({ cf: { ...cf, file: '', img: '', pdf: '' } }), saveCert,
+      setCertFile: (e) => onCertFile(e), setCertFileNovo: (e) => onCertFile(e, { screen: 'certificados' }),
+      themeOpts: THEMES,
+      cf: cf ? { ...cf, heading: cf.cid ? 'Certificado de ' + (all.find((x) => x.id === cf.cid) || { t: 'curso' }).t : 'Novo certificado', noFile: !cf.file, reading: !!cf.file && cf.reading, ready: !!cf.file && !cf.reading,
+        hasImg: !!cf.img, isPdf: !cf.img && !!cf.pdf, setT: setCf('t'), setInst: setCf('inst'), setMonth: setCf('month'), setH: setCf('h'), setTheme: setCf('theme'),
+        source: cf.fromName ? 'Confira os dados. Neste protótipo eles vêm do nome do arquivo e da data dele. No app de verdade, o LIA lê o texto do certificado.' : 'Os dados vieram do curso. Confira o mês de conclusão.' } : { heading: '', noFile: false, reading: false, ready: false },
       matList, noMats: !matList.length, matCount: matList.length ? matList.length + (matList.length === 1 ? ' material' : ' materiais') : '', matTypes, matDraft: md, addMat,
       matPh: { link: 'Artigo sobre Kanban', pdf: 'Apostila do módulo 2', slides: 'Slides da aula 1', video: 'Aula 3: retrospectiva' }[md.type],
       matCanFile: canFile, matHasFile: !!file, matAccept: { pdf: 'application/pdf', slides: '.ppt,.pptx,.key,.odp,application/pdf', video: 'video/*' }[md.type] || '',
@@ -796,7 +906,7 @@ class Component extends DCLogic {
         { k: 'PARA QUEM É', v: sel.ex.pub || 'Qualquer pessoa, sem experiência prévia' }
       ].concat(sel.ex.rating ? [{ k: 'AVALIAÇÃO DOS ALUNOS', v: sel.ex.rating + ' de 5 · ' + sel.ex.votes + ' avaliações' }, { k: 'LANÇAMENTO', v: sel.ex.launch }] : [{ k: 'CATEGORIA NA PLATAFORMA', v: sel.ex.cat }]),
       adds, addLink: s.add === 'link', addPdf: s.add === 'pdf', addManual: s.add === 'manual',
-      hasViewer: !!vc, viewer: vc || { t: '', inst: '', date: '', img: '', hasImg: false, noImg: false, color: '', tint: '', ink: '' }, closeViewer: () => set({ cert: null }), stop: (e) => e.stopPropagation(),
+      hasViewer: !!vc, viewer: vc || { t: '', inst: '', date: '', img: '', pdf: '', file: '', hasImg: false, isPdf: false, noFile: false, noImg: false, color: '', tint: '', ink: '' }, closeViewer: () => set({ cert: null }), stop: (e) => e.stopPropagation(),
       hasToast: !!s.toast, toast: s.toast || { title: '', sub: '' }, toastClass: s.toastN % 2 ? 'toastA' : 'toastB'
     };
   }
