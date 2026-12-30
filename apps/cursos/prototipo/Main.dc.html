@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       Adicionar curso
     </button>
-    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.5. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
+    <p class="sidenote" style="margin: auto 0 0; padding: 12px; border-radius: 10px; background: #F4F7FB; font-size: 12px; color: #5A6170">Protótipo da v0.6. O progresso foi lido nas plataformas em {{syncDate}}. O que você marca aqui não fica salvo ao recarregar.</p>
   </aside>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 4vw, 48px) 64px">
@@ -438,7 +438,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SUA COLEÇÃO</span>
           <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Certificados</h1>
-          <p style="margin: 0; color: #4A5160">{{certLine}} Clique em um para abrir. O LinkedIn chega na v0.6.</p>
+          <p style="margin: 0; color: #4A5160">{{certLine}} Clique em um para abrir e levar ao LinkedIn.</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
           <sc-for list="{{certFilters}}" as="f" hint-placeholder-count="6"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button></sc-for>
@@ -612,6 +612,24 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
             <span style="font-size: 14px; max-width: 460px; color: #4A5160">Ele não está na Orango nem na EV.G, então o Claude não consegue baixar sozinho. Quando o PDF aparecer nas suas pastas ou no Drive, ele entra aqui.</span>
           </div>
         </sc-if>
+        <section aria-label="LinkedIn" style="padding: 20px; border-top: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+            <h2 style="font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 5px; background: #0A66C2; color: #FFFFFF; font: 800 13px/22px sans-serif; text-align: center">in</span>No LinkedIn</h2>
+            <button onClick="{{viewer.toggleLi}}" aria-pressed="{{viewer.liOn}}" style="min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid {{viewer.liBorder}}; background: {{viewer.liBg}}; color: {{viewer.liInk}}; font-weight: 700; font-size: 12.5px">{{viewer.liLabel}}</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <a class="lift" href="{{viewer.liAdd}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #0A66C2; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Adicionar ao perfil ↗</a>
+            <span style="font-size: 12.5px; color: #5A6170">Abre o LinkedIn com nome, instituição e data já preenchidos. Você confere e salva.</span>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #3A4150">Rascunho do post
+            <textarea rows="6" value="{{viewer.liPost}}" onChange="{{viewer.setLiPost}}" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #C9D2DF; border-radius: 12px; font: 400 14px/1.55 'Plus Jakarta Sans', sans-serif; color: #1A1F2B; resize: vertical"></textarea>
+          </label>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button class="lift" onClick="{{viewer.copyLi}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #C9D2DF; background: #FFFFFF; color: #071A3D; font-weight: 700; font-size: 14px">Copiar texto</button>
+            <a class="lift" href="{{viewer.liShare}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: #071A3D; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Abrir o post no LinkedIn ↗</a>
+          </div>
+          <p style="margin: 0; font-size: 12.5px; color: #5A6170">O LinkedIn não deixa apps pessoais publicarem por você, então o último clique é sempre seu (C8). Anexe a imagem do certificado no post, se quiser.</p>
+        </section>
       </div>
     </div>
   </sc-if>
@@ -762,7 +780,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const done = {}; COURSES.forEach((c) => { done[c.id] = c.mods.map((_, i) => i < (c.done || 0)); });
-    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: { ...AUTO_NOTES }, sum: { ...AUTO_SUM }, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
+    this.state = { screen: 'painel', cid: null, theme: 'todos', tab: 'geral', done, mode: {}, pct: {}, hrs: {}, add: 'link', studiedToday: SYNC === new Date().toLocaleDateString('pt-BR'), newCerts: [], cvQueue: [], liPost: {}, liDone: [], cf: null, certTheme: 'todos', mats: { ...AUTO_MATS }, notes: { ...AUTO_NOTES }, sum: { ...AUTO_SUM }, matDraft: EMPTY_MAT, noteDraft: EMPTY_NOTE, seq: 0, approved: [], dismissed: [], toast: null, toastN: 0, cert: null };
   }
   componentDidMount() { this.esc = (e) => { if (e.key === 'Escape' && this.state.cert !== null) this.setState({ cert: null }); }; document.addEventListener('keydown', this.esc); }
   componentWillUnmount() { clearTimeout(this.tt); document.removeEventListener('keydown', this.esc); }
@@ -815,7 +833,18 @@ class Component extends DCLogic {
         placeholder: k.pdf ? 'PDF guardado · clique para abrir' : 'Arquivo ainda na plataforma',
         cvLabel: k.inCv ? '✓ No currículo' : s.cvQueue.includes(k.id) ? 'Na fila do currículo' : 'Novo · fora do currículo', cvInk: k.inCv ? '#006B54' : '#0062B8', cvBg: k.inCv ? '#DDF7EF' : '#E6F2FF',
         color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, open: () => set({ cert: k.id }) }; }).sort((a, b) => b.key - a.key);
-    const vc = s.cert === null ? null : certs.find((k) => k.id === s.cert) || null;
+    const vc0 = s.cert === null ? null : certs.find((k) => k.id === s.cert) || null;
+    // LinkedIn (C8, C32): link "Adicionar ao perfil" já preenchido e rascunho de post editável.
+    const liDraftOf = (k) => { const c = COURSES.find((x) => x.id === k.cid); const tags = ((c && c.tags) || []).slice(0, 3).map((t) => '#' + t.normalize('NFD').replace(/[^A-Za-z0-9]/g, ''));
+      const head = k.inst === 'Participação' ? 'Participei do ' + k.t + ' (' + k.date + ').' : 'Concluí o curso "' + k.t + '", da ' + k.inst + ' (' + k.date + ').';
+      return head + '\n\nO que levo para o dia a dia: [uma ou duas frases suas sobre o que aprendeu].\n\n' + tags.concat(['#aprendizadocontinuo', '#' + theme(k.theme).name.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase()]).join(' '); };
+    const vc = vc0 && (() => { const k = vc0, [mm, yy] = k.date.split(' '), post = s.liPost[k.id] !== undefined ? s.liPost[k.id] : liDraftOf(k), on = s.liDone.includes(k.id);
+      const q = new URLSearchParams({ startTask: 'CERTIFICATION_NAME', name: k.t, organizationName: k.inst === 'Participação' ? k.t : k.inst, issueYear: yy, issueMonth: String(MESES.indexOf(mm) + 1) });
+      return { ...k, liAdd: 'https://www.linkedin.com/profile/add?' + q.toString(), liPost: post, liShare: 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(post),
+        setLiPost: (e) => set({ liPost: { ...s.liPost, [k.id]: e.target.value } }),
+        copyLi: () => { try { navigator.clipboard.writeText(post); } catch (e) {} this.toast('Texto copiado', 'Cole no LinkedIn e ajuste do seu jeito.', {}); },
+        liOn: on ? 'true' : 'false', liLabel: on ? '✓ Já está no perfil' : 'Marcar como adicionado', liBg: on ? '#DDF7EF' : '#FFFFFF', liInk: on ? '#006B54' : '#3A4150', liBorder: on ? '#9EE0CB' : '#C9D2DF',
+        toggleLi: () => set({ liDone: on ? s.liDone.filter((x) => x !== k.id) : s.liDone.concat(k.id) }) }; })();
 
     const days = STREAK_BEFORE + (s.studiedToday ? 1 : 0), ti = tierOf(days), o = ORB[ti];
     const nextTier = TIERS[ti + 1];
@@ -965,7 +994,7 @@ class Component extends DCLogic {
         { k: 'PARA QUEM É', v: sel.ex.pub || 'Qualquer pessoa, sem experiência prévia' }
       ].concat(sel.ex.rating ? [{ k: 'AVALIAÇÃO DOS ALUNOS', v: sel.ex.rating + ' de 5 · ' + sel.ex.votes + ' avaliações' }, { k: 'LANÇAMENTO', v: sel.ex.launch }] : [{ k: 'CATEGORIA NA PLATAFORMA', v: sel.ex.cat }]),
       adds, addLink: s.add === 'link', addPdf: s.add === 'pdf', addManual: s.add === 'manual',
-      hasViewer: !!vc, viewer: vc || { t: '', inst: '', date: '', img: '', pdf: '', file: '', hasImg: false, isPdf: false, noFile: false, noImg: false, color: '', tint: '', ink: '' }, closeViewer: () => set({ cert: null }), stop: (e) => e.stopPropagation(),
+      hasViewer: !!vc, viewer: vc || { t: '', inst: '', date: '', img: '', pdf: '', file: '', hasImg: false, isPdf: false, noFile: false, noImg: false, color: '', tint: '', ink: '', liAdd: '', liPost: '', liShare: '', setLiPost: () => {}, copyLi: () => {}, liOn: 'false', liLabel: '', liBg: '', liInk: '', liBorder: '', toggleLi: () => {} }, closeViewer: () => set({ cert: null }), stop: (e) => e.stopPropagation(),
       hasToast: !!s.toast, toast: s.toast || { title: '', sub: '' }, toastClass: s.toastN % 2 ? 'toastA' : 'toastB'
     };
   }

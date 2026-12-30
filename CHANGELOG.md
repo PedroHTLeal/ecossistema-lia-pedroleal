@@ -4,6 +4,18 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.0-prototipo] - 2026-12-30
+
+LinkedIn a partir dos certificados.
+
+#### Adicionado
+- Parte "No LinkedIn" em cada certificado aberto, com o botão "Adicionar ao perfil" já preenchido com nome, instituição, mês e ano (C8, C32).
+- Rascunho de post editável, com "Copiar texto" e "Abrir o post no LinkedIn". O último clique é sempre do Pedro.
+- Marcação "Já está no perfil".
+
+#### Alterado
+- O texto dos Certificados não diz mais "O LinkedIn chega na v0.6".
+
 ### [cursos-v0.5.0-prototipo] - 2026-12-30
 
 Currículo dentro da LIA.
