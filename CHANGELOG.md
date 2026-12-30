@@ -4,6 +4,18 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.6.6-prototipo] - 2026-12-30
+
+Sugestões de outras instituições, sempre gratuitas e com certificado.
+
+#### Adicionado
+- Quatro sugestões novas: duas da Fundação Bradesco (AI-900: Fundamentos de IA no Azure; Soluções de IA no GitHub) e duas do Sebrae (IA na prática para pequenos negócios; A liderança na gestão de equipes) (C41).
+- Capa neutra com o nome da instituição para cursos sem capa oficial (C41).
+
+#### Alterado
+- Cada cartão de sugestão diz "gratuito, com certificado". O texto da seção avisa que todas as sugestões seguem essa regra (C41).
+- Selo, modalidade, certificado e nome da plataforma agora saem de uma tabela por instituição. Antes, toda instituição que não fosse Orango aparecia como EV.G.
+
 ### [cursos-v0.6.5-prototipo] - 2026-12-30
 
 Foco da LIA no lugar da Luz da LIA.

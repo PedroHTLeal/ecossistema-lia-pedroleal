@@ -126,7 +126,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
           <section class="rise" style="display: flex; flex-direction: column; gap: 14px; animation-delay: .2s">
             <div style="display: flex; flex-direction: column; gap: 2px">
               <h2 style="font-size: 21px; font-weight: 800">Sugestões para você</h2>
-              <span style="font-size: 13.5px; color: #5A6170">Escolhidas a partir dos cursos que você já fez e está fazendo. Aprove para entrar na sua lista.</span>
+              <span style="font-size: 13.5px; color: #5A6170">Escolhidas a partir dos cursos que você já fez e está fazendo, em várias instituições. Todas são gratuitas e dão certificado. Aprove para entrar na sua lista.</span>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
               <sc-for list="{{sugs}}" as="g" hint-placeholder-count="4">
@@ -137,7 +137,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
                   </span>
                   <span style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
                     <span style="font-weight: 800; font-size: 15px; line-height: 1.3">{{g.t}}</span>
-                    <span style="font-size: 12.5px; color: #5A6170">{{g.inst}} · {{g.h}} h · gratuito</span>
+                    <span style="font-size: 12.5px; color: #5A6170">{{g.inst}} · {{g.h}} h · gratuito, com certificado</span>
                     <span style="font-size: 13px; color: #3A4150; background: {{g.tint}}; border-radius: 10px; padding: 8px 10px"><b style="color: {{g.ink}}">Por quê:</b> {{g.why}}</span>
                     <span style="margin-top: auto; padding-top: 4px; display: flex; gap: 8px">
                       <button onClick="{{g.approve}}" style="flex: 1; min-height: 42px; border: 0; border-radius: 12px; background: #0192FF; color: #FFFFFF; font-weight: 700; font-size: 14px">Aprovar</button>
@@ -155,7 +155,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
         <div class="rise" style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 12.8px; font-weight: 700; letter-spacing: .12em; color: #5A6170">SEUS CURSOS</span>
           <h1 style="font-size: 36px; line-height: 1.12; font-weight: 800">Escolha um tema</h1>
-          <p style="margin: 0; color: #4A5160">O progresso vem da Orango e da EV.G: o Claude lê as páginas dos cursos. Última leitura em {{syncDate}}.</p>
+          <p style="margin: 0; color: #4A5160">O progresso vem das plataformas dos cursos (hoje, Orango e EV.G): o Claude lê as páginas dos cursos. Última leitura em {{syncDate}}.</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px">
           <sc-for list="{{themeCards}}" as="t" hint-placeholder-count="6">
@@ -688,7 +688,17 @@ const THEMES = [
   { id: 'tec', name: 'Tecnologia e Inovação', color: '#00B8D9', ink: '#00707F', tint: '#DDF7FC' },
   { id: 'eventos', name: 'Eventos e Imersões', color: '#FF4F8B', ink: '#B8124E', tint: '#FFE3EE' }
 ];
-const OR = 'Orango | Senac', EV = 'Escola Virtual de Governo (Enap)';
+const OR = 'Orango | Senac', EV = 'Escola Virtual de Governo (Enap)', FB = 'Fundação Bradesco', SB = 'Sebrae';
+// C41: sugestões de várias instituições, sempre com curso e certificado gratuitos. short: selo na capa; pf: como o texto chama a plataforma.
+const PLAT = {
+  [OR]: { short: 'SENAC', pf: 'Orango', modal: 'Online, autoinstrucional', cert: 'Sim, certificado Senac (gratuito)' },
+  [EV]: { short: 'EV.G', pf: 'EV.G', modal: 'Online, inscrição a qualquer momento', cert: 'Sim, certificado EV.G (gratuito)' },
+  [FB]: { short: 'BRADESCO', pf: 'Escola Virtual da Fundação Bradesco', modal: 'Online, no seu ritmo', cert: 'Sim, certificado da Fundação Bradesco para quem é aprovado (gratuito)' },
+  [SB]: { short: 'SEBRAE', pf: 'plataforma do Sebrae', modal: 'Online', cert: 'Sim, certificado digital do Sebrae (gratuito)' }
+};
+const platOf = (inst) => PLAT[inst] || { short: String(inst || 'CURSO').toUpperCase().slice(0, 10), pf: 'plataforma do curso', modal: 'Online', cert: 'Gratuito, com certificado' };
+// Fundação Bradesco e Sebrae não publicam capa do curso: a LIA desenha uma capa neutra com o nome da instituição.
+const CAPA = (inst, bg) => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="' + bg + '"/><circle cx="330" cy="60" r="90" fill="#FFFFFF" opacity=".08"/><circle cx="60" cy="200" r="70" fill="#FFFFFF" opacity=".06"/><text x="28" y="120" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">' + inst + '</text><text x="28" y="150" font-family="Arial, sans-serif" font-size="15" fill="#FFFFFF" opacity=".8">Curso gratuito com certificado</text></svg>');
 const SYNC = '30/12/2026';
 const COVER = {
   prod: '/_blob/0436c00d9f4a3571b7c355a96222335b',
@@ -709,7 +719,6 @@ const EXTRA = {
   times: { rating: '4,9', votes: 118, launch: '02/12/2020', pub: 'Quem exerce ou pretende exercer liderança' },
   lidger: { rating: '4,9', votes: 755, launch: '15/12/2020', pub: 'Quem exerce ou pretende exercer liderança' }
 };
-const META = { [OR]: { modal: 'Online, autoinstrucional', cert: 'Sim, certificado Senac (gratuito)' }, [EV]: { modal: 'Online, inscrição a qualquer momento', cert: 'Sim, certificado EV.G (gratuito)' } };
 // enrolled: lido na plataforma em SYNC. done: módulos concluídos lidos na plataforma.
 // start: link direto para estudar (lido na plataforma). Na Orango, o curso é um pacote único de aulas que reabre onde você parou.
 const COURSES = [
@@ -859,7 +868,11 @@ const SUGS = [
   { id: 's-decisao', t: 'Tomada de decisão inteligente', inst: OR, who: 'Senac', theme: 'lider', h: 3, cover: '/_blob/dace567d7a5cf1afe505ed5c742e4f78', tags: ['decisão', 'comportamento'], url: 'https://orango.senac.br/inicio/cursos/tomada-de-decisao-inteligente/', desc: 'Tomar decisões mais eficazes diante de contextos complexos.', ex: { cat: 'Comportamento' }, why: 'Continua o que você fez em "Processo de Julgamento e Tomada de Decisões Responsáveis".' },
   { id: 's-mktia', t: 'Marketing com IA e automação', inst: OR, who: 'Senac', theme: 'ia', h: 4, cover: '/_blob/200f0d220f2e4ce987ebeb98da0f7108', tags: ['IA', 'automação'], url: 'https://orango.senac.br/inicio/cursos/marketing-com-ia-e-automacao/', desc: 'Usar IA e automação para otimizar campanhas de marketing digital, reduzir custos e ganhar eficiência.', ex: { cat: 'Marketing' }, why: 'Você já tem 4 certificados de IA. Este leva a IA para automação de campanhas, perto do que você faz no Bitrix24.' },
   { id: 's-hibrido', t: 'Liderança e Gestão no Trabalho Híbrido', inst: EV, who: 'Enap', theme: 'lider', h: 20, cover: '/_blob/31e958649fd44ff04f3ca5ef9b6ed84f', tags: ['híbrido', 'liderança'], url: 'https://www.escolavirtual.gov.br/cursos/lideranca-e-gestao-no-trabalho-hibrido', desc: 'Liderar e gerir equipes no modelo híbrido.', ex: { rating: '4,9', votes: 44, launch: '08/05/2025', pub: 'Quem lidera ou quer liderar equipes híbridas' }, why: 'Fecha a trilha de liderança com E-liderança e Liderança e Gestão de Equipes, que já estão na sua lista.' },
-  { id: 's-equipes', t: 'Gestão de Equipes Híbridas e Desafios para a Cultura Organizacional', inst: EV, who: 'Enap', theme: 'lider', h: 25, cover: '/_blob/b7cbbe0573ddafbe413d953f348f8b4d', tags: ['cultura', 'equipes'], url: 'https://www.escolavirtual.gov.br/cursos/gestao-de-equipes-hibridas-e-desafios-para-a-cultura-organizacional', desc: 'Gerir equipes híbridas e cuidar da cultura organizacional.', ex: { rating: '4,8', votes: 32, launch: '04/08/2023', pub: 'Gestores e quem trabalha com equipes' }, why: 'Combina com Desenvolvendo Times de Alta Performance e com o seu trabalho de treinar equipes.' }
+  { id: 's-equipes', t: 'Gestão de Equipes Híbridas e Desafios para a Cultura Organizacional', inst: EV, who: 'Enap', theme: 'lider', h: 25, cover: '/_blob/b7cbbe0573ddafbe413d953f348f8b4d', tags: ['cultura', 'equipes'], url: 'https://www.escolavirtual.gov.br/cursos/gestao-de-equipes-hibridas-e-desafios-para-a-cultura-organizacional', desc: 'Gerir equipes híbridas e cuidar da cultura organizacional.', ex: { rating: '4,8', votes: 32, launch: '04/08/2023', pub: 'Gestores e quem trabalha com equipes' }, why: 'Combina com Desenvolvendo Times de Alta Performance e com o seu trabalho de treinar equipes.' },
+  { id: 's-ai900', t: 'AI-900: Fundamentos de IA no Azure', inst: FB, who: 'Especialistas da Microsoft, na Fundação Bradesco', theme: 'ia', h: 16, cover: CAPA('Fundação Bradesco', '#3B2A7A'), tags: ['IA', 'Azure'], url: 'https://www.ev.org.br/cursos/AI900Azure', desc: 'Conhecer os serviços de IA do Azure em 5 módulos: visão geral, visão computacional, linguagem natural, mineração de documentos e IA generativa. A própria página diz que ele pode ajudar a se preparar para certificações oficiais.', ex: { cat: 'Inteligência Artificial' }, why: 'A Fundação Bradesco recomenda fazer o FluêncIA antes, e você já concluiu.' },
+  { id: 's-github', t: 'Soluções de IA no GitHub', inst: FB, who: 'Fundação Bradesco', theme: 'ia', h: 15, cover: CAPA('Fundação Bradesco', '#3B2A7A'), tags: ['GitHub', 'Copilot'], url: 'https://www.ev.org.br/cursos/github', desc: 'Conhecer o GitHub Copilot, o GitHub Codespaces e o GitHub Actions.', ex: { cat: 'Inteligência Artificial' }, why: 'Continua "Sistemas com IA: do protótipo ao agente", da CESAR School, com as ferramentas de IA para quem constrói sistemas.' },
+  { id: 's-sbia', t: 'IA na prática para pequenos negócios', inst: SB, who: 'Sebrae', theme: 'ia', h: 3, cover: CAPA('Sebrae', '#0B4FA8'), tags: ['IA generativa', 'prompts'], url: 'https://loja.sebrae.com.br/ia-na-pratica-para-pequenos-negocios-1-372000104947', desc: 'Conceitos básicos de IA generativa, prompts eficientes, ética e segurança, e IA no marketing e no atendimento ao cliente.', ex: { cat: 'Inovação' }, why: 'Leva a IA para marketing e atendimento ao cliente, perto do que você faz no Bitrix24.' },
+  { id: 's-sblider', t: 'A liderança na gestão de equipes: desafios e soluções para pequenos negócios', inst: SB, who: 'Sebrae', theme: 'lider', h: 7, cover: CAPA('Sebrae', '#0B4FA8'), tags: ['delegação', 'feedback'], url: 'https://loja.sebrae.com.br/a-lideranca-na-gest-o-de-equipes-desafios-e-solucoes-para-pequenos-negocios-1-372000025860', desc: 'Delegação de tarefas, comunicação assertiva, feedback construtivo, confiança e clima organizacional na equipe.', ex: { cat: 'Pessoas' }, why: 'Combina com o seu trabalho de treinar equipes e com a trilha de liderança da EV.G nas sugestões.' },
 ];
 const CERTS = [
   { t: 'Produtividade no trabalho com eficiência e organização', cid: 'prod', img: '/_blob/a5dda1fee9f727c84eec3bf09ae6f2a0', pdf: '/_blob/25ca1d47c4aa2b123612342ac8c7aaaf', file: 'Certificado - Produtividade no trabalho (Orango).pdf', inst: OR, date: 'dez. 2026', h: 10, theme: 'gestao', li: true },
@@ -913,7 +926,7 @@ const EMPTY_MAT = { type: 'link', t: '', url: '', file: '' };
 const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
 const monthLabel = (m) => { const [y, mo] = (m || '').split('-').map(Number); return y && mo ? MESES[mo - 1] + ' ' + y : ''; };
 const monthKey = (label) => { const [m, y] = label.split(' '); return Number(y) * 100 + MESES.indexOf(m) + 1; };
-const INSTS = [[/orango|senac/i, 'Orango | Senac'], [/ev\.?g|enap|escola virtual/i, 'Escola Virtual de Governo (Enap)'], [/bradesco/i, 'Fundação Bradesco'], [/cesar/i, 'CESAR School']];
+const INSTS = [[/orango|senac/i, 'Orango | Senac'], [/ev\.?g|enap|escola virtual/i, 'Escola Virtual de Governo (Enap)'], [/bradesco/i, 'Fundação Bradesco'], [/sebrae/i, 'Sebrae'], [/cesar/i, 'CESAR School']];
 const guessTheme = (t) => /\bia\b|intelig|agente|gpt/i.test(t) ? 'ia' : /lideran|equipe|conflit|orat|comunica|decis/i.test(t) ? 'lider' : /scrum|kanban|ágil|agil|projet|gest|produtiv/i.test(t) ? 'gestao' : /imers|evento|play|semana/i.test(t) ? 'eventos' : 'tec';
 // Protótipo: lê os dados do nome do arquivo, como "Certificado - Nome (Instituição).pdf" ou "Certificado - Nome - Instituição.jpg".
 const readCertName = (name) => {
@@ -959,17 +972,17 @@ class Component extends DCLogic {
       const ex = c.ex || EXTRA[c.id] || {};
       const enrolled = !!c.enrolled;
       const statusShort = pct === 100 ? 'Concluído' : pct > 0 ? 'Em andamento' : enrolled ? 'Matriculado · ainda não começou' : c.fromSug ? 'Aprovado · falta a matrícula' : 'Ainda sem matrícula';
-      const pf = c.inst === OR ? 'Orango' : 'EV.G';
+      const pf = platOf(c.inst).pf;
       const startUrl = enrolled ? c.start || c.url : c.url;
       const startLabel = !enrolled ? 'Ir para a matrícula' : pct === 100 ? 'Rever o curso' : pct > 0 ? 'Continuar de onde parou' : 'Começar o curso';
       const startHint = !enrolled ? 'Abre a página do curso na ' + pf + '. A matrícula é sua.' : 'Abre direto as aulas na ' + pf + (pct > 0 ? ', no ponto em que você parou.' : '.');
-      return { ...c, ex, startUrl, startLabel, startHint, cover: c.cover || COVER[c.id], instShort: c.inst === OR ? 'SENAC' : 'EV.G', pct, deg: Math.round(pct * 3.6), modCount: n, hasMods: n > 0, noMods: n === 0,
+      return { ...c, ex, startUrl, startLabel, startHint, cover: c.cover || COVER[c.id], instShort: platOf(c.inst).short, pct, deg: Math.round(pct * 3.6), modCount: n, hasMods: n > 0, noMods: n === 0,
         modsLabel: n ? n + ' módulos' : 'módulos depois da matrícula',
         color: th.color, ink: th.ink, tint: th.tint, themeName: th.name, themeUpper: th.name.toUpperCase(), tagList: c.tags,
         ringSub: n ? nDone + ' de ' + n + ' módulos' : 'sem módulos ainda',
         statusShort, statusColor: pct > 0 || enrolled ? '#0070D1' : '#5A6170',
         status: pct === 100 ? (CERTS.some((k) => k.cid === c.id) ? 'Concluído · certificado na LIA' : 'Concluído! O Claude baixa o certificado') : statusShort,
-        source: enrolled ? 'Lido na ' + (c.inst === OR ? 'Orango' : 'EV.G') + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos' + (c.platform ? ' (' + c.platform + ').' : '.') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + (c.inst === OR ? 'Orango' : 'EV.G') + '.',
+        source: enrolled ? 'Lido na ' + pf + ' em ' + SYNC + ': ' + (c.done || 0) + ' de ' + n + ' módulos concluídos' + (c.platform ? ' (' + c.platform + ').' : '.') : 'Você ainda não está matriculado. Depois da matrícula, o Claude passa a ler o progresso na ' + pf + '.',
         sourceDot: enrolled ? '#00A884' : '#C2CBD8',
         rank: pct * 10 + (enrolled ? 5 : 0),
         open: () => set({ screen: 'curso', cid: c.id, tab: 'geral', matDraft: EMPTY_MAT }) };
@@ -1064,7 +1077,7 @@ class Component extends DCLogic {
     const startCert = (prefill) => set({ screen: 'certificados', cf: { file: '', img: '', pdf: '', reading: false, t: '', inst: '', month: '', h: '', theme: 'tec', fromName: false, ...prefill } });
     const selCert = myCert ? { has: true, none: false, hasImg: myCert.hasImg, isPdf: myCert.isPdf, img: myCert.img, open: myCert.open, line: myCert.inst + ' · ' + myCert.date + (myCert.h ? ' · ' + myCert.h + ' h' : '') }
       : { has: false, none: true, badge: sel.pct === 100 ? 'CONCLUÍDO' : 'AINDA NÃO', title: sel.pct === 100 ? 'Esperando o certificado' : 'O certificado aparece aqui quando você concluir',
-        text: sel.enrolled || sel.pct === 100 ? 'Quando o certificado sair na ' + (sel.inst === OR ? 'Orango' : 'EV.G') + ', o Claude baixa o arquivo e ele entra aqui sozinho. O curso vai a 100%.' : 'Primeiro a matrícula, depois o curso. Quando o certificado sair na plataforma, o Claude baixa e ele entra aqui.',
+        text: sel.enrolled || sel.pct === 100 ? 'Quando o certificado sair na ' + platOf(sel.inst).pf + ', o Claude baixa o arquivo e ele entra aqui sozinho. O curso vai a 100%.' : 'Primeiro a matrícula, depois o curso. Quando o certificado sair na plataforma, o Claude baixa e ele entra aqui.',
         upload: () => startCert({ cid: sel.id, t: sel.t, inst: sel.inst, h: String(sel.h), theme: sel.theme }) };
     const cf = s.cf, setCf = (k) => (e) => set({ cf: { ...s.cf, [k]: e.target.value } });
     const onCertFile = (e, extra) => { const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -1094,7 +1107,7 @@ class Component extends DCLogic {
     const sendCv = () => this.toast('Pedido anotado', 'O Claude coloca no currículo público na próxima vez que trabalhar no LIA.', { cvQueue: s.cvQueue.concat(cvPend.map((k) => k.id)) });
     const sugs = SUGS.filter((g) => !s.approved.includes(g.id) && !s.dismissed.includes(g.id)).map((g) => {
       const th = theme(g.theme);
-      return { ...g, instShort: g.inst === OR ? 'SENAC' : 'EV.G', color: th.color, ink: th.ink, tint: th.tint,
+      return { ...g, instShort: platOf(g.inst).short, color: th.color, ink: th.ink, tint: th.tint,
         approve: () => this.toast('Sugestão aprovada', 'Entrou na sua lista. Falta só a matrícula.', { approved: s.approved.concat(g.id) }),
         dismiss: () => set({ dismissed: s.dismissed.concat(g.id) }) };
     });
@@ -1138,7 +1151,7 @@ class Component extends DCLogic {
       mods,
       facts: [
         { k: 'INSTITUIÇÃO', v: sel.inst }, { k: 'INSTRUTOR / CONTEUDISTA', v: sel.who }, { k: 'CARGA HORÁRIA', v: sel.h + ' horas' },
-        { k: 'MÓDULOS', v: sel.hasMods ? sel.modCount + ' módulos' : 'Aparecem depois da matrícula' }, { k: 'MODALIDADE', v: META[sel.inst].modal }, { k: 'CERTIFICADO', v: META[sel.inst].cert },
+        { k: 'MÓDULOS', v: sel.hasMods ? sel.modCount + ' módulos' : 'Aparecem depois da matrícula' }, { k: 'MODALIDADE', v: platOf(sel.inst).modal }, { k: 'CERTIFICADO', v: platOf(sel.inst).cert },
         { k: 'PARA QUEM É', v: sel.ex.pub || 'Qualquer pessoa, sem experiência prévia' }
       ].concat(sel.ex.rating ? [{ k: 'AVALIAÇÃO DOS ALUNOS', v: sel.ex.rating + ' de 5 · ' + sel.ex.votes + ' avaliações' }, { k: 'LANÇAMENTO', v: sel.ex.launch }] : [{ k: 'CATEGORIA NA PLATAFORMA', v: sel.ex.cat }]),
       adds, addLink: s.add === 'link', addPdf: s.add === 'pdf', addManual: s.add === 'manual',
