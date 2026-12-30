@@ -4,9 +4,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
-### [cursos-v1.0.0] - 2026-12-30
+### [cursos-v1.0.0] - não lançado
 
-Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados.
+Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de dados. Já foi publicada na Vercel, mas só será lançada (com a tag) quando o login com Google funcionar no ar.
 
 #### Adicionado
 - App em Next.js em `apps/cursos/web`, com dados no Supabase (G3, G11).
@@ -15,7 +15,7 @@ Primeira versão do app real (C43), que sai do protótipo e passa a ter banco de
 - Sugestões gratuitas e com certificado, com Aprovar e Agora não (C20, C41).
 - Os dados do protótipo vieram para o banco: cursos, sugestões, módulos, certificados e dias de estudo.
 - Script `scripts/registrar.mjs`, que as leituras das 16:30 e das 00:00 usam para gravar progresso, dia de estudo, certificado e a própria leitura (C34, C35).
-- Instalável como app no computador e no celular (manifesto).
+- Manifesto para instalar o app no computador e no celular.
 
 ### [cursos-v0.6.7-prototipo] - 2026-12-30
 
