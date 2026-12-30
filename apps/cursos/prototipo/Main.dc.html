@@ -655,7 +655,23 @@ const COURSES = [
 ];
 // Materiais que o Claude salvou sozinho ao ler a plataforma (C25).
 const AUTO_MATS = {
-  prod: [{ id: 'a-prod-1', type: 'link', t: 'Aulas do curso (pacote da Orango: Começar, Conta para gente, Certificado)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC }]
+  // Lido no player da Orango em 30/12/2026: 4 fases (módulos 2 a 5), 17 vídeos e 4 PDFs. Os vídeos abrem pelo player do curso.
+  prod: [
+    { id: 'a-prod-1', type: 'link', t: 'Aulas do curso (abre onde você parou)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-2', type: 'video', t: 'Fase 1 · Por que organizar e planejar as tarefas? (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-3', type: 'pdf', t: 'Fase 1 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-1.pdf', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-4', type: 'video', t: 'Fase 2 · Definindo prioridades com a Matriz de Eisenhower', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-5', type: 'video', t: 'Fase 2 · Ferramentas para automação de tarefas repetitivas', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-6', type: 'video', t: 'Fase 2 · Estratégia para equilibrar trabalho e descanso: Pomodoro', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-7', type: 'pdf', t: 'Fase 2 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-2.pdf', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-8', type: 'video', t: 'Fase 3 · Foco é a chave (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-9', type: 'video', t: 'Fase 3 · Estratégias para lidar com interrupções frequentes e manter a concentração (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-10', type: 'video', t: 'Fase 3 · Desenvolvendo hábitos eficazes para aprimorar a produtividade', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-11', type: 'pdf', t: 'Fase 3 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-3.pdf', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-12', type: 'video', t: 'Fase 4 · Ambiente que apoia (ou atrapalha) sua energia', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-13', type: 'video', t: 'Fase 4 · Técnicas de mindfulness para reduzir estresse e aumentar produtividade (3 vídeos)', url: 'https://cursos-orango.senac.br/mod/scorm/view.php?id=940', marks: [], auto: true, autoDate: SYNC },
+    { id: 'a-prod-14', type: 'pdf', t: 'Fase 4 · Material em PDF', url: 'https://cursos-orango.senac.br/pluginfile.php/33498/mod_scorm/content/13/assets/docs/senac-produtividade-no-trabalho-fase-4.pdf', marks: [], auto: true, autoDate: SYNC }
+  ]
 };
 const SUGS = [
   { id: 's-decisao', t: 'Tomada de decisão inteligente', inst: OR, who: 'Senac', theme: 'lider', h: 3, cover: '/_blob/dace567d7a5cf1afe505ed5c742e4f78', tags: ['decisão', 'comportamento'], url: 'https://orango.senac.br/inicio/cursos/tomada-de-decisao-inteligente/', desc: 'Tomar decisões mais eficazes diante de contextos complexos.', ex: { cat: 'Comportamento' }, why: 'Continua o que você fez em "Processo de Julgamento e Tomada de Decisões Responsáveis".' },

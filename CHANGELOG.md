@@ -4,6 +4,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## Cursos
 
+### [cursos-v0.4.1-prototipo] - 2026-12-30
+
+Materiais de "Produtividade no trabalho" lidos de dentro do curso.
+
+#### Adicionado
+- 13 materiais salvos pelo Claude a partir do player da Orango (C26): os 17 vídeos agrupados pelos temas das 4 fases e os 4 PDFs das fases. Somando o link das aulas, a aba Materiais do curso tem 14 itens. O progresso na Orango continuou 0/3 depois da leitura.
+
 ### [cursos-v0.4.0-prototipo] - 2026-12-30
 
 Estudar pela LIA: começar ou voltar ao curso sem procurar por ele.
