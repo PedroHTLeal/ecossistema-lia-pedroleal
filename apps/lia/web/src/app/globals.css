@@ -279,3 +279,4 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .hq-achados div { display: flex; flex-direction: column; gap: 6px; }
 .hq-achados form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
 .hq-achados label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--suave); }
+.hq-corpo > .botao { align-self: flex-start; }
