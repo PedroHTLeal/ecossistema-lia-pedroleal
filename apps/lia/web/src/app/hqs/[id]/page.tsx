@@ -47,21 +47,23 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
                   <a href={o.link} target="_blank" rel="noopener noreferrer">{o.loja.nome}</a>
                   {i === 0 && comPreco > 1 ? <small>Mais em conta</small> : null}
                   {o.loja.site === 'mercadolivre.com.br' && h.titulo_ml ? <small>Anúncio: {h.titulo_ml}</small> : null}
+                  {o.preco != null && o.loja.site === 'mercadolivre.com.br' && h.ml_em ? <small>Visto em {data(h.ml_em)}</small> : null}
+                  {o.preco != null && o.loja.site === 'estantevirtual.com.br' && h.precos_em ? <small>Visto em {data(h.precos_em)}</small> : null}
                 </span>
                 {o.preco != null ? <b>{reais(o.preco)}</b> : <small>Ver preço</small>}
               </li>
             ))}
           </ul>
           <p className="info">
-            Preços sem frete{h.precos_em ? `, vistos em ${data(h.precos_em)}` : ''}. Podem mudar, e o anúncio pode ser de livro usado ou de outra edição:
+            Preços sem frete. Podem mudar, e o anúncio pode ser de livro usado ou de outra edição:
             confira antes de comprar. Onde não há preço, o link abre a busca na loja.
           </p>
 
-          {h.situacao !== 'tenho' && h.frete_trabalho != null && h.preco_livraria != null && h.link_livraria ? (
+          {h.situacao !== 'tenho' && (h.frete_trabalho != null || h.frete_casa != null) && h.preco_livraria != null && h.link_livraria ? (
             <details>
               <summary>Referência com frete: Martins Fontes</summary>
               <ul className="hq-ofertas">
-                {DESTINOS.map((d) => (
+                {DESTINOS.filter((d) => h[d.frete] != null).map((d) => (
                   <li key={d.nome}>
                     <span>
                       {d.nome}

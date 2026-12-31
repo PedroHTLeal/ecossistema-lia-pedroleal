@@ -47,7 +47,10 @@ export async function adicionar(dados: FormData) {
   const igual = todas.find((h) => h.id === `mf-${id}` || (isbn && h.isbn === isbn));
   if (igual) {
     // Uma sugestão escolhida passa para a estante.
-    if (igual.situacao === 'sugestao') await sb.from('lia_hqs').update({ situacao }).eq('id', igual.id);
+    if (igual.situacao === 'sugestao') {
+      const { error: falha } = await sb.from('lia_hqs').update({ situacao }).eq('id', igual.id);
+      if (falha) throw new Error(falha.message);
+    }
     revalidatePath('/', 'layout');
     redirect(`/hqs/${igual.id}`);
   }

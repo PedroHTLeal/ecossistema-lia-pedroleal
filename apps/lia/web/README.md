@@ -36,3 +36,7 @@ node --env-file=.env scripts/registrar.mjs leitura ["resumo"]
 ## Publicação
 
 O app fica na Vercel, ligado ao GitHub, com a pasta raiz `apps/lia/web`. As mesmas variáveis do `.env` são cadastradas no painel da Vercel.
+
+## HQs
+
+Telas: `/hqs`, `/hqs/quero`, `/hqs/tenho`, `/hqs/sugestoes`, `/hqs/nova` (inclusão pelo catálogo) e `/hqs/[id]`. O banco segue as migrations de `supabase/migrations`, em ordem; a tabela `lia_config` guarda os CEPs do frete, gravados direto no banco.
