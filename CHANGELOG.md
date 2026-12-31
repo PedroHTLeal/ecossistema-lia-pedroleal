@@ -2,22 +2,15 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões são separadas por app.
 
-## cursos-v1.2.0 (2026-12-30)
+## HQs
 
-- Prévia dos certificados na galeria, abrindo no clique.
-- Currículo em duas colunas.
-- Lupa no centro, com os temas sem se embolar.
-- Dez sugestões de cursos, repostas às 16:30 e à meia-noite.
-
-## hqs-v0.5.0 (2026-12-30)
+### [hqs-v0.5.0] - 2026-12-30
 
 - Sai o painel: as HQs abrem em toda a estante. Menu com Estante, Wishlist e Sugestões.
 - Dez sugestões sempre na tela, com "Não tenho interesse" e reposição na hora.
 - Preço da Estante Virtual já com frete.
 - Capa e preço de Guardiões da Galáxia; botões alinhados.
 - Atualização automática às 16:30 e à meia-noite.
-
-## HQs
 
 ### [hqs-v0.4.0] - 2026-12-30
 
@@ -86,6 +79,13 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 - O código saiu de `apps/cursos/web` e foi para `apps/lia/web`. As páginas de Cursos agora ficam em `/cursos` (Painel), `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
 
 ## Cursos
+
+### [cursos-v1.2.0] - 2026-12-30
+
+- Prévia dos certificados na galeria, abrindo no clique.
+- Currículo em duas colunas.
+- Lupa no centro, com os temas sem se embolar.
+- Dez sugestões de cursos, repostas às 16:30 e à meia-noite.
 
 ### [cursos-v1.1.0] - 2026-12-30
 

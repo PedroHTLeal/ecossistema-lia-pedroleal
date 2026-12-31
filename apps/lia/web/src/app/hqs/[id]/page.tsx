@@ -15,7 +15,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
 
   return (
     <>
-      <Link href={h.situacao === 'tenho' ? '/hqs/tenho' : h.situacao === 'quero' ? '/hqs/quero' : '/hqs/sugestoes'} className="botao secundario">← Estante</Link>
+      <Link href={h.situacao === 'tenho' ? '/hqs/tenho' : h.situacao === 'quero' ? '/hqs/quero' : '/hqs/sugestoes'} className="botao secundario">← Voltar</Link>
       <section className={h.capa ? 'painel-branco hq-detalhe' : 'painel-branco'}>
         {h.capa ? <img className="hq-capa-grande" src={h.capa} alt={`Capa de ${h.titulo}`} /> : null}
         <div>
@@ -28,7 +28,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
             </p>
           ) : null}
           <p className="info">
-            {h.situacao === 'tenho' ? 'Já está na sua estante.' : h.situacao === 'sugestao' ? 'Sugestão do Claude.' : h.situacao === 'lida' ? 'Você já leu.' : 'Na sua lista de desejos.'}
+            {h.situacao === 'tenho' ? 'Já está na sua estante.' : h.situacao === 'sugestao' ? 'Sugestão do Claude.' : h.situacao === 'lida' ? 'Você já leu.' : h.situacao === 'recusada' ? 'Sem interesse.' : 'Na sua lista de desejos.'}
             {h.categoria ? ` Categoria: ${h.categoria}.` : ''}
             {h.isbn ? ` ISBN ${h.isbn}.` : ''}
           </p>
@@ -49,7 +49,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
                   <a href={o.link} target="_blank" rel="noopener noreferrer">{o.loja.nome}</a>
                   {i === 0 && comPreco > 1 ? <small>Mais em conta</small> : null}
                   {o.loja.site === 'mercadolivre.com.br' && h.titulo_ml ? <small>Anúncio: {h.titulo_ml}</small> : null}
-                  {o.comFrete ? <small>Com frete</small> : null}
+                  {o.preco != null && o.loja.site === 'estantevirtual.com.br' ? <small>{o.comFrete ? 'Com frete' : 'Sem frete'}</small> : null}
                   {o.preco != null && o.loja.site === 'mercadolivre.com.br' && h.ml_em ? <small>Visto em {data(h.ml_em)}</small> : null}
                   {o.preco != null && o.loja.site === 'estantevirtual.com.br' && h.precos_em ? <small>Visto em {data(h.precos_em)}</small> : null}
                 </span>

@@ -23,7 +23,7 @@ function Cartao({ h }: { h: Hq }) {
             <b>{reais(melhor.preco)}</b>
             <img src={icone(melhor.loja.site)} alt="" width={16} height={16} />
             {melhor.loja.nome}
-            {melhor.comFrete ? ' com frete' : ''}
+            {melhor.loja.site === 'estantevirtual.com.br' ? (melhor.comFrete ? ' com frete' : ' sem frete') : ''}
           </span>
         ) : (
           <span className="info">Ver preço nas lojas</span>

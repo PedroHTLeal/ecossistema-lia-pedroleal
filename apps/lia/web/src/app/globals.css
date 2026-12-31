@@ -345,3 +345,7 @@ a.cartao-cert { text-decoration: none; color: inherit; }
 .cv-duas { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
 .cv-duas > .folha { flex: 1 1 340px; max-width: 480px; margin: 0; }
 .cv-lado { flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #E3E8F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+/* Três botões nas sugestões: dois lado a lado e o terceiro na linha de baixo, igual em todos os cartões. */
+.hq-grade > li > .hq-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hq-grade > li > .hq-botoes > form:only-child, .hq-grade > li > .hq-botoes > form:nth-child(3) { grid-column: 1 / -1; }
+.hq-grade > li > .hq-botoes button { width: 100%; justify-content: center; padding-inline: 8px; }
