@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { icone, ofertas, reais, type Hq } from '@/lib/hqs';
+import { icone, ofertas, reais, type Hq } from '@/lib/hqs-comum';
 
 export function CartaoHq({ h }: { h: Hq }) {
   const [melhor] = ofertas(h);
@@ -24,16 +24,8 @@ export function CartaoHq({ h }: { h: Hq }) {
             {melhor.loja.nome}
           </span>
         ) : (
-          <span className="info">Sem oferta encontrada</span>
+          <span className="info">Ver preço nas lojas</span>
         )
-      ) : null}
-      {h.situacao !== 'tenho' && h.frete_trabalho != null && h.preco_livraria != null ? (
-        <span className="info">
-          Na Martins Fontes, com frete:{' '}
-          {Number(h.frete_trabalho) === Number(h.frete_casa)
-            ? `${reais(Number(h.preco_livraria) + Number(h.frete_casa))} (trabalho ou casa)`
-            : `trabalho ${reais(Number(h.preco_livraria) + Number(h.frete_trabalho))}, casa ${reais(Number(h.preco_livraria) + Number(h.frete_casa))}`}
-        </span>
       ) : null}
     </Link>
   );

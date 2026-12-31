@@ -4,6 +4,18 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## HQs
 
+### [hqs-v0.3.0] - 2026-12-30
+
+#### Adicionado
+- Menu lateral, filtros e inclusão de HQ pela própria LIA (G21, G22).
+- Estante Virtual, Amazon, Mercado Livre e Shopee em cada HQ, com preços do Mercado Livre (G23).
+
+#### Alterado
+- A Martins Fontes virou só referência.
+
+#### Removido
+- Quadro "Tudo num pedido só".
+
 ### [hqs-v0.2.0] - 2026-12-30
 
 #### Adicionado
@@ -20,6 +32,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 - Página de cada HQ com os preços comparados, o mais em conta em destaque, a editora e imagens do livro.
 
 ## LIA (site)
+
+### [lia-v0.3.0] - 2026-12-30
+
+#### Alterado
+- Novo endereço: ecossistema-lia.vercel.app (G24).
 
 ### [lia-v0.2.0] - 2026-12-30
 

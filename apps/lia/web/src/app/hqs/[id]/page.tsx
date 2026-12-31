@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { buscaEstante, carregarHqs, data, DESTINOS, icone, ofertas, reais } from '@/lib/hqs';
+import { carregarHqs, data, DESTINOS, icone, lojas, ofertas, reais } from '@/lib/hqs';
+import { remover } from '../nova/acoes';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,11 +9,12 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
   const { id } = await params;
   const h = (await carregarHqs()).find((x) => x.id === id);
   if (!h) notFound();
-  const lista = ofertas(h);
+  const lista = lojas(h);
+  const comPreco = ofertas(h).length;
 
   return (
     <>
-      <Link href={h.situacao === 'tenho' ? '/hqs?aba=tenho' : '/hqs'} className="botao secundario">← Estante</Link>
+      <Link href={h.situacao === 'tenho' ? '/hqs/tenho' : h.situacao === 'sugestao' ? '/hqs/sugestoes' : '/hqs'} className="botao secundario">← Estante</Link>
       <section className={h.capa ? 'painel-branco hq-detalhe' : 'painel-branco'}>
         {h.capa ? <img className="hq-capa-grande" src={h.capa} alt={`Capa de ${h.titulo}`} /> : null}
         <div>
@@ -36,33 +38,28 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
             </>
           ) : null}
 
-          <h2>Onde está mais em conta</h2>
-          {lista.length ? (
-            <ul className="hq-ofertas">
-              {lista.map((o, i) => (
-                <li key={o.loja.nome} className={i === 0 ? 'melhor' : undefined}>
-                  <img src={icone(o.loja.site)} alt="" width={28} height={28} />
-                  <span>
-                    <a href={o.link} target="_blank" rel="noopener noreferrer">{o.loja.nome}</a>
-                    {i === 0 && lista.length > 1 ? <small>Mais em conta</small> : null}
-                  </span>
-                  <b>{reais(o.preco)}</b>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="suave">
-              Não achei oferta. <a href={buscaEstante(h)} target="_blank" rel="noopener noreferrer">Procurar na Estante Virtual</a>.
-            </p>
-          )}
+          <h2>Onde comprar</h2>
+          <ul className="hq-ofertas">
+            {lista.map((o, i) => (
+              <li key={o.loja.nome} className={i === 0 && comPreco ? 'melhor' : undefined}>
+                <img src={icone(o.loja.site)} alt="" width={28} height={28} />
+                <span>
+                  <a href={o.link} target="_blank" rel="noopener noreferrer">{o.loja.nome}</a>
+                  {i === 0 && comPreco > 1 ? <small>Mais em conta</small> : null}
+                  {o.loja.site === 'mercadolivre.com.br' && h.titulo_ml ? <small>Anúncio: {h.titulo_ml}</small> : null}
+                </span>
+                {o.preco != null ? <b>{reais(o.preco)}</b> : <small>Ver preço</small>}
+              </li>
+            ))}
+          </ul>
           <p className="info">
-            Preços vistos em {h.precos_em ? data(h.precos_em) : 'data não registrada'}, sem frete.
-            Na Estante Virtual o exemplar pode ser usado, e o link abre uma busca: o preço visto pode já ter sido vendido.
+            Preços sem frete{h.precos_em ? `, vistos em ${data(h.precos_em)}` : ''}. Podem mudar, e o anúncio pode ser de livro usado ou de outra edição:
+            confira antes de comprar. Onde não há preço, o link abre a busca na loja.
           </p>
 
-          {h.situacao !== 'tenho' && h.frete_trabalho != null && h.preco_livraria != null ? (
-            <>
-              <h2>Com frete, na Martins Fontes</h2>
+          {h.situacao !== 'tenho' && h.frete_trabalho != null && h.preco_livraria != null && h.link_livraria ? (
+            <details>
+              <summary>Referência com frete: Martins Fontes</summary>
               <ul className="hq-ofertas">
                 {DESTINOS.map((d) => (
                   <li key={d.nome}>
@@ -77,12 +74,22 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
                 ))}
               </ul>
               <p className="info">
-                Frete mais barato simulado na loja em {h.frete_em ? data(h.frete_em) : 'data não registrada'}. Na Estante Virtual o frete depende do vendedor e não foi calculado.
+                Simulado em {h.frete_em ? data(h.frete_em) : 'data não registrada'}. <a href={h.link_livraria} target="_blank" rel="noopener noreferrer">Abrir na loja</a>.
               </p>
-            </>
+            </details>
           ) : null}
         </div>
       </section>
+      {h.id.startsWith('mf-') ? (
+        <details className="painel-branco">
+          <summary>Remover da estante</summary>
+          <form action={remover}>
+            <p className="suave">A HQ sai da estante. Dá para incluir de novo depois.</p>
+            <input type="hidden" name="id" value={h.id} />
+            <button type="submit" className="botao secundario">Remover {h.titulo}</button>
+          </form>
+        </details>
+      ) : null}
       {h.imagens.length ? (
         <section className="painel-branco">
           <h2>Por dentro</h2>

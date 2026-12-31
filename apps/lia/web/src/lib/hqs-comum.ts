@@ -1,0 +1,81 @@
+export type Hq = {
+  id: string;
+  titulo: string;
+  autores: string | null;
+  editora: string | null;
+  editora_site: string | null;
+  isbn: string | null;
+  situacao: 'quero' | 'tenho' | 'sugestao';
+  categoria: string | null;
+  sinopse: string | null;
+  motivo: string | null;
+  loja_marcada: string | null;
+  preco_estante: number | null;
+  preco_livraria: number | null;
+  livraria_disponivel: boolean;
+  link_livraria: string | null;
+  capa: string | null;
+  imagens: string[];
+  precos_em: string | null;
+  frete_trabalho: number | null;
+  prazo_trabalho: number | null;
+  frete_casa: number | null;
+  prazo_casa: number | null;
+  frete_em: string | null;
+  preco_ml: number | null;
+  link_ml: string | null;
+  titulo_ml: string | null;
+  ml_em: string | null;
+};
+
+export const DESTINOS = [
+  { nome: 'Trabalho', frete: 'frete_trabalho', prazo: 'prazo_trabalho' },
+  { nome: 'Casa', frete: 'frete_casa', prazo: 'prazo_casa' },
+] as const;
+
+export const data = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR');
+
+// G23: as lojas onde o Pedro compra. A Martins Fontes fica só como referência.
+export const LOJAS = {
+  estante: { nome: 'Estante Virtual', site: 'estantevirtual.com.br' },
+  amazon: { nome: 'Amazon', site: 'amazon.com.br' },
+  mercadolivre: { nome: 'Mercado Livre', site: 'mercadolivre.com.br' },
+  shopee: { nome: 'Shopee', site: 'shopee.com.br' },
+} as const;
+
+// Ordem das prateleiras na estante.
+export const CATEGORIAS = [
+  'Vida e sentimentos',
+  'História, reportagem e clássicos',
+  'Humor e tirinhas',
+  'Aventura e fantasia',
+  'Super-heróis',
+  'Turma da Mônica (Graphic MSP)',
+  'Outras',
+];
+export const categoria = (h: Hq) => (h.categoria && CATEGORIAS.includes(h.categoria) ? h.categoria : 'Outras');
+
+export const icone = (site: string) => `https://www.google.com/s2/favicons?domain=${site}&sz=64`;
+export const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const termo = (h: Hq) => h.isbn || [h.titulo, h.autores].filter(Boolean).join(' ');
+export const buscaEstante = (h: Hq) => `https://www.estantevirtual.com.br/busca?q=${encodeURIComponent(h.titulo)}`;
+
+export type Oferta = { loja: (typeof LOJAS)[keyof typeof LOJAS]; preco: number | null; link: string };
+
+// Uma linha por loja: primeiro as que têm preço visto (da menor para a maior), depois só o link de busca.
+export function lojas(h: Hq): Oferta[] {
+  const lista: Oferta[] = [
+    { loja: LOJAS.estante, preco: h.preco_estante == null ? null : Number(h.preco_estante), link: buscaEstante(h) },
+    { loja: LOJAS.amazon, preco: null, link: `https://www.amazon.com.br/s?i=stripbooks&k=${encodeURIComponent(termo(h))}` },
+    {
+      loja: LOJAS.mercadolivre,
+      preco: h.preco_ml == null ? null : Number(h.preco_ml),
+      link: h.link_ml ?? `https://lista.mercadolivre.com.br/${encodeURIComponent(h.titulo)}`,
+    },
+    { loja: LOJAS.shopee, preco: null, link: `https://shopee.com.br/search?keyword=${encodeURIComponent(h.titulo)}` },
+  ];
+  return lista.sort((a, b) => (a.preco ?? Infinity) - (b.preco ?? Infinity));
+}
+
+// Só as ofertas com preço. Frete não entra.
+export const ofertas = (h: Hq) => lojas(h).filter((o): o is Oferta & { preco: number } => o.preco != null);
