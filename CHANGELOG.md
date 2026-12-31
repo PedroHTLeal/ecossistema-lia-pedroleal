@@ -9,6 +9,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 - Saem as abas repetidas; "Toda a estante" vai para o menu lateral.
 - Voltar de um livro mantém filtros, ordem e posição.
 - Capa de Guardiões da Galáxia preenchendo o retângulo.
+- Lojas sem leitura de preço aparecem como "só busca".
 
 ### [hqs-v0.5.0] - 2026-12-30
 

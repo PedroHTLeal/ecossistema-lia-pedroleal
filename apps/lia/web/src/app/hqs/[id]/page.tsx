@@ -53,13 +53,13 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
                   {o.preco != null && o.loja.site === 'mercadolivre.com.br' && h.ml_em ? <small>Visto em {data(h.ml_em)}</small> : null}
                   {o.preco != null && o.loja.site === 'estantevirtual.com.br' && h.precos_em ? <small>Visto em {data(h.precos_em)}</small> : null}
                 </span>
-                {o.preco != null ? <b>{reais(o.preco)}</b> : <small>Ver preço</small>}
+                {o.preco != null ? <b>{reais(o.preco)}</b> : <small>Só busca, sem preço lido ↗</small>}
               </li>
             ))}
           </ul>
           <p className="info">
             O preço da Estante Virtual já soma o frete; nas outras lojas é sem frete. Podem mudar, e o anúncio pode ser de livro usado ou de outra edição:
-            confira antes de comprar. Onde não há preço, o link abre a busca na loja.
+            confira antes de comprar. Onde diz "só busca", eu não vi o livro nem o preço ali: a Amazon me bloqueia e a Shopee pede verificação anti-robô.
           </p>
 
           {h.situacao !== 'tenho' && h.preco_estante != null && (h.ev_frete_trabalho != null || h.ev_frete_casa != null) ? (
