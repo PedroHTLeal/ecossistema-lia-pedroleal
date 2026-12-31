@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { carregarHqs, data, DESTINOS, icone, lojas, ofertas, reais } from '@/lib/hqs';
 import { remover } from '../nova/acoes';
+import { Botoes } from '../botoes';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +15,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
 
   return (
     <>
-      <Link href={h.situacao === 'tenho' ? '/hqs/tenho' : h.situacao === 'sugestao' ? '/hqs/sugestoes' : '/hqs'} className="botao secundario">← Estante</Link>
+      <Link href={h.situacao === 'tenho' ? '/hqs/tenho' : h.situacao === 'sugestao' ? '/hqs/sugestoes' : '/hqs/estante'} className="botao secundario">← Estante</Link>
       <section className={h.capa ? 'painel-branco hq-detalhe' : 'painel-branco'}>
         {h.capa ? <img className="hq-capa-grande" src={h.capa} alt={`Capa de ${h.titulo}`} /> : null}
         <div>
@@ -27,10 +28,11 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
             </p>
           ) : null}
           <p className="info">
-            {h.situacao === 'tenho' ? 'Já está na sua estante.' : h.situacao === 'sugestao' ? 'Sugestão do Claude.' : 'Na sua lista de desejos.'}
+            {h.situacao === 'tenho' ? 'Já está na sua estante.' : h.situacao === 'sugestao' ? 'Sugestão do Claude.' : h.situacao === 'lida' ? 'Você já leu.' : 'Na sua lista de desejos.'}
             {h.categoria ? ` Categoria: ${h.categoria}.` : ''}
             {h.isbn ? ` ISBN ${h.isbn}.` : ''}
           </p>
+          <Botoes h={h} />
           {h.sinopse ? (
             <>
               <h2>Sinopse</h2>
@@ -59,26 +61,26 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
             confira antes de comprar. Onde não há preço, o link abre a busca na loja.
           </p>
 
-          {h.situacao !== 'tenho' && (h.frete_trabalho != null || h.frete_casa != null) && h.preco_livraria != null && h.link_livraria ? (
-            <details>
-              <summary>Referência com frete: Martins Fontes</summary>
+          {h.situacao !== 'tenho' && h.preco_estante != null && (h.ev_frete_trabalho != null || h.ev_frete_casa != null) ? (
+            <>
+              <h2>Com frete, na Estante Virtual</h2>
               <ul className="hq-ofertas">
                 {DESTINOS.filter((d) => h[d.frete] != null).map((d) => (
                   <li key={d.nome}>
                     <span>
                       {d.nome}
                       <small>
-                        {reais(Number(h.preco_livraria))} + {reais(Number(h[d.frete]))} de frete · até {h[d.prazo]} dias úteis
+                        {reais(Number(h.preco_estante))} + {reais(Number(h[d.frete]))} de frete{h[d.chega] ? ` · chega por volta de ${h[d.chega]}` : ''}
                       </small>
                     </span>
-                    <b>{reais(Number(h.preco_livraria) + Number(h[d.frete]))}</b>
+                    <b>{reais(Number(h.preco_estante) + Number(h[d.frete]))}</b>
                   </li>
                 ))}
               </ul>
               <p className="info">
-                Simulado em {h.frete_em ? data(h.frete_em) : 'data não registrada'}. <a href={h.link_livraria} target="_blank" rel="noopener noreferrer">Abrir na loja</a>.
+                Exemplar mais barato{h.ev_vendedor ? `, de ${h.ev_vendedor}` : ''}{h.ev_em ? `, visto em ${data(h.ev_em)}` : ''}. Se ele for vendido, o preço e o frete mudam.
               </p>
-            </details>
+            </>
           ) : null}
         </div>
       </section>
@@ -92,6 +94,17 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
           </form>
         </details>
       ) : null}
+      {h.video_id ? (
+        <section className="painel-branco">
+          <h2>Falando sobre o livro</h2>
+          <p className="info">{h.video_titulo}</p>
+          <iframe className="hq-video" src={`https://www.youtube-nocookie.com/embed/${h.video_id}`} title={h.video_titulo ?? 'Vídeo sobre a HQ'} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+        </section>
+      ) : (
+        <p>
+          <a href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${h.titulo} HQ resenha`)}`} target="_blank" rel="noopener noreferrer">Procurar vídeos sobre este livro no YouTube</a>
+        </p>
+      )}
       {h.imagens.length ? (
         <section className="painel-branco">
           <h2>Por dentro</h2>

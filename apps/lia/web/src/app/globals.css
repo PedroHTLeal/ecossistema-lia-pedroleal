@@ -280,3 +280,28 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .hq-achados form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
 .hq-achados label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--suave); }
 .hq-corpo > .botao { align-self: flex-start; }
+/* Animações das telas (G25), como no protótipo aprovado. */
+.cert { display: flex; flex-direction: column; gap: 8px; }
+.cert > .cartao { flex: 1; }
+.folha { max-width: 520px; background: #535353; color: #f2f2f2; border-radius: 6px; padding: 26px 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+.folha h2 { font-size: 16px; font-weight: 600; letter-spacing: 3.5px; color: #fff; padding-bottom: 6px; border-bottom: 1.5px solid #e8e8e8; margin: 0 0 14px; }
+.folha ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.4; }
+.folha li span { color: #d4d4d4; }
+@media (prefers-reduced-motion: no-preference) {
+  .respira { animation: respira 3.2s ease-in-out infinite; }
+  .conteudo > * { animation: sobe 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .conteudo > :nth-child(2) { animation-delay: 0.1s; }
+  .conteudo > :nth-child(3) { animation-delay: 0.2s; }
+  .conteudo > :nth-child(n + 4) { animation-delay: 0.3s; }
+  .trilho span { transform-origin: left; animation: cresce 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .cartao { transition: translate 0.2s ease, box-shadow 0.2s ease; }
+  a.cartao:hover { translate: 0 -5px; box-shadow: 0 14px 30px rgba(7, 26, 61, 0.14); }
+}
+@keyframes respira { 50% { transform: scale(1.08); filter: brightness(1.15) drop-shadow(0 0 14px rgba(120, 200, 255, 0.7)); } }
+@keyframes sobe { from { opacity: 0; translate: 0 14px; } }
+@keyframes cresce { from { transform: scaleX(0); } }
+/* Botões das HQs e vídeo (G26). */
+.hq-botoes { display: flex; gap: 8px; margin-top: 8px; }
+.hq-botoes form { display: flex; flex: 1; }
+.hq-botoes .botao { flex: 1; min-height: 40px; padding: 0 10px; }
+.hq-video { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }

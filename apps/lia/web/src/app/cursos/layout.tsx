@@ -20,7 +20,7 @@ export default async function LayoutApp({ children }: LayoutProps<'/cursos'>) {
         </div>
         <CartaoFoco rotulo={`Foco da LIA: ${ESTAGIOS[ti][1]}, ${rotuloDias}. Abrir a sequência`}>
           <span className="icone">
-            <img src={lupa(ti)} alt="" width={52} height={52} />
+            <img src={lupa(ti)} alt="" width={52} height={52} className="respira" />
             <span className="dias">{seguidos}</span>
           </span>
           <span style={{ display: 'flex', flexDirection: 'column' }}>
@@ -33,6 +33,8 @@ export default async function LayoutApp({ children }: LayoutProps<'/cursos'>) {
           itens={[
             { href: '/cursos', rotulo: 'Painel', cor: '#00A884' },
             { href: '/cursos/lista', rotulo: 'Cursos', cor: '#00A884', contagem: String(d.abertos.length) },
+            { href: '/cursos/certificados', rotulo: 'Certificados', cor: '#00A884', contagem: String(d.certificados.length) },
+            { href: '/cursos/curriculo', rotulo: 'Currículo', cor: '#00A884' },
           ]}
         />
         <div className="nota-lateral">

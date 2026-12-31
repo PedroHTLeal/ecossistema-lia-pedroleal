@@ -8,9 +8,12 @@ type Item = { href: string; rotulo: string; cor: string; contagem?: string };
 // Destaca a seção aberta. O card do Foco é o único acesso à tela do Foco (C40).
 export function Menu({ itens }: { itens: Item[] }) {
   const atual = usePathname();
-  // Painel só na raiz de /cursos; a lista também fica acesa no detalhe de um curso.
-  const ativo = (href: string) =>
-    href === '/cursos' ? atual === '/cursos' : atual.startsWith('/cursos/') && !atual.startsWith('/cursos/foco');
+  // Painel só na raiz de /cursos; "Cursos" também fica aceso no detalhe de um curso.
+  const ativo = (href: string) => {
+    if (href === '/cursos') return atual === '/cursos';
+    if (href === '/cursos/lista') return atual.startsWith('/cursos/') && !['foco', 'certificados', 'curriculo'].some((r) => atual.startsWith(`/cursos/${r}`));
+    return atual.startsWith(href);
+  };
   return (
     <nav className="menu" aria-label="Seções">
       {itens.map((i) => (

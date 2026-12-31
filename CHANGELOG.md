@@ -4,6 +4,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## HQs
 
+### [hqs-v0.4.0] - 2026-12-30
+
+#### Adicionado
+- Painel das HQs, cartão da coleção no menu e animações (G25).
+- Botões "Já comprei", "Quero" e "Já li", vídeo sobre o livro e frete da Estante Virtual para trabalho e casa (G26).
+
+#### Removido
+- Preços e frete da Martins Fontes nas telas.
+
 ### [hqs-v0.3.0] - 2026-12-30
 
 #### Adicionado
@@ -62,6 +71,11 @@ Entrada comum da LIA, com Cursos e HQs em espaços separados (G12, G13).
 - O código saiu de `apps/cursos/web` e foi para `apps/lia/web`. As páginas de Cursos agora ficam em `/cursos` (Painel), `/cursos/lista`, `/cursos/[id]` e `/cursos/foco`.
 
 ## Cursos
+
+### [cursos-v1.1.0] - 2026-12-30
+
+#### Adicionado
+- Telas Certificados (com atalho para o LinkedIn) e Currículo, e as animações da LIA (G25). Sem os arquivos dos certificados e sem atualização automática do currículo pela própria LIA.
 
 ### [cursos-v1.0.0] - 2026-12-30
 

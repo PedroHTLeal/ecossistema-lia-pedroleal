@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { CATEGORIAS, reais } from '@/lib/hqs-comum';
+import { CATEGORIAS } from '@/lib/hqs-comum';
 import { adicionar, buscar, type Busca } from './acoes';
 
 function Enviar({ children, espera }: { children: string; espera: string }) {
@@ -29,7 +29,6 @@ export function Formulario() {
             <div>
               <strong>{a.titulo}</strong>
               <span className="info">{[a.autores, a.editora].filter(Boolean).join(' · ')}</span>
-              <span className="info">{a.preco != null ? `Referência na Martins Fontes: ${reais(a.preco)}` : 'Indisponível na Martins Fontes'}</span>
               <form action={adicionar}>
                 <input type="hidden" name="id" value={a.id} />
                 <label>

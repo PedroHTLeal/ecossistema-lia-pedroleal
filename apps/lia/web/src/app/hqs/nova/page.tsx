@@ -5,7 +5,7 @@ export default function Nova() {
     <>
       <header className="hq-faixa">
         <h1>Incluir HQ</h1>
-        <p>Procure, confira a capa e inclua. Capa, editora e sinopse vêm do catálogo da Martins Fontes.</p>
+        <p>Procure, confira a capa e inclua. Capa, editora e sinopse vêm junto.</p>
       </header>
       <Formulario />
       <p className="info">

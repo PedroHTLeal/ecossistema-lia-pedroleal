@@ -30,7 +30,7 @@ export default async function Foco() {
 
       <section style={{ background: '#071A3D', color: '#FFFFFF', borderRadius: 24, padding: 32, display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-          <img src={lupa(ti)} alt="" width={160} height={160} />
+          <img src={lupa(ti)} alt="" width={160} height={160} className="respira" />
           <span className="redondo" style={{ fontSize: 22, fontWeight: 700 }}>{seguidos} {seguidos === 1 ? 'DIA' : 'DIAS'}</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

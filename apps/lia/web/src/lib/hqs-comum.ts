@@ -5,7 +5,7 @@ export type Hq = {
   editora: string | null;
   editora_site: string | null;
   isbn: string | null;
-  situacao: 'quero' | 'tenho' | 'sugestao';
+  situacao: 'quero' | 'tenho' | 'sugestao' | 'lida';
   categoria: string | null;
   sinopse: string | null;
   motivo: string | null;
@@ -26,11 +26,20 @@ export type Hq = {
   link_ml: string | null;
   titulo_ml: string | null;
   ml_em: string | null;
+  ev_link: string | null;
+  ev_vendedor: string | null;
+  ev_em: string | null;
+  ev_frete_trabalho: number | null;
+  ev_chega_trabalho: string | null;
+  ev_frete_casa: number | null;
+  ev_chega_casa: string | null;
+  video_id: string | null;
+  video_titulo: string | null;
 };
 
 export const DESTINOS = [
-  { nome: 'Trabalho', frete: 'frete_trabalho', prazo: 'prazo_trabalho' },
-  { nome: 'Casa', frete: 'frete_casa', prazo: 'prazo_casa' },
+  { nome: 'Trabalho', frete: 'ev_frete_trabalho', chega: 'ev_chega_trabalho' },
+  { nome: 'Casa', frete: 'ev_frete_casa', chega: 'ev_chega_casa' },
 ] as const;
 
 export const data = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR');
@@ -65,7 +74,7 @@ export type Oferta = { loja: (typeof LOJAS)[keyof typeof LOJAS]; preco: number |
 // Uma linha por loja: primeiro as que têm preço visto (da menor para a maior), depois só o link de busca.
 export function lojas(h: Hq): Oferta[] {
   const lista: Oferta[] = [
-    { loja: LOJAS.estante, preco: h.preco_estante == null ? null : Number(h.preco_estante), link: buscaEstante(h) },
+    { loja: LOJAS.estante, preco: h.preco_estante == null ? null : Number(h.preco_estante), link: h.ev_link ?? buscaEstante(h) },
     { loja: LOJAS.amazon, preco: null, link: `https://www.amazon.com.br/s?i=stripbooks&k=${encodeURIComponent(termo(h))}` },
     {
       loja: LOJAS.mercadolivre,

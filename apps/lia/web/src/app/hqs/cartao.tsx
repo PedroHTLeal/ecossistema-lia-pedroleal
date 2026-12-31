@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import { Botoes } from './botoes';
 import { icone, ofertas, reais, type Hq } from '@/lib/hqs-comum';
 
-export function CartaoHq({ h }: { h: Hq }) {
+function Cartao({ h }: { h: Hq }) {
   const [melhor] = ofertas(h);
   return (
     <Link href={`/hqs/${h.id}`} className="hq-cartao">
@@ -16,7 +17,7 @@ export function CartaoHq({ h }: { h: Hq }) {
           {h.editora}
         </span>
       ) : null}
-      {h.situacao !== 'tenho' ? (
+      {h.situacao === 'quero' || h.situacao === 'sugestao' ? (
         melhor ? (
           <span className="hq-preco">
             <b>{reais(melhor.preco)}</b>
@@ -27,6 +28,18 @@ export function CartaoHq({ h }: { h: Hq }) {
           <span className="info">Ver preço nas lojas</span>
         )
       ) : null}
+      {h.situacao === 'quero' && h.ev_frete_casa != null && h.preco_estante != null ? (
+        <span className="info">Na Estante, em casa: {reais(Number(h.preco_estante) + Number(h.ev_frete_casa))} com frete</span>
+      ) : null}
     </Link>
+  );
+}
+
+export function CartaoHq({ h }: { h: Hq }) {
+  return (
+    <>
+      <Cartao h={h} />
+      <Botoes h={h} />
+    </>
   );
 }
