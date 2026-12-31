@@ -59,7 +59,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
           </ul>
           <p className="info">
             O preço da Estante Virtual já soma o frete; nas outras lojas é sem frete. Podem mudar, e o anúncio pode ser de livro usado ou de outra edição:
-            confira antes de comprar. Onde diz "só busca", eu não vi o livro nem o preço ali: a Amazon me bloqueia e a Shopee pede verificação anti-robô.
+            confira antes de comprar. Onde diz "só busca", não tenho preço lido dessa loja: não achei anúncio, ou não consigo ler (a Amazon me bloqueia e a Shopee pede verificação anti-robô).
           </p>
 
           {h.situacao !== 'tenho' && h.preco_estante != null && (h.ev_frete_trabalho != null || h.ev_frete_casa != null) ? (
