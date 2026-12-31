@@ -23,19 +23,13 @@ function Cartao({ h }: { h: Hq }) {
             <b>{reais(melhor.preco)}</b>
             <img src={icone(melhor.loja.site)} alt="" width={16} height={16} />
             {melhor.loja.nome}
+            {melhor.comFrete ? ' com frete' : ''}
           </span>
         ) : (
           <span className="info">Ver preço nas lojas</span>
         )
       ) : null}
-      {h.situacao === 'quero' && h.preco_estante != null && h.ev_frete_casa != null && h.ev_frete_trabalho != null ? (
-        <span className="info">
-          Estante, com frete:{' '}
-          {Number(h.ev_frete_casa) === Number(h.ev_frete_trabalho)
-            ? `${reais(Number(h.preco_estante) + Number(h.ev_frete_casa))} (trabalho ou casa)`
-            : `trabalho ${reais(Number(h.preco_estante) + Number(h.ev_frete_trabalho))}, casa ${reais(Number(h.preco_estante) + Number(h.ev_frete_casa))}`}
-        </span>
-      ) : null}
+      {h.situacao === 'sugestao' && h.motivo ? <span className="info">{h.motivo}</span> : null}
     </Link>
   );
 }

@@ -2,6 +2,14 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões são separadas por app.
 
+## hqs-v0.5.0 (2026-12-30)
+
+- Sai o painel: as HQs abrem em toda a estante. Menu com Estante, Wishlist e Sugestões.
+- Dez sugestões sempre na tela, com "Não tenho interesse" e reposição na hora.
+- Preço da Estante Virtual já com frete.
+- Capa e preço de Guardiões da Galáxia; botões alinhados.
+- Atualização automática às 16:30 e à meia-noite.
+
 ## HQs
 
 ### [hqs-v0.4.0] - 2026-12-30

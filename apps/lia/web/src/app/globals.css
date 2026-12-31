@@ -322,3 +322,12 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
   .satelite > span { animation: roda 60s linear infinite reverse; }
 }
 @keyframes roda { to { transform: rotate(360deg); } }
+/* G27: abas e logo clicável. */
+.marca { text-decoration: none; color: inherit; }
+a.pilula { text-decoration: none; }
+a.pilula[aria-current='page'] { background: var(--texto); border-color: var(--texto); color: #fff; }
+details > summary { cursor: pointer; font-weight: 700; margin-bottom: 14px; }
+/* Botões alinhados na base de cada cartão. */
+.hq-grade > li { display: flex; flex-direction: column; }
+.hq-grade > li > .hq-cartao { flex: 1; }
+.hq-grade > li > .hq-botoes { margin-top: auto; }

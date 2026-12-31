@@ -10,6 +10,8 @@ const MUDANCAS: Record<string, [de: string, para: string]> = {
   queroSugestao: ['sugestao', 'quero'],
   liSugestao: ['sugestao', 'lida'],
   voltarSugestao: ['quero', 'sugestao'],
+  semInteresse: ['sugestao', 'recusada'],
+  desfazerRecusa: ['recusada', 'sugestao'],
   desfazerLeitura: ['lida', 'sugestao'],
 };
 

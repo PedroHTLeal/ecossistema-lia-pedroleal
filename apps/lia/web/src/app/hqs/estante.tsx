@@ -80,7 +80,6 @@ export function Estante({ hqs }: { hqs: Hq[] }) {
             {g.hqs.map((h) => (
               <li key={h.id}>
                 <CartaoHq h={h} />
-                {h.situacao === 'sugestao' && h.motivo ? <p className="info">{h.motivo}</p> : null}
               </li>
             ))}
           </ul>

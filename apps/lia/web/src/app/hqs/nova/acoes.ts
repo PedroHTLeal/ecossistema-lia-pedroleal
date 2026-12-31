@@ -44,7 +44,7 @@ export async function adicionar(dados: FormData) {
   const igual = todas.find((h) => h.id === `mf-${id}` || (isbn && h.isbn === isbn));
   if (igual) {
     // Uma sugestão escolhida passa para a estante.
-    if (igual.situacao === 'sugestao') {
+    if (igual.situacao !== 'quero' && igual.situacao !== 'tenho') {
       const { error: falha } = await sb.from('lia_hqs').update({ situacao }).eq('id', igual.id);
       if (falha) throw new Error(falha.message);
     }
@@ -81,5 +81,5 @@ export async function remover(dados: FormData) {
   const { error } = await banco().from('lia_hqs').delete().eq('id', id);
   if (error) throw new Error(error.message);
   revalidatePath('/', 'layout');
-  redirect('/hqs/estante');
+  redirect('/hqs');
 }

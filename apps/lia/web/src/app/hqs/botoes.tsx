@@ -4,8 +4,9 @@ import type { Hq } from '@/lib/hqs-comum';
 const BOTOES: Record<Hq['situacao'], [acao: string, texto: string, classe: string][]> = {
   quero: [['comprei', 'Já comprei', 'primario']],
   tenho: [['desfazerCompra', 'Não comprei', 'secundario']],
-  sugestao: [['queroSugestao', 'Quero', 'primario'], ['liSugestao', 'Já li', 'secundario']],
+  sugestao: [['queroSugestao', 'Quero', 'primario'], ['liSugestao', 'Já li', 'secundario'], ['semInteresse', 'Não tenho interesse', 'secundario']],
   lida: [['desfazerLeitura', 'Não li', 'secundario']],
+  recusada: [['desfazerRecusa', 'Voltar a sugerir', 'secundario']],
 };
 
 export function Botoes({ h }: { h: Hq }) {

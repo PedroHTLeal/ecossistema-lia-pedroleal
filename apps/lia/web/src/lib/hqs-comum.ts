@@ -5,7 +5,7 @@ export type Hq = {
   editora: string | null;
   editora_site: string | null;
   isbn: string | null;
-  situacao: 'quero' | 'tenho' | 'sugestao' | 'lida';
+  situacao: 'quero' | 'tenho' | 'sugestao' | 'lida' | 'recusada';
   categoria: string | null;
   sinopse: string | null;
   motivo: string | null;
@@ -52,6 +52,8 @@ export const LOJAS = {
   shopee: { nome: 'Shopee', site: 'shopee.com.br' },
 } as const;
 
+export const SUGESTOES_NA_TELA = 10;
+
 // Ordem das prateleiras na estante.
 export const CATEGORIAS = [
   'Vida e sentimentos',
@@ -69,12 +71,20 @@ export const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency
 const termo = (h: Hq) => h.isbn || [h.titulo, h.autores].filter(Boolean).join(' ');
 export const buscaEstante = (h: Hq) => `https://www.estantevirtual.com.br/busca?q=${encodeURIComponent(h.titulo)}`;
 
-export type Oferta = { loja: (typeof LOJAS)[keyof typeof LOJAS]; preco: number | null; link: string };
+export type Oferta = { loja: (typeof LOJAS)[keyof typeof LOJAS]; preco: number | null; link: string; comFrete?: boolean };
+
+// G27: o preço da Estante Virtual já leva o frete (o menor entre trabalho e casa).
+function estante(h: Hq): Oferta {
+  const fretes = [h.ev_frete_trabalho, h.ev_frete_casa].filter((f) => f != null).map(Number);
+  const comFrete = h.preco_estante != null && fretes.length > 0;
+  const preco = h.preco_estante == null ? null : Number(h.preco_estante) + (comFrete ? Math.min(...fretes) : 0);
+  return { loja: LOJAS.estante, preco: preco == null ? null : Math.round(preco * 100) / 100, link: h.ev_link ?? buscaEstante(h), comFrete };
+}
 
 // Uma linha por loja: primeiro as que têm preço visto (da menor para a maior), depois só o link de busca.
 export function lojas(h: Hq): Oferta[] {
   const lista: Oferta[] = [
-    { loja: LOJAS.estante, preco: h.preco_estante == null ? null : Number(h.preco_estante), link: h.ev_link ?? buscaEstante(h) },
+    estante(h),
     { loja: LOJAS.amazon, preco: null, link: `https://www.amazon.com.br/s?i=stripbooks&k=${encodeURIComponent(termo(h))}` },
     {
       loja: LOJAS.mercadolivre,
@@ -86,5 +96,5 @@ export function lojas(h: Hq): Oferta[] {
   return lista.sort((a, b) => (a.preco ?? Infinity) - (b.preco ?? Infinity));
 }
 
-// Só as ofertas com preço. Frete não entra.
+// Só as ofertas com preço. Só a da Estante leva frete.
 export const ofertas = (h: Hq) => lojas(h).filter((o): o is Oferta & { preco: number } => o.preco != null);
