@@ -20,6 +20,7 @@ export default async function LayoutHqs({ children }: LayoutProps<'/hqs'>) {
         <Link href="/hqs/nova" className="botao primario">+ Incluir HQ</Link>
         <MenuHqs
           itens={[
+            { href: '/hqs', rotulo: 'Toda a estante', contagem: n('quero') + n('tenho') },
             { href: '/hqs/tenho', rotulo: 'Estante', contagem: n('tenho') },
             { href: '/hqs/quero', rotulo: 'Wishlist', contagem: n('quero') },
             { href: '/hqs/sugestoes', rotulo: 'Sugestões', contagem: Math.min(n('sugestao'), SUGESTOES_NA_TELA) },

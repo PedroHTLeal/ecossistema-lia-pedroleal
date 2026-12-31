@@ -4,6 +4,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 
 ## HQs
 
+### [hqs-v0.5.1] - 2026-12-30
+
+- Saem as abas repetidas; "Toda a estante" vai para o menu lateral.
+- Voltar de um livro mantém filtros, ordem e posição.
+- Capa de Guardiões da Galáxia preenchendo o retângulo.
+
 ### [hqs-v0.5.0] - 2026-12-30
 
 - Sai o painel: as HQs abrem em toda a estante. Menu com Estante, Wishlist e Sugestões.

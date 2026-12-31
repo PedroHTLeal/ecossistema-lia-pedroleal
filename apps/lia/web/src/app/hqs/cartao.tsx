@@ -1,11 +1,14 @@
+'use client';
+
 import Link from 'next/link';
 import { Botoes } from './botoes';
+import { MARCA } from './voltar';
 import { icone, ofertas, reais, type Hq } from '@/lib/hqs-comum';
 
 function Cartao({ h }: { h: Hq }) {
   const [melhor] = ofertas(h);
   return (
-    <Link href={`/hqs/${h.id}`} className="hq-cartao">
+    <Link href={`/hqs/${h.id}`} className="hq-cartao" onClick={() => sessionStorage.setItem(MARCA, '1')}>
       <span className="hq-capa">
         {h.capa ? <img src={h.capa} alt="" loading="lazy" /> : <span>{h.titulo}</span>}
         {h.situacao === 'tenho' ? <em className="hq-selo">✓ Já tenho</em> : null}

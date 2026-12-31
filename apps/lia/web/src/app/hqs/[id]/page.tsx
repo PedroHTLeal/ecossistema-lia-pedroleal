@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Voltar } from '../voltar';
 import { notFound } from 'next/navigation';
 import { carregarHqs, data, DESTINOS, icone, lojas, ofertas, reais } from '@/lib/hqs';
 import { remover } from '../nova/acoes';
@@ -15,7 +15,7 @@ export default async function Hq({ params }: PageProps<'/hqs/[id]'>) {
 
   return (
     <>
-      <Link href={h.situacao === 'tenho' ? '/hqs/tenho' : h.situacao === 'quero' ? '/hqs/quero' : '/hqs/sugestoes'} className="botao secundario">← Voltar</Link>
+      <Voltar lista={h.situacao === 'tenho' ? '/hqs/tenho' : h.situacao === 'quero' ? '/hqs/quero' : '/hqs/sugestoes'} />
       <section className={h.capa ? 'painel-branco hq-detalhe' : 'painel-branco'}>
         {h.capa ? <img className="hq-capa-grande" src={h.capa} alt={`Capa de ${h.titulo}`} /> : null}
         <div>

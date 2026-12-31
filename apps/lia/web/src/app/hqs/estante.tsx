@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { categoria, CATEGORIAS, ofertas, type Hq } from '@/lib/hqs-comum';
 import { CartaoHq } from './cartao';
 
@@ -15,10 +15,20 @@ const semAcento = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLow
 
 // Estante com filtros (G21): busca, categoria, editora e ordem.
 export function Estante({ hqs }: { hqs: Hq[] }) {
-  const [busca, setBusca] = useState('');
-  const [cat, setCat] = useState('');
-  const [editora, setEditora] = useState('');
-  const [ordem, setOrdem] = useState<string>('categoria');
+  // Os filtros ficam no endereço: ao voltar de um livro, a lista volta como estava.
+  const params = useSearchParams();
+  const busca = params.get('busca') ?? '';
+  const cat = params.get('categoria') ?? '';
+  const editora = params.get('editora') ?? '';
+  const ordem = params.get('ordem') ?? 'categoria';
+  const mudar = (novos: Record<string, string>) => {
+    const q = new URLSearchParams(window.location.search);
+    for (const [chave, valor] of Object.entries(novos)) {
+      if (valor) q.set(chave, valor);
+      else q.delete(chave);
+    }
+    window.history.replaceState(null, '', q.size ? `?${q}` : window.location.pathname);
+  };
 
   const editoras = [...new Set(hqs.flatMap((h) => (h.editora ? [h.editora] : [])))].sort();
   const categorias = CATEGORIAS.filter((c) => hqs.some((h) => categoria(h) === c));
@@ -41,25 +51,25 @@ export function Estante({ hqs }: { hqs: Hq[] }) {
       <div className="hq-filtros">
         <label>
           Buscar
-          <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Título ou autor" />
+          <input type="search" value={busca} onChange={(e) => mudar({ busca: e.target.value })} placeholder="Título ou autor" />
         </label>
         <label>
           Editora
-          <select value={editora} onChange={(e) => setEditora(e.target.value)}>
+          <select value={editora} onChange={(e) => mudar({ editora: e.target.value })}>
             <option value="">Todas</option>
             {editoras.map((e) => <option key={e}>{e}</option>)}
           </select>
         </label>
         <label>
           Ordenar
-          <select value={ordem} onChange={(e) => setOrdem(e.target.value)}>
+          <select value={ordem} onChange={(e) => mudar({ ordem: e.target.value === 'categoria' ? '' : e.target.value })}>
             {ORDENS.map(([v, nome]) => <option key={v} value={v}>{nome}</option>)}
           </select>
         </label>
       </div>
       <div className="pilulas" role="group" aria-label="Categoria">
         {['', ...categorias].map((c) => (
-          <button key={c} type="button" className="pilula" aria-pressed={cat === c} onClick={() => setCat(c)}>
+          <button key={c} type="button" className="pilula" aria-pressed={cat === c} onClick={() => mudar({ categoria: c })}>
             {c || 'Todas as categorias'}
           </button>
         ))}
@@ -67,7 +77,7 @@ export function Estante({ hqs }: { hqs: Hq[] }) {
       <p className="info" aria-live="polite">
         {lista.length} {lista.length === 1 ? 'HQ' : 'HQs'}
         {filtrando ? (
-          <button type="button" className="hq-limpar" onClick={() => { setBusca(''); setCat(''); setEditora(''); }}>
+          <button type="button" className="hq-limpar" onClick={() => mudar({ busca: '', categoria: '', editora: '' })}>
             Limpar filtros
           </button>
         ) : null}
