@@ -65,11 +65,11 @@ export default async function Painel() {
           <div>
             <h2>Sugestões para você</h2>
             <p className="suave" style={{ fontSize: 13.5 }}>
-              Escolhidas a partir dos cursos que você já fez e está fazendo, em várias instituições. Todas são gratuitas e dão certificado. Aprove para entrar na sua lista.
+              Escolhidas a partir dos cursos que você já fez e está fazendo, em várias instituições. Todas são gratuitas e dão certificado. Aprove para entrar na sua lista. Se disser “Agora não”, entra outra no lugar.
             </p>
           </div>
           <div className="grade" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
-            {d.sugestoes.map((g) => <CartaoSugestao key={g.id} g={g} />)}
+            {d.sugestoes.slice(0, 10).map((g) => <CartaoSugestao key={g.id} g={g} />)}
           </div>
         </section>
       ) : null}

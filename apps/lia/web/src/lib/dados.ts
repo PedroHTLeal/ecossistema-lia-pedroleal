@@ -9,7 +9,7 @@ type CursoLinha = {
   situacao: 'lista' | 'sugestao' | 'dispensada'; por_que: string | null; matriculado: boolean; nota_plataforma: string | null; ordem: number;
 };
 type ModuloLinha = { curso_id: string; posicao: number; titulo: string; concluido: boolean };
-type CertLinha = { id: number; curso_id: string | null; titulo: string; instituicao: string; emitido_em: string; horas: number | null; tema: string; no_linkedin: boolean; fora_do_curriculo: boolean };
+type CertLinha = { id: number; curso_id: string | null; titulo: string; instituicao: string; emitido_em: string; horas: number | null; tema: string; no_linkedin: boolean; fora_do_curriculo: boolean; tem_previa: boolean };
 
 const hojeSP = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
 const diaAnterior = (iso: string) => {
@@ -24,7 +24,7 @@ export const carregar = cache(async () => {
   const [cursos, modulos, certs, dias, leitura] = await Promise.all([
     sb.from('cursos').select('*').neq('situacao', 'dispensada').order('ordem'),
     sb.from('modulos').select('curso_id, posicao, titulo, concluido').order('posicao'),
-    sb.from('certificados').select('*').order('emitido_em', { ascending: false }),
+    sb.from('certificados').select('id, curso_id, titulo, instituicao, emitido_em, horas, tema, no_linkedin, fora_do_curriculo, tem_previa').order('emitido_em', { ascending: false }),
     sb.from('dias_estudo').select('dia').order('dia', { ascending: false }).limit(400),
     sb.from('leituras').select('feita_em').order('feita_em', { ascending: false }).limit(1),
   ]);

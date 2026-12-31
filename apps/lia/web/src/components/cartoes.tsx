@@ -68,19 +68,29 @@ export function CartaoSugestao({ g }: { g: Dados['sugestoes'][number] }) {
 }
 
 export function CartaoCertificado({ k }: { k: Dados['certificados'][number] }) {
-  return (
-    <div className="cartao cartao-cert">
+  const miolo = (
+    <>
       <span className="miniatura" aria-hidden="true" style={{ background: k.cor.fundo, color: k.cor.tinta }}>
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="9" r="6" />
-          <path d="M8.5 14 7 22l5-3 5 3-1.5-8" />
-        </svg>
+        {k.tem_previa ? (
+          <img src={`/cursos/certificados/${k.id}/previa`} alt="" loading="lazy" />
+        ) : (
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="9" r="6" />
+            <path d="M8.5 14 7 22l5-3 5 3-1.5-8" />
+          </svg>
+        )}
       </span>
       <span style={{ padding: '12px 14px 14px', display: 'flex', flexDirection: 'column', gap: 2 }}>
         <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3 }}>{k.titulo}</span>
         <span className="info">{k.instituicao} · {k.data}</span>
         {k.fora_do_curriculo ? <span className="info">Fora do currículo</span> : null}
       </span>
-    </div>
+    </>
+  );
+  // C14: com prévia, o certificado abre no clique.
+  return k.tem_previa ? (
+    <a className="cartao cartao-cert" href={`/cursos/certificados/${k.id}/previa`} target="_blank" rel="noopener" aria-label={`Abrir certificado: ${k.titulo}`}>{miolo}</a>
+  ) : (
+    <div className="cartao cartao-cert">{miolo}</div>
   );
 }

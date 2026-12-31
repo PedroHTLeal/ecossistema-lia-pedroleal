@@ -2,6 +2,13 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões são separadas por app.
 
+## cursos-v1.2.0 (2026-12-30)
+
+- Prévia dos certificados na galeria, abrindo no clique.
+- Currículo em duas colunas.
+- Lupa no centro, com os temas sem se embolar.
+- Dez sugestões de cursos, repostas às 16:30 e à meia-noite.
+
 ## hqs-v0.5.0 (2026-12-30)
 
 - Sai o painel: as HQs abrem em toda a estante. Menu com Estante, Wishlist e Sugestões.

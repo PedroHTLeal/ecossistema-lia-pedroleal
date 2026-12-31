@@ -305,23 +305,31 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 26
 .hq-botoes form { display: flex; flex: 1; }
 .hq-botoes .botao { flex: 1; min-height: 40px; padding: 0 10px; }
 .hq-video { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
-/* Órbitas em volta da lupa (C10). */
-.heroi .noite { position: relative; overflow: hidden; min-height: 340px; }
-.heroi .noite > img, .heroi .noite > .redondo { position: relative; z-index: 1; }
-.orbitas { position: absolute; inset: 0; display: grid; place-items: center; }
-.orbitas > * { grid-area: 1 / 1; border-radius: 50%; }
-.orbitas .anel { width: 250px; height: 250px; border: 1px solid rgba(255, 255, 255, 0.14); }
+/* Órbitas em volta da lupa (C10): a lupa fica no centro exato, e o contador no rodapé. */
+.heroi .noite { position: relative; overflow: hidden; min-height: 340px; justify-content: center; }
+.heroi .noite > img { position: relative; z-index: 1; width: 140px; height: 140px; }
+.heroi .noite > .redondo { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; z-index: 1; }
+.orbitas { position: absolute; inset: 0; }
+.orbitas .anel, .ponto-orbita { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; }
+.orbitas .anel { width: 210px; height: 210px; border: 1px solid rgba(255, 255, 255, 0.14); }
 .orbitas .anel:nth-child(2) { width: 310px; height: 310px; border-color: rgba(255, 255, 255, 0.1); }
-.orbitas .anel:nth-child(3) { width: 450px; height: 450px; border-color: rgba(255, 255, 255, 0.08); }
-.gira { position: relative; width: 290px; height: 290px; }
-.satelite { position: absolute; width: 0; height: 0; display: flex; align-items: center; justify-content: center; }
-.satelite > span { display: flex; align-items: center; gap: 6px; white-space: nowrap; background: #fff; color: var(--texto); font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+.orbitas .anel:nth-child(3) { width: 440px; height: 440px; border-color: rgba(255, 255, 255, 0.07); }
+.ponto-orbita { width: 210px; height: 210px; }
+.ponto-orbita::after { content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: #4DB2FF; }
+.satelite { position: absolute; display: flex; align-items: center; gap: 6px; white-space: nowrap; background: #fff; color: var(--texto); font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
 .satelite i { width: 7px; height: 7px; border-radius: 50%; }
+.satelite.s1 { top: 16px; left: 50%; translate: -50% 0; }
+.satelite.s2 { top: 22%; right: 14px; }
+.satelite.s3 { top: 74%; right: 24px; }
+.satelite.s4 { top: 74%; left: 24px; }
+.satelite.s5 { top: 22%; left: 14px; }
 @media (prefers-reduced-motion: no-preference) {
-  .gira { animation: roda 60s linear infinite; }
-  .satelite > span { animation: roda 60s linear infinite reverse; }
+  .ponto-orbita { animation: roda 14s linear infinite; }
+  .satelite { animation: flutua 5s ease-in-out infinite; }
+  .satelite:nth-of-type(even) { animation-delay: -2.5s; }
 }
 @keyframes roda { to { transform: rotate(360deg); } }
+@keyframes flutua { 50% { transform: translateY(-5px); } }
 /* G27: abas e logo clicável. */
 .marca { text-decoration: none; color: inherit; }
 a.pilula { text-decoration: none; }
@@ -331,3 +339,9 @@ details > summary { cursor: pointer; font-weight: 700; margin-bottom: 14px; }
 .hq-grade > li { display: flex; flex-direction: column; }
 .hq-grade > li > .hq-cartao { flex: 1; }
 .hq-grade > li > .hq-botoes { margin-top: auto; }
+/* G28: prévia do certificado e Currículo em duas colunas. */
+a.cartao-cert { text-decoration: none; color: inherit; }
+.cartao-cert .miniatura img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.cv-duas { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.cv-duas > .folha { flex: 1 1 340px; max-width: 480px; margin: 0; }
+.cv-lado { flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #E3E8F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
