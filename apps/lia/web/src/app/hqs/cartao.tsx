@@ -28,8 +28,13 @@ function Cartao({ h }: { h: Hq }) {
           <span className="info">Ver preço nas lojas</span>
         )
       ) : null}
-      {h.situacao === 'quero' && h.ev_frete_casa != null && h.preco_estante != null ? (
-        <span className="info">Na Estante, em casa: {reais(Number(h.preco_estante) + Number(h.ev_frete_casa))} com frete</span>
+      {h.situacao === 'quero' && h.preco_estante != null && h.ev_frete_casa != null && h.ev_frete_trabalho != null ? (
+        <span className="info">
+          Estante, com frete:{' '}
+          {Number(h.ev_frete_casa) === Number(h.ev_frete_trabalho)
+            ? `${reais(Number(h.preco_estante) + Number(h.ev_frete_casa))} (trabalho ou casa)`
+            : `trabalho ${reais(Number(h.preco_estante) + Number(h.ev_frete_trabalho))}, casa ${reais(Number(h.preco_estante) + Number(h.ev_frete_casa))}`}
+        </span>
       ) : null}
     </Link>
   );

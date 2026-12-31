@@ -79,6 +79,7 @@ export function CartaoCertificado({ k }: { k: Dados['certificados'][number] }) {
       <span style={{ padding: '12px 14px 14px', display: 'flex', flexDirection: 'column', gap: 2 }}>
         <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3 }}>{k.titulo}</span>
         <span className="info">{k.instituicao} · {k.data}</span>
+        {k.fora_do_curriculo ? <span className="info">Fora do currículo</span> : null}
       </span>
     </div>
   );

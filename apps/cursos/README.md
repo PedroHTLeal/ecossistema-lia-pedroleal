@@ -13,7 +13,8 @@ O primeiro app da LIA serve para acompanhar cursos com certificado, do cadastro 
 | v0.5 | Currículo atualizado a partir dos certificados | Protótipo pronto |
 | v0.6 | LinkedIn: link "Adicionar ao perfil" preenchido e rascunho de post | Protótipo pronto |
 | v1.0 | App real: base, Painel, Cursos com Concluídos, progresso automático e Foco da LIA (C43) | No ar, sem login (G17) |
-| v1.1 | App real: materiais e resumos com mapas | A fazer |
+| v1.1 | App real: Certificados, Currículo e animações (G25) | No ar |
+| v1.1b | App real: materiais e resumos com mapas | A fazer |
 | v1.2 | App real: certificados no Drive | A fazer |
 | v1.3 | App real: currículo e LinkedIn automáticos | A fazer |
 

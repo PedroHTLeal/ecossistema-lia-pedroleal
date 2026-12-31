@@ -11,7 +11,7 @@ const BOTOES: Record<Hq['situacao'], [acao: string, texto: string, classe: strin
 export function Botoes({ h }: { h: Hq }) {
   return (
     <div className="hq-botoes">
-      {BOTOES[h.situacao].map(([acao, texto, classe]) => (
+      {[...BOTOES[h.situacao], ...(h.situacao === 'quero' && h.motivo ? [['voltarSugestao', 'Desfazer “Quero”', 'secundario']] : [])].map(([acao, texto, classe]) => (
         <form key={acao} action={mudar}>
           <input type="hidden" name="id" value={h.id} />
           <input type="hidden" name="acao" value={acao} />

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { carregarHqs, ofertas, reais } from '@/lib/hqs';
+import { carregarHqs, categoria, CATEGORIAS, ofertas, reais } from '@/lib/hqs';
+import { Orbitas } from '@/components/orbitas';
 import { lupa } from '@/lib/lia';
 import { CartaoHq } from './cartao';
 
@@ -42,6 +43,12 @@ export default async function PainelHqs() {
           ) : null}
         </div>
         <Link href="/hqs/estante" className="noite" style={{ textDecoration: 'none' }} aria-label="Abrir a estante">
+          <Orbitas
+            itens={CATEGORIAS.filter((c) => hqs.some((h) => categoria(h) === c)).map((c, i) => ({
+              nome: c.startsWith('Turma') ? 'Graphic MSP' : c.split(/[ ,]/)[0],
+              cor: ['#00A884', '#7C4DFF', '#FF7A1A', '#00B8D9', '#FF4F8B', '#FFD166', '#4DB2FF'][i % 7],
+            }))}
+          />
           <img src={lupa(2)} alt="" width={150} height={150} className="respira" />
           <span className="redondo" style={{ fontSize: 22, fontWeight: 700 }}>{tenho.length + quero.length} HQS</span>
         </Link>

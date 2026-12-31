@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { carregar } from '@/lib/dados';
-import { ESTAGIOS, lupa } from '@/lib/lia';
+import { ESTAGIOS, lupa, TEMAS } from '@/lib/lia';
+import { Orbitas } from '@/components/orbitas';
 import { CartaoCurso, CartaoSugestao } from '@/components/cartoes';
 
 export default async function Painel() {
@@ -41,6 +42,7 @@ export default async function Painel() {
           ) : null}
         </div>
         <Link href="/cursos/foco" className="noite" style={{ textDecoration: 'none' }} aria-label="Abrir o Foco da LIA">
+          <Orbitas itens={TEMAS} />
           <img src={lupa(ti)} alt="" width={150} height={150} className="respira" />
           <span className="redondo" style={{ fontSize: 22, fontWeight: 700 }}>
             {seguidos} {seguidos === 1 ? 'DIA' : 'DIAS'}
